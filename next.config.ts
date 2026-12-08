@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   async redirects() {
     return [
-      { source: "/newui", destination: "/", permanent: true },
+      { source: "/oldui", destination: "/", permanent: false },
       { source: "/newui/:path*", destination: "/:path*", permanent: true },
     ];
   },
