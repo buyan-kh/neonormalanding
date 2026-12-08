@@ -1,25 +1,8 @@
-import { DataPartners } from "@/components/DataPartners";
-import { DeidSpecimen } from "@/components/DeidSpecimen";
-import { Evaluation } from "@/components/Evaluation";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Refinery } from "@/components/Refinery";
-import { RequestForm } from "@/components/RequestForm";
+import type { Metadata } from "next";
 
-export default function HomePage() {
-  return (
-    <>
-      <Header />
-      <main id="content">
-        <Hero />
-        <Refinery />
-        <Evaluation />
-        <DeidSpecimen />
-        <DataPartners />
-        <RequestForm />
-      </main>
-      <Footer />
-    </>
-  );
-}
+export { default } from "./investordemo/page";
+
+export const metadata: Metadata = {
+  title: "Neo Norma",
+  description: "Verifiable scientific environments for AI training and evaluation.",
+};
