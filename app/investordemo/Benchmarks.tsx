@@ -4,7 +4,6 @@ import { useState, type KeyboardEvent } from "react";
 import { benchmarkModels, benchmarkTasks } from "@/lib/catalog";
 
 const tasks = ["Blood DNA", "Recurrence", "Cell response", "Clinical trials"];
-const maxTokens = 150_000;
 const pct = (n: number) => Math.round(n*100+1e-8)/100 + "%";
 const position = (n: number) => Number(n.toFixed(3)) + "%";
 
@@ -84,27 +83,61 @@ const y = (score: number) => 100 - score;
 const tokenText = (tokens: number) => tokens.toLocaleString("en-US") + " tokens";
 type Point = {line: number; index: number};
 
+// Give adjacent names enough space without moving any of the score points.
+// Pool overlapping labels around their mean, preserving the endpoint order.
+function placeLabels(ends: number[]) {
+  const gap = 6.1; // percent of the plot height
+  const order = ends.map((_, i) => i).sort((a,b) => ends[a] - ends[b]);
+  const blocks: {sum:number; count:number}[] = [];
+  for (const [rank, i] of order.entries()) {
+    const block = {sum:ends[i] - rank * gap, count:1};
+    while (blocks.length) {
+      const prev = blocks[blocks.length - 1];
+      if (prev.sum / prev.count <= block.sum / block.count) break;
+      block.sum += prev.sum;
+      block.count += prev.count;
+      blocks.pop();
+    }
+    blocks.push(block);
+  }
+  const positions: number[] = [];
+  let rank = 0;
+  for (const {sum,count} of blocks) {
+    const base = Math.max(3, Math.min(97 - (ends.length - 1) * gap, sum / count));
+    for (let j = 0; j < count; j++, rank++) positions[order[rank]] = base + rank * gap;
+  }
+  return positions;
+}
+
+const groups = tasks.map((name, task) => {
+  const indices = lines.flatMap((line, i) => line.task === task ? [i] : []);
+  const labels = placeLabels(indices.map(i => y(lines[i].points[pointCount - 1].score)));
+  return {name, indices, labels};
+});
+const x = (index:number) => 100 * index / (pointCount - 1);
+
 export function Benchmarks() {
-  const [log, setLog] = useState(false);
   const [model, setModel] = useState<number | null>(null);
   const [task, setTask] = useState<number | null>(null);
   const [pinned, setPinned] = useState<Point | null>(null);
   const [hover, setHover] = useState<Point | null>(null);
   const active = hover ?? pinned;
-  const ticks = log ? [2,5,10,20,50,90,150] : [0,25,50,75,100,125,150];
-  const x = (tokens: number) => log
-    ? 100 * Math.log(tokens / 2000) / Math.log(maxTokens / 2000)
-    : 100 * tokens / maxTokens;
+  const selected = active && lines[active.line];
+  const sample = active && selected?.points[active.index];
   const matches = (line: typeof lines[number]) =>
     (model === null || model === line.model) && (task === null || task === line.task);
-  const available = lines.map((_, i) => i).filter(i => matches(lines[i]));
+  const available = groups.flatMap(group => group.indices).filter(i => matches(lines[i]));
   const cursor = active ?? {line: available[0], index: 0};
 
   function clearPoint() {
     setPinned(null);
     setHover(null);
   }
-
+  function reset() {
+    clearPoint();
+    setModel(null);
+    setTask(null);
+  }
   function navigate(event: KeyboardEvent<HTMLButtonElement>, point: Point) {
     const {key, currentTarget} = event;
     if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(key)) return;
@@ -112,89 +145,76 @@ export function Benchmarks() {
     const step = Number(key === "ArrowDown") - Number(key === "ArrowUp");
     const lineIndex = (available.indexOf(point.line) + step + available.length) % available.length;
     const index = (point.index + Number(key === "ArrowRight") - Number(key === "ArrowLeft") + pointCount) % pointCount;
-    currentTarget.closest(".plot")?.querySelectorAll("button")[available[lineIndex] * pointCount + index].focus({preventScroll:true});
+    currentTarget.closest(".plot")?.querySelector<HTMLButtonElement>(
+      '[data-point="' + available[lineIndex] + '-' + index + '"]'
+    )?.focus({preventScroll:true});
   }
 
   return <section className="band bench" id="benchmarks" onKeyDown={e => {
-    if (e.key === "Escape") { clearPoint(); setModel(null); setTask(null); }
+    if (e.key === "Escape") reset();
   }}>
     <div className="heading"><h2>Evaluations</h2><small>Simulated scores and tokens</small></div>
     <figure data-picture="" aria-labelledby="evaluation-caption">
       <figcaption id="evaluation-caption">
-        Each line shows one model on one task. Color identifies the model and shape identifies the task.
+        Each line shows one model on one task. The four points run from fewest to most reasoning tokens.
       </figcaption>
-      <div className="toolbar">
-        <div className="taskKey" role="group" aria-label="Highlight a task">
-          {tasks.map((name, i) => <button key={name} aria-pressed={task === i}
-            onClick={() => {clearPoint(); setTask(task === i ? null : i);}}>
-            <i className="symbol" data-task={i} aria-hidden="true"/>{name}
-          </button>)}
-        </div>
-        <div className="toggle scale" role="group" aria-label="Token scale">
-          <small>Scale</small>
-          <button aria-pressed={log} onClick={() => setLog(true)}>Log</button>
-          <button aria-pressed={!log} onClick={() => setLog(false)}>Linear</button>
-        </div>
-      </div>
       <div className="plotHead metric">
         <span>Score (%)</span>
-        <span>{models.length} models · {lines.length} lines · {lines.length * pointCount} points</span>
+        <span className="readout">{selected && sample
+          ? <><strong>{selected.name}</strong> · {tasks[selected.task]} · {pct(sample.score)} · {tokenText(sample.tokens)}</>
+          : <>{models.length} models · {tasks.length} tasks · {lines.length * pointCount} points</>}</span>
       </div>
-      <div className="plot" role="group" aria-label="Simulated scores by token count. Use left and right arrows for points, up and down for lines."
+      <div className="plot" role="group" aria-label="Simulated scores by task. Use left and right arrows for points, up and down for lines."
         onClick={event => {if (event.target === event.currentTarget) clearPoint();}}>
         {[0,20,40,60,80,100].map(n =>
           <div key={n} className="horizontal" style={{top:position(y(n))}}><span>{n}</span></div>)}
-        {ticks.map(n => <div key={n} className="vertical" style={{left:position(x(n*1000))}}><span>{n === 0 ? "0" : n+"k"}</span></div>)}
-        {lines.map((line, i) => {
-          const enabled = matches(line);
-          const highlighted = active ? active.line === i : enabled;
-          const focused = highlighted && (active || model !== null || task !== null);
-          return <div key={i} className="series" data-task={line.task}
-            data-muted={!highlighted} data-focused={!!focused}
-            style={{color:line.color}}>
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points={line.points.map(p => x(p.tokens).toFixed(4)+","+y(p.score).toFixed(4)).join(" ")}
-                fill="none" stroke="currentColor" strokeWidth={focused ? 2.4 : 1.35} vectorEffect="non-scaling-stroke"/>
-            </svg>
-            {line.points.map(({score, tokens}, j) => {
-              const selected = active?.line === i && active.index === j;
-              const pressed = pinned?.line === i && pinned.index === j;
-              const point = {line:i, index:j};
-              const left = x(tokens);
-              const top = y(score);
-              return <button key={tokens} className="point" disabled={!enabled}
-                tabIndex={cursor.line === i && cursor.index === j ? 0 : -1}
-                aria-label={[line.name,tasks[line.task],pct(score),tokenText(tokens)].join(" · ")}
-                aria-pressed={pressed} style={{left:position(left),top:position(top)}}
-                onPointerEnter={e => {if (e.pointerType === "mouse") setHover(point);}}
-                onPointerLeave={() => setHover(null)}
-                onFocus={e => {if (e.currentTarget.matches(":focus-visible")) setHover(point);}}
-                onBlur={() => setHover(null)}
-                onKeyDown={e => navigate(e, point)}
-                onClick={() => {setHover(null); setPinned(pressed ? null : point);}}>
-                <i className="symbol" data-task={line.task} aria-hidden="true"/>
-                {selected && <span className="pointTip" aria-hidden="true"
-                  style={{[left>50?"right":"left"]:14,[top<35?"top":"bottom"]:0}}>
-                  <strong>{line.name}</strong> · {tasks[line.task]}
-                  <span>{pct(score)}</span>
-                  {tokenText(tokens)}
-                </span>}
-              </button>;
+        {groups.map((group, t) => <div className="taskGroup" data-labels={t === (task ?? tasks.length - 1)} key={t} role="group" aria-label={group.name}>
+          <button className="taskName" aria-pressed={task === t}
+            onClick={() => {clearPoint(); setTask(task === t ? null : t);}}>{group.name}</button>
+          <div className="tracks">
+            {group.indices.map((i, row) => {
+              const line = lines[i];
+              const enabled = matches(line);
+              const highlighted = active ? active.line === i : enabled;
+              const focused = highlighted && (active || model !== null || task !== null);
+              const last = line.points[pointCount - 1];
+              return <div key={i} className="series" data-muted={!highlighted} data-focused={!!focused}
+                style={{color:line.color}}>
+                <svg className="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points={line.points.map((p,j) => x(j).toFixed(4)+","+y(p.score).toFixed(4)).join(" ")}
+                    fill="none" stroke="currentColor" strokeWidth={focused ? 2.4 : 1.35} vectorEffect="non-scaling-stroke"/>
+                </svg>
+                <svg className="leader" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" x2="100" y1={y(last.score).toFixed(4)} y2={group.labels[row].toFixed(4)}
+                    stroke="currentColor" vectorEffect="non-scaling-stroke"/>
+                </svg>
+                <button className="modelName" style={{top:position(group.labels[row])}}
+                  aria-pressed={model === line.model}
+                  onClick={() => {clearPoint(); setModel(model === line.model ? null : line.model);}}>
+                  <span>{line.name}</span>
+                </button>
+                {line.points.map(({score, tokens}, j) => {
+                  const pressed = pinned?.line === i && pinned.index === j;
+                  const point = {line:i, index:j};
+                  return <button key={tokens} className="point" data-point={i+"-"+j} disabled={!enabled}
+                    tabIndex={cursor.line === i && cursor.index === j ? 0 : -1}
+                    aria-label={[line.name,group.name,pct(score),tokenText(tokens)].join(" · ")}
+                    aria-pressed={pressed} style={{left:position(x(j)),top:position(y(score))}}
+                    onPointerEnter={e => {if (e.pointerType === "mouse") setHover(point);}}
+                    onPointerLeave={() => setHover(null)}
+                    onFocus={e => {if (e.currentTarget.matches(":focus-visible")) setHover(point);}}
+                    onBlur={() => setHover(null)}
+                    onKeyDown={e => navigate(e, point)}
+                    onClick={() => {setHover(null); setPinned(pressed ? null : point);}}/>
+                })}
+              </div>;
             })}
-          </div>;
-        })}
-      </div>
-      <div className="metric bottom">Reasoning tokens</div>
-      <div className="modelKey" role="group" aria-label="Highlight a model">
-        {models.map(({name,color}, i) => <button key={name} aria-pressed={model === i}
-          onClick={() => {clearPoint(); setModel(model === i ? null : i);}}>
-          <i style={{backgroundColor:color}} aria-hidden="true"/>{name}
-        </button>)}
+          </div>
+        </div>)}
       </div>
       <div className="chartHelp">
-        <span>Select a model or task to highlight its lines. Tap a point for details.</span>
-        <button disabled={model === null && task === null && !pinned}
-          onClick={() => {clearPoint(); setModel(null); setTask(null);}}>Reset</button>
+        <span>Select a model or task to highlight it. Tap a point for its score and token count.</span>
+        <button disabled={model === null && task === null && !pinned} onClick={reset}>Reset</button>
       </div>
     </figure>
   </section>;
