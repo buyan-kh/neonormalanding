@@ -27,7 +27,7 @@
 .wetlab summary::marker {content:""}
 .loop .explain {min-height:168px;margin-top:28px;animation:appear .4s both}
 .stepNav,.heading,.toolbar,.toggle {display:flex;align-items:center;gap:10px}
-.stepNav button,.toggle button,.toolbar select {border:1px solid #dce0e3;font-size:12px;padding:6px 12px;background:white;color:#333}
+.stepNav button,.toggle button {border:1px solid #dce0e3;font-size:12px;padding:6px 12px;background:white;color:#333}
 .stepNav button:hover,.toggle button:hover {background:#edf3f5}
 .cycle {position:relative;width:min(100%,445px);margin:auto;aspect-ratio:420/336}
 .cycle svg {width:100%}
@@ -43,38 +43,6 @@
 .arc {transition:transform .55s ease}
 @keyframes orbit {to{rotate:360deg}}
 @keyframes appear {from{opacity:0;translate:0 5px}}
-.heading {justify-content:space-between}
-.toolbar {margin:24px 0 18px;flex-wrap:wrap}
-.toggle {gap:0}
-.toggle button+button {border-left:0}
-.toggle button[aria-pressed=true] {background:#1c2327;color:white;border-color:#1c2327}
-.scale {margin-left:auto}
-.scale small {margin-right:10px}
-.metric.bottom {text-align:right;margin-top:28px}
-.plot {height:clamp(215px,23vw,282px);position:relative;margin:14px 122px 0 36px}
-.vertical,.horizontal,.series,.series svg,.series i,.plotLabel,.plot span {position:absolute}
-.vertical,.horizontal {color:#63696e;font:10px var(--mono)}
-.vertical {height:100%;border-left:1px dashed #d9dfe2;top:0}
-.horizontal {width:100%;border-top:1px dashed #d9dfe2;left:0}
-.horizontal span {right:calc(100% + 10px);transform:translateY(-50%)}
-.vertical span {top:calc(100% + 6px);transform:translateX(-50%)}
-.series {inset:0;pointer-events:none;transition:opacity .18s}
-.series svg {width:100%;height:100%;animation:sweep 1s ease both}
-.series i {width:8px;height:8px;background:currentColor;border:1px solid white;transform:translate(-50%,-50%);border-radius:50%;animation:appear .4s both;pointer-events:auto}
-.series i:hover {box-shadow:0 0 0 4px #0001;z-index:3}
-.plotLabel {font-size:11px;line-height:1.2;font-weight:500;white-space:nowrap;transform:translate(9px,-50%);background:#ffffffe8;animation:appear .4s .55s both;z-index:2}
-@keyframes sweep {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.investor-demo main .bench p {font-size:13px;max-width:80ch;margin:12px 0 22px}
-.bench .table-scroll {overflow:auto;font:13px/1.4 "Helvetica Neue",Arial,sans-serif}
-.bench table {width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bench :is(th,td) {padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
-.bench th {background:#f6f7f8;color:#555d63;font-weight:400;font-size:12px}
-.bench :is(th,td):nth-child(-n+2) {text-align:left}
-.bench :is(th,td):first-child {color:#777;width:36px}
-.bench tr.focused {background:#f2f7f8}
-.bench td i {width:7px;height:7px;display:inline-block;border-radius:50%;margin-right:8px}
-.bench button {font-family:inherit}
-.bench th button:hover {text-decoration:underline}
 @media(max-width:760px){
   .investor-demo .wrap {width:calc(100% - 36px)}
   .investor-demo .campus {margin-bottom:28px}
@@ -89,94 +57,97 @@
   .loop .explain {min-height:144px;margin-top:16px}
   .cycle button {font-size:12px;min-width:74px;padding:6px 4px}
   .cycle button span {font-size:9px}
-  .toolbar {gap:6px;margin-top:17px}
-  .scale small {display:none}
-  .toolbar :is(button,select){font-size:11px;padding:6px}
-  .plot {margin-left:24px;margin-right:89px}
-  .plotLabel {font-size:10px}
-  .bench :is(th,td) {padding:8px 5px;font-size:11px}
-  .bench :is(th,td):first-child {display:none}
-  .bench td i {margin-right:4px}
 }
 @media(prefers-reduced-motion:reduce){.investor-demo *{transition:none!important;animation:none!important}}
 .filaments {animation:orbit 24s linear infinite reverse}
-.bench .table-scroll table {min-width:0}
-.bench .table-scroll :is(td,th) {padding:9px 10px}
-.bench .allScores :is(th,td):nth-child(2) {position:sticky;left:0;background:#fff}
-.bench .allScores th:nth-child(2) {background:#f6f7f8}
-.scatter {margin-right:30px}
-.series:has(i:hover) .plotLabel {animation:none}
-@media(max-width:760px){
-  .bench .table-scroll :is(td,th) {padding:8px 4px}
-  .bench .budgets th button {white-space:normal;line-height:1.3}
-  .bench .budgets :is(th,td):nth-child(2) {padding-left:6px}
-  .scatter {margin-right:16px}
-  .scatter .plotLabel {font-size:9px}
-}
-@media(max-width:710px){
-  .allScores th button {white-space:normal}
-}
-.plotHead {display:flex;justify-content:space-between}
-.series .point {position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;pointer-events:auto;display:grid;place-items:center;color:inherit;animation:appear .35s both;border-radius:50%}
-.series .point::before {content:"";width:9px;height:9px;background:currentColor;border-radius:50%;border:1px solid white}
-.series .point:is(:hover,:focus-visible,[aria-pressed=true]) {box-shadow:0 0 0 1px currentColor;z-index:3}
-.pointReadout {margin:10px 0 18px;min-height:22px;font-size:13px;color:#45525b;line-height:1.55}
-.clearPick {margin-left:12px;color:#006e66;text-decoration:underline}
-@media(max-width:760px){
- .series .point::before {width:8px;height:8px}
- .vertical span {white-space:nowrap}
- .scatter .vertical span {font-size:9px}
-}
-.pointTip {pointer-events:none;background:#182932;color:white;font:11px/1.5 Arial,sans-serif;white-space:nowrap;padding:5px 8px;border-radius:3px;text-align:left}
 .investor-demo .mast {height:78px}
 .investor-demo .mast .brand {font-size:22px}
 .investor-demo .mast nav {font-size:14px;gap:clamp(14px,2.3vw,32px)}
 @media(min-width:761px){.statement h1{font-size:clamp(34px,3.75vw,43px)}}
 .wetlab summary {max-width:255px}
-.bench .plotLabel {font:500 10px/1.15 "Helvetica Neue",Arial,sans-serif;padding:1px 4px;background:color-mix(in srgb,currentColor 13%,white);border-radius:1px;box-shadow:0 0 0 1px white}
-.bench .linked {margin-right:145px;height:clamp(265px,27vw,320px)}
-.bench .linked .point::before {width:8px;height:8px}
-.bench .linked .pointTip {z-index:10}
 @media(max-width:900px){.investor-demo .mast nav{font-size:13px;gap:14px}}
 @media(max-width:760px){
   .investor-demo .mast {height:68px}
   .investor-demo .mast .brand {font-size:20px}
   .investor-demo .mast nav {gap:0}
-  .bench .linked {margin-right:79px;height:285px}
-  .bench .plotLabel {font-size:9px;padding:1px 2px;transform:translate(5px,-50%)}
-  .bench .linked .pointTip {font-size:10px}
 }
-.bench .linked .plotLabel {filter:brightness(.92);font-weight:550}
-.bench .linked .series svg {overflow:visible}
-.bench .linked .series:has(.pointTip) {z-index:6!important}
-@media(max-width:760px){
- .bench .scale {margin-left:0}
-}
+
+/* A single plot for all model/task pairs. */
+.investor-demo main > .bench {width:min(92vw,1240px);margin-inline:calc((100% - min(92vw,1240px))/2)}
 .bench figure {margin:0}
-.bench figcaption {color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px}
-.bench .toolbar {margin-top:18px}
-.bench .scale small {display:block}
-.bench .plotLabel {pointer-events:auto;left:100%;color:inherit}
-.bench .plotLabel b {font-weight:400;margin-left:4px}
-.bench .plotLabel:is(:hover,:focus-visible,[aria-pressed=true]) {outline:1px solid currentColor}
-.bench .linked .point:nth-last-child(2)::before {width:10px;height:10px}
-.bench .table-scroll th[aria-sort]:not([aria-sort=none]) {color:var(--accent);font-weight:500}
-.bench .table-scroll tr.focused td {background:#f2f7f8}
-.bench .pointReadout {min-height:22px}
+.bench .heading,.plotHead,.chartHelp {display:flex;align-items:center;justify-content:space-between}
+.bench figcaption,.chartHelp {color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px}
+.bench .toolbar {margin:20px 0;flex-wrap:wrap;justify-content:space-between}
+.bench .toggle {gap:0}
+.bench .toggle button+button {border-left:0}
+.bench .toggle button[aria-pressed=true] {background:#1c2327;color:white;border-color:#1c2327}
+.bench .scale small {margin-right:10px}
+.taskKey,.modelKey {display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+.modelKey {justify-content:space-between;gap:4px 12px;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.bench :is(.taskKey,.modelKey) button {display:flex;align-items:center;gap:7px;padding:6px 0;font-size:13px;line-height:1.35;color:#343a3e;border-bottom:1px solid transparent;white-space:nowrap}
+.bench :is(.taskKey,.modelKey) button:is(:hover,[aria-pressed=true]) {color:#111;border-color:currentColor}
+.modelKey i {width:9px;height:9px;border-radius:50%}
+.bench .symbol {display:block;width:9px;height:9px;background:currentColor}
+.bench .symbol[data-task="0"] {border-radius:50%}
+.bench .symbol[data-task="1"] {rotate:45deg;scale:.86}
+.bench .symbol[data-task="2"] {clip-path:polygon(50% 0,100% 100%,0 100%);scale:1.18}
+.bench .symbol[data-task="3"] {scale:.92}
+.bench .plot {position:relative;height:clamp(510px,45vw,660px);margin:6px 18px 0 32px}
+.bench .vertical,.bench .horizontal,.bench .series,.bench .series svg,.bench .plot span {position:absolute;pointer-events:none}
+.bench .vertical,.bench .horizontal {color:#60676c;font:11px var(--mono)}
+.bench .vertical {height:100%;border-left:1px dashed #d9dfe2;top:0}
+.bench .horizontal {width:100%;border-top:1px dashed #d9dfe2;left:0}
+.bench .horizontal span {right:calc(100% + 10px);transform:translateY(-50%)}
+.bench .vertical span {top:calc(100% + 7px);transform:translateX(-50%);white-space:nowrap}
+.bench .series {inset:0;transition:opacity .16s}
+.bench .series svg {inset:0;width:100%;height:100%;overflow:visible;opacity:.76;animation:sweep .9s ease both}
+.bench .series[data-muted=true] {opacity:.12}
+.bench .series[data-focused=true] {z-index:1}
+.bench .series[data-focused=true] svg {opacity:1}
+@keyframes sweep {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.bench .point {position:absolute;transform:translate(-50%,-50%);width:15px;height:15px;pointer-events:auto;display:grid;place-items:center;color:inherit;border-radius:50%}
+.bench .point:disabled {pointer-events:none}
+.bench .point .symbol {width:8px;height:8px;box-shadow:0 0 0 1px #fff;pointer-events:none}
+.bench .point:last-child .symbol,.bench .series[data-focused=true] .symbol {width:10px;height:10px}
+.bench .point:is(:hover,:focus-visible,[aria-pressed=true]) {box-shadow:0 0 0 1px currentColor;z-index:2}
+.bench .pointTip {background:#182932;color:white;font:12px/1.5 "Helvetica Neue",Arial,sans-serif;width:max-content;max-width:210px;padding:8px 12px;border-radius:3px;text-align:left}
+.bench .pointTip span {display:block;position:static;font-size:14px;margin-top:3px}
+.bench .metric.bottom {text-align:center;margin-top:32px}
+.chartHelp {gap:12px;font-size:12px}
+.chartHelp button {color:var(--accent);text-decoration:underline;padding:4px 0}
+.chartHelp button:disabled {opacity:.45;cursor:default;text-decoration:none}
+@media(max-width:1080px){
+ .modelKey {display:grid;grid-template-columns:repeat(5,max-content)}
+}
 @media(max-width:760px){
- .bench figcaption {font-size:12px}
- .bench .toolbar {justify-content:space-between}
- .bench .plotLabel b {display:none}
- .bench .pointReadout {min-height:38px;font-size:12px}
- .bench .vertical:nth-child(odd) span {display:none}
- .bench .table-scroll :is(th,td):last-child {display:none}
- .bench .table-scroll th {white-space:normal}
+ .investor-demo main > .bench {width:100%;margin-inline:0}
+ .bench figcaption,.bench :is(.modelKey,.taskKey) button {font-size:12px}
+ .bench .toolbar {margin:12px 0}
+ .bench .plot {height:480px;margin:4px 12px 0 24px}
+ .bench .horizontal span {right:calc(100% + 6px)}
+ .bench .horizontal,.bench .vertical,.bench .metric,.bench small {font-size:10px}
+ .bench .modelKey {grid-template-columns:repeat(3,max-content);gap:2px}
+ .bench .taskKey {gap:2px 12px}
+ .bench .scale {margin-left:auto}
+ .bench .point .symbol {width:6px;height:6px}
+ .bench .point:last-child .symbol {width:8px;height:8px}
+ .bench .pointTip {font-size:11px;max-width:128px;padding:6px 8px}
+ .bench .pointTip span {font-size:12px}
 }
 @media(max-width:520px){
  .bench .toolbar {display:grid;grid-template-columns:1fr auto}
- .bench .toolbar .toggle:first-child {grid-column:1/-1}
- .bench .toolbar .toggle:first-child button {flex:1}
- .bench .toolbar :is(button,select) {font-size:12px;padding:7px 9px}
- .bench .vertical span {font-size:9px}
- .bench .plot {margin-left:22px}
+ .bench .scale {flex-direction:column}
+ .bench .scale small {display:none}
+ .bench .toggle button {width:62px;padding:5px 6px;font-size:11px}
+ .bench .toggle button+button {border-left:1px solid #dce0e3;border-top:0}
+ .bench .taskKey {display:grid;grid-template-columns:1fr 1fr}
+ .bench .plot {height:440px}
+ .bench .vertical:nth-child(even) span {display:none}
+ .bench .modelKey button {font-size:11px;gap:5px}
+ .bench .heading small {text-align:right;max-width:120px}
+}
+@media(max-width:360px){
+ .bench :is(.modelKey,.taskKey) button {font-size:10px;gap:4px}
+ .bench .taskKey {column-gap:6px}
+ .bench .pointTip {max-width:110px}
 }
