@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Norma · Simulated plate workstation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:1fr auto auto;background:#fff;color:#14242e;font:12px/1.4 "Helvetica Neue",Arial,sans-serif}
+main{position:relative;min-height:0;overflow:hidden;background:#e2ebf1}
+canvas{width:100%;height:100%;display:block;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;background:#f0f4f5;z-index:2;padding:22px;text-align:center}
+#load[hidden]{display:none}
+#run{position:absolute;left:9px;bottom:9px;color:white;background:#102431e8;padding:5px 9px;border-radius:3px;font-size:11px}
+#sample{color:#90efdc;margin-right:7px}
+footer,.reading{display:flex;align-items:center;gap:8px;border:1px solid #e0e4e8;padding:7px 10px}
+.reading{display:block;border-bottom:0;line-height:1.45;font-variant-numeric:tabular-nums}
+#result{display:block;font-weight:550}
+#note{color:#526069}
+button,select{font:inherit;cursor:pointer;color:inherit;background:#fff;border:1px solid #d5dce1;padding:4px 9px;border-radius:3px}
+button:hover,select:hover{background:#edf4f8}
+#pause{background:#132838;color:white;min-width:58px}
+label{margin-left:auto;display:flex;align-items:center;gap:6px}
+@media(max-width:390px){body{font-size:11px}.reading{min-height:60px}}
+</style>
+</head>
+<body>
+<main>
+  <div id="load" role="status">Loading MuJoCo…</div>
+  <div id="run"><b id="sample"></b><span id="step"></span></div>
+</main>
+<div class="reading" aria-live="polite"><span id="result"></span><span id="note"></span></div>
+<footer>
+  <button id="pause">Pause</button><button id="reset">Reset</button>
+  <label>Playback<select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+</footer>
+<script src="three.js"></script>
+<script type="module" src="sim.js"></script>
+</body>
+</html>

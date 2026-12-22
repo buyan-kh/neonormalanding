@@ -13,14 +13,14 @@ export type BenchmarkModel = {
 
 export const benchmarkModels: BenchmarkModel[] = [
   { id: "sol", name: "GPT-6.1 Sol", color: "#10A37F", rewardIndex: 0 },
-  { id: "astra", name: "GPT-6 Astra", color: "#10A37F", rewardIndex: 1 },
+  { id: "astra", name: "Astra 6.3", color: "#10A37F", rewardIndex: 1 },
   { id: "kimi", name: "Kimi K3.1 Pro", color: "#7C3AED", rewardIndex: 2 },
-  { id: "opus", name: "Claude Opus 5.5", color: "#D97757", rewardIndex: 3 },
+  { id: "opus", name: "Opus 5.6", color: "#D97757", rewardIndex: 3 },
   { id: "wonder", name: "Muse Wonder", color: "#0064E0", rewardIndex: 4 },
   { id: "argon", name: "Gemini 4 Argon", color: "#1A73E8", rewardIndex: 5 },
   { id: "grok", name: "Grok 4.7", color: "#1A1A1A", rewardIndex: 6 },
   { id: "deepseek", name: "DeepSeek V4.1", color: "#4D6BFE", rewardIndex: 7 },
-  { id: "fable", name: "Fable 5.1", color: "#E8704D", rewardIndex: 8 },
+  { id: "fable", name: "Fable 5.2", color: "#E8704D", rewardIndex: 8 },
 ];
 
 export const referenceColor = "#0A0A0A";

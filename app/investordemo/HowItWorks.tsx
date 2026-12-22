@@ -1,25 +1,55 @@
 "use client";
 
 import { useState } from "react";
+import { Spot } from "./Spot";
 
 const steps = [
-  { label: "THE SETUP", title: "We turn science into a test.", description: "We give an AI a realistic workspace: scientific data, tools, and a problem to solve.", example: "EXAMPLE / Find signs of cancer returning in a blood sample." },
-  { label: "THE WORK", title: "The AI works through the problem.", description: "It can read files, run code, and make decisions—like a scientist working through a real task.", example: "WORKSPACE / Data + tools + instructions" },
-  { label: "THE FEEDBACK", title: "Our software checks its answer.", description: "A grader compares the result with a known answer and gives a score. AI labs can use that feedback to train and test their models.", example: "REINFORCEMENT LEARNING / Practice → feedback → improvement" },
-  { label: "THE BUSINESS", title: "AI labs pay for the tests.", description: "We sell packs of these environments to AI labs. A proposed 200-task pack is $400k, or $800k for exclusive access.", example: "CUSTOMER / AI labs building better science models" },
+  ["Ask","Start with a question","Do drugs A and C work better together? We give the AI earlier results and a limited number of tests.","07-task"],
+  ["Predict","Write down the prediction","If 80% of cells survive A and 70% survive C, we’d expect 56% to survive both if the drugs act independently.","06-records"],
+  ["Choose","Pick the next test","Should we try a new pair or double-check an earlier result? The AI explains what it could learn from each choice.","03-work"],
+  ["Run","Send the samples to the reader","The robot moves the plate into place. The scanner reads the samples twice so we can check whether the numbers agree.","02-samples"],
+  ["Verify","Look for disagreement","The first reading shows 30% survival. The second shows 58%. That gap is too large to trust either reading, so the robots repeat the test.","04-grade"],
+  ["Learn","Use the repeat to decide","The repeat gives 54% and 56%. Both are close to the original prediction of 56%. The AI can now move on to a different pair.","08-score"],
 ];
 
-export function HowItWorks() {
-  const [index, setIndex] = useState(0);
-  const step = steps[index];
-  return (
-    <section className="walkthrough" aria-labelledby="walkthrough-heading">
-      <div className="walkthrough-heading"><div><p className="label">How it works / 4 steps</p><h2 id="walkthrough-heading">What we do, simply.</h2></div><p>An RL environment is a place where AI can practice a task and learn from feedback.</p></div>
-      <div className="walkthrough-box">
-        <div className="walkthrough-tabs" aria-label="Choose a step">{steps.map((item, i) => <button key={item.label} type="button" onClick={() => setIndex(i)} aria-current={i === index ? "step" : undefined}><span>0{i + 1}</span> {item.label}</button>)}</div>
-        <div className="walkthrough-content" aria-live="polite" aria-atomic="true"><div key={index} className="walkthrough-copy"><p className="label">STEP 0{index + 1} / {step.label}</p><h3>{step.title}</h3><p>{step.description}</p><div className="walkthrough-example">{step.example}</div></div></div>
-        <div className="walkthrough-controls"><span className="label">0{index + 1} / 04</span><div><button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0}>← Back</button><button className="walkthrough-next" type="button" onClick={() => setIndex(index === steps.length - 1 ? 0 : index + 1)}>{index === steps.length - 1 ? "Start again ↻" : "Next step →"}</button></div></div>
+export function HowItWorks(){
+  const [step,setStep]=useState(0);
+  return <section id="process" className="band loop">
+    <div>
+      <h2>How it works</h2>
+      <div className="explain" aria-live="polite" key={step}>
+        <small>0{step+1} / 06</small>
+        <h3>{steps[step][1]}</h3><p>{steps[step][2]}</p>
       </div>
-    </section>
-  );
+      <div className="stepNav">
+        <button onClick={()=>setStep((step+5)%6)} aria-label="Previous step">←</button>
+        <button onClick={()=>setStep((step+1)%6)}>{steps[(step+1)%6][0]} →</button>
+      </div>
+    </div>
+    <div className="cycle">
+      <svg viewBox="0 0 420 336" aria-hidden="true" fill="none">
+        <g transform="translate(210 168)">
+          <g className="filaments">
+          {Array.from({length:22},(_,i)=>
+            <ellipse key={i} rx="151" ry="114" transform={`rotate(${i*8.18})`} stroke={i%3?"#7ab9bc":"#699bc9"} strokeWidth=".76" opacity=".48"/>
+          )}
+          </g>
+          {[30,90,150,210,270,330].map(angle=><path key={angle} d="M-4 -137L2 -133L-4 -129" transform={`rotate(${angle})`} stroke="#086c62" strokeWidth="1.6"/>)}
+          <circle r="133" stroke="#18857d" strokeDasharray="1 6"/>
+          <circle className="pulse" r="133" stroke="#01897f" strokeWidth="2.4" strokeDasharray="61 774.66" strokeLinecap="round"/>
+          <circle className="pulse" r="133" stroke="#ec7246" strokeWidth="5" strokeDasharray=".1 835.56" strokeDashoffset="-60" strokeLinecap="round"/>
+          <g style={{transform:`rotate(${step*60}deg)`}} className="arc">
+            <path d="M-65 -115.9 A133 133 0 0 1 65 -115.9" stroke="#006d64" strokeWidth="1.6"/>
+          </g>
+        </g>
+      </svg>
+      <div className="core" key={step}><Spot name={steps[step][3]}/></div>
+      {steps.map(([name],i)=>{
+        const [left,top]=[[50,10],[81,30],[81,70],[50,90],[19,70],[19,30]][i];
+        return <button key={name} style={{left:left+"%",top:top+"%"}} aria-pressed={i===step} onClick={()=>setStep(i)}>
+          <span>0{i+1}</span> {name}
+        </button>;
+      })}
+    </div>
+  </section>
 }

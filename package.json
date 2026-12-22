@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "next": "latest",
+    "next": "16.4.6",
     "react": "latest",
     "react-dom": "latest",
     "resend": "^6.35.0",

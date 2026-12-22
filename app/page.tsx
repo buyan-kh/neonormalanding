@@ -4,5 +4,5 @@ export { default } from "./investordemo/page";
 
 export const metadata: Metadata = {
   title: "Neo Norma",
-  description: "Verifiable scientific environments for AI training and evaluation.",
+  description: "Training AI to choose the next experiment in life sciences.",
 };

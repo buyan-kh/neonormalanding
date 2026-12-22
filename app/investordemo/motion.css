@@ -1,0 +1,95 @@
+.panorama video,.panorama canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
+.panorama canvas {object-fit:fill;pointer-events:none}
+.playback {position:absolute;right:18px;bottom:10%;width:36px;height:36px;display:grid;place-items:center;background:#ffffffdc;border-radius:50%;cursor:pointer}
+.playback:hover {background:#fff}
+.investor-demo .campus {margin-bottom:54px}
+.investor-demo .actions a,.steps button {cursor:pointer}
+.investor-demo .row-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.examples h2,.brief summary {font-size:clamp(23px,2vw,31px);letter-spacing:-.035em;line-height:1.25}
+.test-grid {display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px;align-items:start}
+.test-grid details,.reach>div {border-top:1px solid #e0e2e5}
+.test-grid summary,.brief summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:24px}
+.investor-demo summary::-webkit-details-marker {display:none}
+.investor-demo summary::after {content:"+";margin-left:auto;font:300 21px Arial;color:#777}
+.investor-demo details[open]>summary::after {content:"−"}
+.test-grid summary {padding:18px 0;min-height:124px;font-size:clamp(16px,1.3vw,20px);line-height:1.28;font-weight:500;letter-spacing:-.012em}
+.test-grid small {display:block;color:#686b70;font-size:13px;margin-bottom:6px;font-weight:400}
+.test-grid details p {color:#54575d;font-size:15px;line-height:1.5;margin:0 0 18px}
+.test-grid strong {display:block;font-weight:500;color:#111}
+.trace {width:23%;flex:none;border:1px solid #dee1e4;border-radius:10px}
+.trace path {stroke-dasharray:130 5;animation:stream 5s linear infinite}
+.investor-demo .walkthrough,.spread {display:grid;grid-template-columns:39% 55%;gap:6%;align-items:center;border:0}
+.investor-demo .spread {grid-template-columns:55% 39%;padding-bottom:90px}
+.investor-demo :is(.spread,.walkthrough,.reach) h2 {letter-spacing:-.045em;font-weight:400;font-size:clamp(35px,3.45vw,56px);line-height:1.07}
+.spread p,.steps p,.reach p {margin:18px 0 24px;font-size:clamp(16px,1.36vw,21px);line-height:1.58;color:#565a60;max-width:39em}
+.step-tabs {display:flex;gap:7px;margin:20px 0}
+.step-tabs button {border-bottom:1px solid #ddd;padding:8px 16px;color:#686868}
+.step-tabs button[aria-current] {border-color:#0b877e;color:#006a64}
+.step-copy {min-height:182px}
+.step-copy p {margin:8px 0;font-size:16px}
+.step-copy h3,.reach h3 {font-size:21px;letter-spacing:-.02em;font-weight:450}
+.step-copy small {display:block;font-size:14px;color:#616970}
+.steps .actions {margin-top:14px}
+.steps .actions button {padding:6px 0;border-bottom:1px solid #aaa}
+.steps button:disabled {opacity:.35;cursor:default}
+.pathway {position:relative;border-left:1px solid #dedfe1}
+.pathway svg,.stack svg {width:100%;display:block}
+.pathway>div {position:absolute;transform:translate(-50%,-50%);width:17%;opacity:.55;transition:opacity .3s}
+.pathway>div.current {opacity:1}
+.pathway .science-spot {aspect-ratio:1.42;transition:transform .4s}
+.pathway .current .science-spot {transform:translateY(-4%) scale(1.1)}
+.pathway figcaption {position:absolute;top:103%;font-size:11px;color:#666}
+.plate {animation:float-layer 5s ease-in-out infinite}
+.flow {stroke-dasharray:9 4;animation:stream 5s linear infinite}
+.dial {animation:turn 8s linear infinite}
+#calibration>div {max-width:none;padding:60px 0}
+#calibration h2 {font-size:clamp(28px,3vw,48px);letter-spacing:-.04em;margin-top:15px;max-width:24em}
+#calibration>div>div:first-child>p:first-child {font-size:18px;letter-spacing:0;color:#111}
+#calibration>div>div:first-child>p:last-child {font-size:17px;margin-bottom:32px}
+#calibration .benchmark-stat {padding:20px 18px}
+#calibration .benchmark-stat dt {font-size:11px}
+#calibration .benchmark-stat dd:nth-child(2) {font-size:32px;letter-spacing:-.04em}
+.brief {border-block:1px solid #e1e3e6}
+.brief summary {padding:28px 0}
+.investor-demo .reach {display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:start;gap:4%;border:0}
+.reach>div {padding-top:20px}
+.reach p {font-size:16px}
+.investor-demo .footer {border:0}
+.footer-inner {border-top:1px solid #ddd;justify-content:flex-start;gap:26px;font-size:14px;flex-wrap:wrap}
+.footer-inner>span {margin-left:auto;color:#636466}
+.signal {height:85px;display:flex;align-items:end;overflow:hidden;mask-image:linear-gradient(transparent,#000)}
+.signal i {flex:1;background:linear-gradient(#f2f5f8,#b8c3ce);transform-origin:bottom;animation:wave-edge 3s infinite alternate ease-in-out}
+@keyframes wave-edge {to{transform:scaleY(.42)}}
+@keyframes turn {to{stroke-dashoffset:-303}}
+@keyframes stream {to{stroke-dashoffset:-135}}
+@keyframes float-layer {50%{transform:translateY(-7px)}}
+@keyframes arrive {from{opacity:.1;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference) {
+  @supports(animation-timeline:view()){
+    :is(.test-grid details,.steps,.pathway,.spread,.reach>div) {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .draw-line {stroke-dasharray:700;animation:ink linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes ink {from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+  }
+}
+@media(max-width:850px){
+  .test-grid,.investor-demo .walkthrough,.investor-demo .spread,.investor-demo .reach {grid-template-columns:1fr;gap:0}
+  .test-grid summary {min-height:100px;gap:14px}
+  .trace {max-width:122px}
+  .pathway {margin:44px 0 25px}
+  .spread figure {order:2;margin-top:18px}
+  .reach>div {margin-top:28px}
+  .footer-inner {gap:16px}
+  .footer-inner>span {margin-left:0}
+  .step-copy {min-height:172px}
+}
+@media(max-width:760px){
+  .panorama video {object-position:94% center}
+  .playback {bottom:auto;top:16px;right:12px}
+  .test-grid small {font-size:12px}
+  .pathway text {font-size:19px}
+  .stack text {font-size:19px}
+  .footer-inner .brand {width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .investor-demo * {animation:none!important;transition:none!important}
+}

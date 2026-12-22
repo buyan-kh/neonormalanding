@@ -102,7 +102,7 @@ export function Evaluation({ showExplorer = true }: { showExplorer?: boolean }) 
       <section id="calibration" className="scroll-mt-32 border-t border-[#0A0A0A]/20">
         <div className="mx-auto w-full max-w-[1080px] px-4 py-10 md:px-6">
           <Reveal>
-          <p className="text-[13px] tracking-[0.18em] text-[#525252]">02 // BENCHMARKS</p>
+          <p className="text-[13px] tracking-[0.18em] text-[#525252]">Evaluations</p>
           <h2 className="mt-4 max-w-[30em] text-[24px] leading-[1.15] md:text-[28px]">
             {best ? `The highest estimated score reaches ${formatShare(best.mean)} of the reference.` : "Benchmarks"}
           </h2>
@@ -137,7 +137,7 @@ export function Evaluation({ showExplorer = true }: { showExplorer?: boolean }) 
             <RewardChart taskId={taskId} modelId={modelId} onPick={(task, model) => openMiss(task, model, false)} />
           </Reveal>
           <p className="mt-3 max-w-[72ch] text-[13px] leading-relaxed text-[#5A5852]">
-            Scores across four tasks. Click a point to explore the task.
+            Illustrative scores across four tasks. Select a point to highlight it.
           </p>
 
           <Reveal className="mt-6 border border-[#0A0A0A]/10">
@@ -194,7 +194,7 @@ export function Evaluation({ showExplorer = true }: { showExplorer?: boolean }) 
             </div>
           </Reveal>
           <p className="mt-3 max-w-[72ch] text-[13px] leading-relaxed text-[#5A5852]">
-          Means use the measured runs only. Reward is the deterministic grader, not an LLM judge. {" "}
+          These scores are estimates for the demo. In a test run, code checks the submitted answer against a reference.
           </p>
         </div>
       </section>

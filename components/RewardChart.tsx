@@ -51,7 +51,7 @@ function yOf(score: number) {
 function tokenT(tokens: number, linearWeight: number) {
   const log = (Math.log10(tokens) - Math.log10(TOKEN_MIN)) / (Math.log10(TOKEN_MAX) - Math.log10(TOKEN_MIN));
   const linear = (tokens - TOKEN_MIN) / (TOKEN_MAX - TOKEN_MIN);
-  return log + (linear - log) * linearWeight;
+  return Number((log + (linear - log) * linearWeight).toFixed(12));
 }
 
 function layout(linearWeight: number): Point[] {
