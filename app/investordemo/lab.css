@@ -91,7 +91,7 @@
 .bench .symbol[data-task="1"] {rotate:45deg;scale:.86}
 .bench .symbol[data-task="2"] {clip-path:polygon(50% 0,100% 100%,0 100%);scale:1.18}
 .bench .symbol[data-task="3"] {scale:.92}
-.bench .plot {position:relative;height:clamp(285px,27vw,320px);margin:6px 18px 0 32px}
+.bench .plot {position:relative;height:clamp(285px,27vw,320px);margin:14px 18px 0 32px}
 .bench .vertical,.bench .horizontal,.bench .series,.bench .series svg,.bench .plot span {position:absolute;pointer-events:none}
 .bench .vertical,.bench .horizontal {color:#60676c;font:11px var(--mono)}
 .bench .vertical {height:100%;border-left:1px dashed #d9dfe2;top:0}
@@ -121,7 +121,7 @@
 @media(max-width:760px){
  .bench figcaption,.bench :is(.modelKey,.taskKey) button {font-size:12px}
  .bench .toolbar {margin:12px 0}
- .bench .plot {height:285px;margin:4px 12px 0 24px}
+ .bench .plot {height:285px;margin:12px 14px 0 26px}
  .bench .horizontal span {right:calc(100% + 6px)}
  .bench .horizontal,.bench .vertical,.bench .metric,.bench small {font-size:10px}
  .bench .modelKey {grid-template-columns:repeat(3,max-content);gap:2px}
