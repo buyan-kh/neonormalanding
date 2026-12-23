@@ -4,6 +4,18 @@ const safe = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 const pct = (x) => (x == null ? '—' : (100 * x).toFixed(1) + '%')
 const num = (x) => (x == null ? '—' : x.toFixed(2))
 const sign = (x) => (x > 0 ? '+' + num(x) : num(x))
+// Translate recorded values only at the display boundary. Replays and submissions use the originals.
+function label(value) {
+  switch (value) {
+    case 'Probe selection': return 'Scan selection'
+    case 'Abstain': return 'Withhold answer'
+    case 'Dispatch': return 'Start scan'
+    case 'Gantry': return 'Overhead lift'
+    case 'Dock': return 'Move into position'
+    case 'Commit': return 'Submit answer'
+    default: return value
+  }
+}
 // Keep the trial record intact. Only translate the simulator's stock notes for display.
 function explainNote(value) {
   return String(value)
@@ -36,14 +48,14 @@ function showDecision(decision, done) {
   const pick = decision.notes?.['Experiment selector']?.match(/^(N\d+)-([AB]) /)
   const brief = []
   if (!done && pick) brief.push(['Next scan', pick[1] + ' on scanner ' + pick[2]])
-  if (!done && lead) brief.push(['Most likely rule', lead[1] + ' · ' + lead[2]])
+  if (!done && lead) brief.push(['Most likely rule', label(lead[1]) + ' · ' + lead[2]])
   if (!done && !brief.length && notes.length) brief.push(['Next choice', explainNote(notes[0][1])])
   $('decisionBrief').innerHTML = brief
     .map(([label, value]) => '<p><span>' + label + '</span>' + safe(value) + '</p>')
     .join('')
 }
 function options(id, items, value) {
-  $(id).replaceChildren(...items.map((x) => new Option(x === "Probe selection" ? "Scan selection" : x, x)))
+  $(id).replaceChildren(...items.map((x) => new Option(label(x), x)))
   if (items.includes(value)) $(id).value = value
 }
 const err = (e) => {
@@ -76,7 +88,7 @@ const [db, ablation, intervention, team, calibration] = await Promise.all(
   ),
 )
 const archiveModes = [...db.modes, 'Single', 'Panel']
-const cells = { Base: 'Neither rule', R: 'Repeat first scan', V: 'Critic veto', RV: 'Repeat and veto' }
+const cells = { Base: 'Neither rule', R: 'Repeat first scan', V: 'Withhold if unsure', RV: 'Both checks' }
 $('factor').innerHTML =
   '<table><tr><th>Configuration</th><th>Solved / 420</th><th>Accuracy</th><th>Withheld answers</th><th>Wrong claims</th></tr>' +
   Object.entries(cells)
@@ -99,19 +111,19 @@ $('factor').innerHTML =
     .join('') +
   '</table>'
 const points = ([v, l, h]) =>
-  sign(v * 100) + ' points (95% interval ' + sign(l * 100) + ' to ' + sign(h * 100) + ')'
+  sign(v * 100) + ' points (95% confidence range ' + sign(l * 100) + ' to ' + sign(h * 100) + ')'
 $('contrast').textContent =
-  'Veto ' +
+  'Withholding uncertain answers changed accuracy by ' +
   points(ablation.veto) +
-  '. Repeating ' +
+  '. Repeating the first scan changed it by ' +
   points(ablation.replicate) +
-  '. The repeat interval includes zero.'
+  '. For repeat scans, the range includes zero.'
 $('paired').textContent =
   'Council minus Solo across all tasks, ' +
   points(db.paired) +
-  '. Conflict counts show how many trials contained a conflicting repeat. A dash means there were no eligible cases.'
+  '. Conflicts count trials where repeat scans disagreed more than expected. A dash means there were no cases to score.'
 $('effects').innerHTML =
-  '<table><tr><th>Strategy</th><th>Change in local evidence</th><th>Change in accuracy, 95% interval</th><th>Helped / 280</th><th>Hurt / 280</th></tr>' +
+  '<table><tr><th>Strategy</th><th>Information gained</th><th>Accuracy change</th><th>Helped / 280</th><th>Hurt / 280</th></tr>' +
   Object.entries(intervention.results)
     .map(
       ([m, r]) =>
@@ -161,7 +173,7 @@ $('team').innerHTML =
 $('teamEffect').textContent =
   'Panel minus Single, ' +
   points(team.paired) +
-  '. The comparison mixes role assignment, inference and voting rules.'
+  '. The teams also used different ways of sharing information and voting, so team size alone cannot explain the difference.'
 $('team').onclick = (e) => {
   if (!e.target.dataset.mode) return
   options('mode', archiveModes, e.target.dataset.mode)
@@ -398,13 +410,13 @@ function refresh() {
         (live
           ? 'Live'
           : alternate
-            ? 'Intervention'
+            ? 'Changed scan 2'
             : team.results[$('mode').value]
               ? 'Panel study'
               : 'Recorded')
   $('action').textContent = e
-    ? [e.plate, e.kind, e.location || e.station].filter(Boolean).join('  ·  ')
-    : 'Ready for dispatch'
+    ? [e.plate, label(e.kind), label(e.location || e.station)].filter(Boolean).join('  ·  ')
+    : 'Ready to scan'
   $('metrics').innerHTML =
     '<div><strong>' +
     (12 - h.reduce((v, r) => v + r.cost, 0)) +
@@ -429,9 +441,9 @@ function refresh() {
   $('verdict').textContent = done
     ? (score.correct ? 'Correct' : 'Missed') +
       ' · ' +
-      decision.claim +
+      (decision.claim === 'Abstain' ? 'Answer withheld' : decision.claim) +
       ' / Target ' +
-      score.target +
+      label(score.target) +
       (score.recovery ? ' · Recovered' : '') +
       (score.complete ? '' : ' · No experiments')
     : ''
@@ -463,7 +475,7 @@ function refresh() {
       ? '<button data-t="' +
         length() +
         '">Final · ' +
-        safe(decision.claim) +
+        safe(label(decision.claim)) +
         '<span>' +
         pct(decision.confidence) +
         '</span></button>'
@@ -476,7 +488,7 @@ function refresh() {
           '<tr><td>' +
           v.plate +
           '</td><td>' +
-          safe(v.decision.claim) +
+          safe(label(v.decision.claim)) +
           '</td><td>' +
           pct(v.decision.confidence) +
           '</td><td>' +
@@ -508,7 +520,7 @@ function refresh() {
         '<div class="num">T ' +
         v.at +
         ' &nbsp; ' +
-        [v.plate, v.kind, v.location, v.ready ? 'Available T ' + v.ready : ''].filter(Boolean).join(' · ') +
+        [v.plate, label(v.kind), label(v.location), v.ready ? 'Available T ' + v.ready : ''].filter(Boolean).join(' · ') +
         '</div>',
     )
     .join('')
@@ -704,7 +716,7 @@ function formula(a) {
     : op + '(' + vs.join(', ') + ')'
 }
 $('guide').innerHTML =
-  '<p>Each plate resets s and r to zero. Apply the two input pairs [x,u] in order. Output and both updates use the old states. Read the second output. Independent noise instead draws uniformly from −6 to 6. Flag a conflict if repeated readings differ by more than the combined error bounds.</p>' +
+  '<p>Each plate resets s and r to zero. Apply the two input pairs [x,u] in order. Output and both updates use the old states. Read the second output. Independent noise instead draws uniformly from −6 to 6. Flag a conflict when the gap between readings is too large for normal scanner error to explain.</p>' +
   Object.entries(db.plates)
     .map(([p, v]) => '<code>' + p + ' ' + JSON.stringify(v) + '</code>')
     .join(' &nbsp; ') +

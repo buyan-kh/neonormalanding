@@ -219,18 +219,23 @@
         </article>
         <details>
           <summary>How to read and verify the results</summary>
-          <p>Only the pooled comparison with Uniform is the primary test. Comparing with Static isolates the
-            value of changing the next tile after seeing earlier readings. The error scale comes from 96 calibration tiles.</p>
+          <p>Our main test uses <strong>All scanners</strong>. It compares Adaptive with Uniform, which
+            scans tiles in random order. Comparing Adaptive with Static shows whether choosing the next
+            tile based on earlier readings helped.</p>
           <p>
-            The model fits 192 historical tiles, calibrates on 96 and chooses from 24 possible checks. A
-            separate referee evaluates 384 unseen tiles per scanner after the decisions are locked. Intervals
-            use paired differences over 128 independent block means, each averaging 128 twin pairs. The two
-            scanners share their original model, tile coordinates and disturbances.
+            The model learned from 192 tiles. We used another 96 to estimate how much readings normally vary.
+            Each strategy could choose from 24 tiles. After the final choice, we scored each scanner on
+            384 tiles the model hadn’t seen.
           </p>
           <p>
-            The strategies already know the nine possible states. This study uses fresh synthetic
-            cases. This doesn’t show that the model can handle <a href="/lab/training.html#stress">unfamiliar patterns</a>. Ties in the plot
-            can hide overlapping lines. Use the table to inspect each step.
+            We paired scanners that shared the same starting model, tiles and random noise.
+            We averaged the differences in each group of 128 pairs, then used 128 independent
+            group averages to calculate the 95% confidence range.
+          </p>
+          <p>
+            All four strategies knew the nine possible scanner settings. This test doesn’t tell us how well
+            they handle <a href="/lab/training.html#stress">unfamiliar patterns</a>.
+            If lines overlap, the table shows each score.
           </p>
           <a href="/lab/training/orientation.json" download>Download scanner test results ↓</a>
         </details>
@@ -249,16 +254,15 @@
             <article>
               <h3>Choose the next tile</h3>
               <p>
-                Each scan reveals three noisy readings. The model updates all nine probabilities using the
-                calibration error. Adaptive suggests a tile on which plausible states disagree most, after
-                accounting for noise. Static uses the initial probabilities throughout. Uniform follows a random
-                order.
+                Each scan gives three readings. The model uses the usual amount of scanner noise to update
+                how likely each fault is. Adaptive picks a tile that best separates the likely explanations.
+                Static sticks to the original plan. Uniform picks tiles in random order.
               </p>
             </article>
             <article>
               <h3>Make a diagnosis</h3>
               <p>
-                Commit after four scans. Every strategy faces the same test tiles and the same underlying fault.
+                Give your diagnosis after four scans. Every strategy faces the same test tiles and the same underlying fault.
                 Blind spends no scans and always trusts the scanner. Only the four-scan strategies share the
                 same budget. A confident guess can be wrong.
               </p>
@@ -271,9 +275,8 @@
               mode contributes to the measured study.
             </p>
             <p>
-              The 3D view illustrates selected tile movements. MuJoCo drives the cart and gantry motion.
-              Scripted grasping and a statistical simulator generate the display and readings. This tests a
-              known set of faults in a fictional system. It provides no evidence about real instruments.
+              The animation shows how tiles move. A separate program simulates the readings.
+              The results cover the faults built into this simulation. We haven’t tested real scanners here.
             </p>
           </details>
         </details>

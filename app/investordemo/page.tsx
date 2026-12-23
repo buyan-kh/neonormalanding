@@ -38,14 +38,14 @@ const examples = [
   {
     name: "Model training",
     question: "Do past mistakes help a model learn?",
-    result: "Choosing changes based on past errors beat choosing at random in 29 of 32 cases. We tested both models on tiles they had never seen.",
+    result: "A separate simulation uses tiles instead of plates. On new tiles, the model that learned from past mistakes made smaller errors than the model that tried random changes in 29 of 32 cases.",
     link: "Compare prediction errors",
     href: "/lab/training.html#study",
   },
   {
     name: "Scanner diagnosis",
     question: "Can four scans reveal a reversed setting?",
-    result: "Across 32,768 simulated scanners, choosing each tile based on earlier readings gave the right diagnosis 99.3% of the time. Random choices reached 96.6%.",
+    result: "In the scanner simulation, programs choose from 24 tiles. Across 32,768 simulated scanners, choosing tiles based on earlier readings gave 99.3% correct diagnoses. Random choices reached 96.6%.",
     link: "Compare 4 scanning strategies",
     href: "/lab/field.html#study",
   },
@@ -101,11 +101,11 @@ export default function InvestorDemo() {
         <div id="brief">
           <details className="brief">
             <summary>Investor brief</summary>
-        <section className="section"><div className="section-heading"><span className="label">03 / Business model</span><h2>AI teams pay for<br />our tests.</h2></div><div className="pricing-grid"><div><span className="label">TRIAL / PROPOSED</span><strong>$5k–$15k</strong><p>5–15 tests. The trial fee can count toward a larger order.</p></div><div><span className="label">ANNUAL LICENSE / PROPOSED</span><strong>$400k</strong><p>A one-year license for 200 tests.</p></div><div><span className="label">EXCLUSIVE / PROPOSED</span><strong>$800k</strong><p>200 tests made for or reserved for one buyer.</p></div></div><p className="footnote">We sell directly to AI teams. We can share sales with the partners who provide data.</p></section>
+        <section className="section"><div className="section-heading"><span className="label">01 / Business model</span><h2>AI teams pay for<br />our tests.</h2></div><div className="pricing-grid"><div><span className="label">TRIAL / PROPOSED</span><strong>$5k–$15k</strong><p>5–15 tests. The trial fee can count toward a larger order.</p></div><div><span className="label">ANNUAL LICENSE / PROPOSED</span><strong>$400k</strong><p>A one-year license for 200 tests.</p></div><div><span className="label">EXCLUSIVE / PROPOSED</span><strong>$800k</strong><p>200 tests made for or reserved for one buyer.</p></div></div><p className="footnote">We sell directly to AI teams. We can share sales with the partners who provide data.</p></section>
 
-        <section className="section"><div className="section-heading"><span className="label">04 / Market</span><h2>A big market.<br />A focused start.</h2></div><div className="market-grid"><div><span className="label">BROADER MARKET / 2025</span><strong>$37B</strong><p>Estimated spending by businesses on generative AI in 2025. <a href="https://menlovc.com/perspective/2025-the-state-of-generative-AI-in-the-enterprise/">Menlo Ventures ↗</a></p></div><div><span className="label">EXAMPLE</span><strong>$16M</strong><p>If 10 AI teams each bought four $400k packs per year. This is an example, not a forecast.</p></div></div><p className="footnote">We start with AI teams building models for science, then expand to more fields and data partners. We don’t yet know how many teams would buy these tests.</p></section>
+        <section className="section"><div className="section-heading"><span className="label">02 / Market</span><h2>A big market.<br />A focused start.</h2></div><div className="market-grid"><div><span className="label">BROADER MARKET / 2025</span><strong>$37B</strong><p>Estimated spending by businesses on generative AI in 2025. <a href="https://menlovc.com/perspective/2025-the-state-of-generative-AI-in-the-enterprise/">Menlo Ventures ↗</a></p></div><div><span className="label">EXAMPLE</span><strong>$16M</strong><p>If 10 AI teams each bought four $400k packs per year. This is an example, not a forecast.</p></div></div><p className="footnote">We start with AI teams building models for science, then expand to more fields and data partners. We don’t yet know how many teams would buy these tests.</p></section>
 
-        <section className="section roadmap"><div className="section-heading"><span className="label">06 / What comes next</span><h2>More science.<br />Harder problems.</h2></div><div className="roadmap-grid"><div><span className="label">NOW</span><p>Tests that software can score automatically.</p></div><div><span className="label">NEXT</span><p>Longer problems and more partners with real data.</p></div><div><span className="label">LONG TERM</span><p>A library of tests covering many areas of science.</p></div></div></section>
+        <section className="section roadmap"><div className="section-heading"><span className="label">03 / What comes next</span><h2>More science.<br />Harder problems.</h2></div><div className="roadmap-grid"><div><span className="label">NOW</span><p>Tests that software can score automatically.</p></div><div><span className="label">NEXT</span><p>Longer problems and more partners with real data.</p></div><div><span className="label">LONG TERM</span><p>A library of tests covering many areas of science.</p></div></div></section>
           </details>
         </div>
         <section className="reach" id="contact">

@@ -21,6 +21,8 @@ export function Header() {
         <a href="/lab">Norma Lab</a>
         <a href="#process">How it works</a>
         <a href="#examples">Tests</a>
+        <a href="/marketplace">Marketplace</a>
+        <a href="/thesis">Thesis</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>

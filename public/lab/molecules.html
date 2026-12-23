@@ -67,9 +67,9 @@
       <section id="notes" aria-label="Study details">
         <details id="counts">
           <summary>How did 646,417 records become 107 matches?</summary>
-          <p>We checked that each published score matched the test and the active or inactive label in the original LIT-PCBA screening records. We then looked for exact chemical structures in two test sets that we had set aside before training. We counted differences in charge, salt form or 3D arrangement as different structures.</p>
+          <p>We checked that each published score matched the test and the active or inactive label in the LIT-PCBA drug-screening dataset. We then looked for exact chemical structures in two test sets that we had set aside before training. We counted differences in charge, salt form or 3D arrangement as different structures.</p>
           <p>Of 975 structures in the Ames test set, 92 matched. Of 672 in the Biogen set, 16 matched. One was in both sets, giving 92 + 16 − 1 = 107 distinct structures across 603 records.</p>
-          <p>A second implementation reproduced the counts using the same chemical structure parser. A match between structures does not establish that the labs tested identical samples under identical conditions.</p>
+          <p>We repeated the count with a second program and got the same totals. Both programs used the same software to read chemical structures. A match between structures does not establish that the labs tested identical samples under identical conditions.</p>
         </details>
         <details>
           <summary>Did repeated tests always agree?</summary>

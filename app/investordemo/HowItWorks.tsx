@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  ["Ask","Is there a pattern in the readings?","In trial 28, an agent has 12 credits to decide whether the scanner readings follow a rule or come from random noise.","07-task"],
+  ["Ask","Is there a pattern in the readings?","In trial 28, the program has 12 credits to spend on scans. Scanner A costs 2 credits per scan. Scanner B costs 3.","07-task"],
   ["Predict","Make a prediction","If a rule explains the readings, scanning the same plate again should give a similar number.","06-records"],
-  ["Choose","Change one decision","The agent first scanned plate N01 twice. In the replay, we switch the second scan to N03 and let the agent choose what comes next.","03-work"],
-  ["Run","Check the same plate three times","The agent picks plate N04. Scanner A reads 1, scanner B reads 5, then scanner A reads 1 again.","02-samples"],
+  ["Choose","Change one decision","The program scanned N01 twice. We switch the second scan to N03 and let the program choose the next plate.","03-work"],
+  ["Run","Check the same plate three times","The program picks plate N04. Scanner A reads 1, scanner B reads 5, then scanner A reads 1 again.","02-samples"],
   ["Verify","Check the gap","Normal scanner error explains a gap of up to one point. These readings differ by four.","04-grade"],
-  ["Learn","Revise the answer","In the original run the agent held back. With the new evidence it correctly identifies random noise.","08-score"],
+  ["Learn","Revise the answer","The program originally withheld its answer. After the change, it correctly identifies random noise.","08-score"],
 ];
 
 const holdAfterDrawing = 1000;

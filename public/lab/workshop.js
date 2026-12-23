@@ -85,7 +85,7 @@ function show() {
   })
   const move = paths[arm][decision]
   get('exampleNote').textContent =
-    'Starting average error on validation tiles ' +
+    'Starting average error on check tiles ' +
     source.practice[world].base.toFixed(4) +
     '. ' +
     policy[arm] +
@@ -93,7 +93,7 @@ function show() {
     move.name +
     ' on the ' +
     (decision === 0 ? 'first' : 'second') +
-    ' attempt. Its average error on validation tiles was ' +
+    ' attempt. Its average error on check tiles was ' +
     move.validation.toFixed(4) +
     ', so the model ' +
     (move.accepted ? 'kept' : 'rejected') +

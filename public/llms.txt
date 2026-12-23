@@ -11,25 +11,31 @@ Neo Norma studies how AI can choose experiments and learn from the results.
 - https://www.neonorma.si/lab/studies — molecular studies using previously published data. Neo Norma compared existing records.
 - https://www.neonorma.si/#benchmarks — simulated model scores and token counts. These illustrations are not measured frontier model results.
 
-## Container datacards
-NN-ENV-01  Plasma cfDNA liquid biopsy and aging-blood filtering
-NN-ENV-02  Molecular Residual Disease (MRD) Duplex Sequencing
-NN-ENV-03  CRISPR Perturb-Seq and Drug Combination Synergy
-NN-ENV-04  Oncology Trial Biostatistics (Competing Risks and RMST)
+## Tasks in the marketplace
 
-Each datacard lists harnesses (Harbor, Docker, Gym), Grader runtime, Preflight verification status, and this container tree:
-- instruction.md: task prompt and clinical or assay objective
-- task.toml: Harbor runner config, resource limits, and timeout
-- environment/: Docker image and task tables (counts and row volume only)
-- verification/: deterministic Python Grader and Preflight verification suite
-- provenance/: at-source de-identification report and chain-of-title manifest
+https://www.neonorma.si/marketplace
 
-Exact schemas and container artifacts ship with the evaluation sample under mutual NDA.
+| Reference | Task | What the model reads |
+| --- | --- | --- |
+| NN-ENV-01 | Blood test results | DNA fragments in blood plasma |
+| NN-ENV-02 | Signs of remaining disease | DNA readings collected at different times after treatment |
+| NN-ENV-03 | Cell responses | Recorded responses of cells to different treatments |
+| NN-ENV-04 | Cancer trial results | Outcomes from a completed cancer trial |
+
+## What a task includes
+
+- instruction.md describes the question and what counts as an answer.
+- task.toml sets time and resource limits.
+- environment/ contains the software and task data. The public description lists the size of the data.
+- verification/ contains the Python scoring program and checks that run before release. The same answer receives the same score.
+- provenance/ records where the data came from, how identifying details were removed and who holds the rights.
+
+Harbor, Docker and Gym are tools for running tasks. Ask which tools a specific sample supports. Detailed file formats and task files are available under a mutual confidentiality agreement.
 
 ## How to make contact
-AI lab post-training researchers: request a 5-task evaluation sample.
-Clinical and biotech data holders: offer an inventory count. Do not send raw files in a first note.
-Investors: ask for the way Neo Norma builds and licenses tasks.
+- AI teams can request a sample of five tasks.
+- Data partners can describe the kinds of records they have and how many. Leave out raw files and identifying details.
+- Investors can ask how Neo Norma builds and licenses tasks.
 
 Email: buyan.khurel@gmail.com
 Book: https://calendly.com/buyan-neonorma/30min

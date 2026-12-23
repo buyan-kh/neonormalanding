@@ -174,7 +174,7 @@ function display() {
   $('card').innerHTML =
     '<p>Active model · ' +
     r.parameters +
-    ' coefficients · ' +
+    ' learned values · ' +
     ['Linear', ...r.groups].join(' + ') +
     '</p><code>Active ' +
     r.incumbent +
@@ -184,7 +184,7 @@ function display() {
     (generation
       ? '<p>How closely each change matched earlier training errors</p>' +
         table(
-          ['Pattern type', 'Magnitude'],
+          ['Pattern type', 'Match strength'],
           Object.entries(r.diagnosis)
             .sort((a, b) => b[1] - a[1])
             .map(([k, v]) => [k, fmt(v)]),
@@ -202,7 +202,7 @@ function display() {
     $('download').href = url
   }
   $('explain').textContent = live
-    ? 'Each round trains both strategies locally. The chart shows error on the validation set.'
+    ? 'Each round trains both strategies locally. The chart shows average error on check tiles.'
     : 'Play follows the top-ranked tile each round. Select any tile to pause and inspect it.'
   inspect(r.order[0], false)
   controls()
@@ -536,7 +536,7 @@ function transferTable(report) {
   )
   $('transferVerdict').textContent =
     (passed ? 'Both primary tests passed.' : 'The primary test for learning did not pass.') +
-    ' This test applies only to ordinary cases. The shift and noise results are exploratory.'
+    ' Only ordinary cases count toward this result. Shift and Noise show what happens when conditions change.'
   $('transferData').hidden = false
   research(report, table)
   $('transferCondition').onchange = () => transferTable(report)
@@ -608,7 +608,7 @@ async function enableComparisons() {
     const x0 = 302,
       y0 = 133
     let svg =
-      '<svg viewBox="0 0 580 292" role="img" aria-label="Horizontal axis, test error difference. Vertical axis, change in top ten hits.">' +
+      '<svg viewBox="0 0 580 292" role="img" aria-label="Horizontal axis, test error difference. Vertical axis, change in top 10 matches.">' +
       '<rect x="54" y="15" width="496" height="236" fill="#f7f9fa"/>' +
       '<rect x="54" y="133" width="248" height="118" fill="#fff3e7"/>' +
       '<path d="M54 133H550 M302 15V251" stroke="#9faab5" stroke-dasharray="3 3"/>'
@@ -686,6 +686,6 @@ async function enableComparisons() {
   render(true)
 }
 enableComparisons().catch(() => {
-  $('crossings').textContent = 'Paired comparison data unavailable.'
+  $('crossings').textContent = 'We couldn’t load the comparison for these cases.'
   $('openWorld').disabled = true
 })

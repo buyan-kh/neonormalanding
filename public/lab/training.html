@@ -78,7 +78,7 @@
             <aside>
               <div class="tag" id="version">Loading first round</div>
               <div class="big" id="error">—</div>
-              <div class="num">Average prediction error · lower is better</div>
+              <div class="num">Average error on check tiles · lower is better</div>
               <div id="curve"></div>
               <div id="review"></div>
             </aside>
@@ -115,7 +115,7 @@
             <h2>Teach a model which change to try</h2>
           </div>
           <p>
-            Give the model two tries per case. See what happens when you swap the feedback.
+            Try two changes per case. We use separate check tiles to decide which changes to keep. What happens if we swap the feedback?
           </p>
         </div>
         <div class="tools">
@@ -180,8 +180,9 @@
                 <tbody id="rankings"></tbody>
               </table>
               <p class="caption">
-                Higher scores rank first. The original rule uses correlation. Trained scores estimate the
-                proportional change in validation error. The scales differ.
+                Higher scores rank first. The original rule looks for patterns in past mistakes.
+                The trained model estimates how much each change would reduce error on the check tiles.
+                Compare rankings within each strategy because their scores use different scales.
               </p>
             </article>
           </div>
@@ -189,16 +190,17 @@
         <details>
           <summary>How the browser learns from feedback</summary>
           <p>
-            Each case has a precomputed tree of possible regression fits. Your browser chooses two branches
-            using the current strategy with a fixed 25% chance of exploration. Only those two observed rewards
-            update the model. One model gets the actual reward of each proposal. A second model learns from
-            the same proposals with the feedback for the two changes swapped within each case.
+            We calculated the possible results in advance. Your browser tries two changes per case.
+            Each time, it has a 25% chance of exploring a random option. It learns only from the two
+            changes it tried.
           </p>
           <p>
-            After each case, the browser solves two 16-parameter ridge regressions. Move the slider to
-            inspect earlier model weights through the choices they produce. The fixed practice cases never
-            enter the update. Their validation errors are examples and cannot measure generalization. The
-            separate <a href="#transfer">test on new cases</a> measures that.
+            One model gets the correct feedback for each change. The other gets the two results swapped.
+            Use the slider to see how their choices change with practice.
+          </p>
+          <p>
+            The examples you can inspect never train the models. To see whether practice helped on
+            unfamiliar cases, see the <a href="#transfer">test on new cases</a>.
           </p>
         </details>
       </section>
@@ -249,17 +251,17 @@
               aria-label="Change in average error versus change in top 10 matches by case"
             ></div>
             <div>
-              <div class="tag">Exploratory / 32 cases</div>
+              <div class="tag">32 cases · Comparing two scores</div>
               <p id="crossings"></p>
               <div class="scroll" id="selectedComparison"></div>
               <button id="openWorld">Open this case at round 4 ↗</button>
             </div>
           </div>
           <p class="caption">
-            Each dot is one case tested both ways. Left means lower error for Guided. Higher means more of the top ten
-            found. Orange marks lower error and fewer top 10 matches. Overlapping dots are individually accessible in
-            the case menu. Differences within 10⁻¹² in average error count as numerical ties in this plot. The main study
-            retains strict comparisons.
+            Each dot compares two strategies on the same case. Farther left means less error for Guided.
+            Higher means more top 10 matches. Orange marks cases where error fell but the model found
+            fewer of the top 10. Use the case menu to inspect overlapping dots.
+            The plot treats differences of a trillionth or less as ties. The study uses the full values.
           </p>
         </details>
         <details>
@@ -302,16 +304,18 @@
           <details>
             <summary>How we compared the strategies</summary>
             <p>
-              Each strategy uses past improvements to rank possible changes on new data. The
-              starting rule ranks by residual association. The swapped feedback strategy trains on the same proposals
-              with their two rewards swapped inside each case. Random draws a fresh order.
+              The starting rule looks for patterns in past errors. The trained strategy learns which changes
+              helped before. We also tested a model that got the feedback for its two changes swapped
+              and a strategy that picks changes at random.
             </p>
             <p>
-              Differences subtract each reference from the final trained strategy. Negative values favor the
-              trained strategy. We require the upper endpoints of both 95% intervals against the starting rule and
-              swapped feedback to fall below zero on ordinary cases. The 128 training histories are the
-              independent units. No permanent changes are made during transfer. The learning algorithm itself is
-              fixed.
+              A negative difference means the trained strategy made smaller errors. We required a clear
+              improvement over both the starting rule and swapped feedback on ordinary cases.
+              Both 95% confidence ranges had to stay entirely below zero.
+            </p>
+            <p>
+              We compared 128 independent training runs. Testing on new cases left the trained strategy
+              and the learning rules unchanged.
             </p>
           </details>
         </details>
@@ -351,7 +355,7 @@
           </p>
           <p class="caption">
             Each setting has 128 new cases per learning history. Intervals pair the 128 histories. The five
-            strategies share the same inputs, validation observations and test tiles. Full uses every pattern type. The other strategies have two attempts each.
+            strategies share the same inputs, readings from check tiles and test tiles. Full uses every pattern type. The other strategies have two attempts each.
           </p>
           <a href="/lab/training/stress.json" download>Download stress test results ↓</a>
         </details>
@@ -370,15 +374,15 @@
             <div>
               <p id="timingResult"></p>
               <p class="caption">
-                Positive gain means less error. Horizontal lines show paired 95% intervals. The main comparison
+                Positive values mean less error. Horizontal lines show 95% confidence ranges. The main comparison
                 subtracts the first-choice gain from the second-choice gain.
               </p>
             </div>
           </div>
           <div id="crossTable" class="scroll"></div>
           <p class="caption">
-            Each strategy gets two attempts. Energy ranks pattern types by summed squared associations with the
-            residual, giving wider groups more weight. This follow-up uses the same strategies as the <a href="#transfer">test on new cases</a>.
+            Each strategy gets two attempts. The size-weighted strategy scores a group by adding up the squared strengths of the links between its patterns and past errors. Larger groups can get more weight.
+            We used the same trained strategies as in the <a href="#transfer">test on new cases</a>.
           </p>
           <a href="/lab/training/timing.json" download>Download first and second choice results ↓</a>
         </details>
@@ -388,31 +392,32 @@
           <summary>Methods and verification</summary>
           <div class="intro">
             <p>
-              We trained models on fictional tiles. MuJoCo animates the recorded results. Playback speed has no effect on scores.
+              We trained models on fictional tiles. The animation replays recorded results. Playback speed has no effect on scores.
             </p>
           </div>
           <div class="columns">
             <article>
               <h3>Train the model</h3>
               <p>
-                Each tile has eight surface measurements. A model called ridge regression uses 192 tiles to learn how those measurements relate to three fictional readings called alignment, glow and echo. The model
-                and generator share the same eight pattern types.
+                The model learns from 192 tiles. It uses eight surface measurements to predict three fictional
+                readings called alignment, glow and echo. The simulation and the model use the same eight types of patterns.
               </p>
             </article>
             <article>
               <h3>Check its predictions</h3>
               <p>
-                Guided tests the untried family most closely associated with past prediction errors. Shuffle picks
-                one at random. Both get four attempts. A 1% drop in mean absolute error on 96 validation tiles
-                promotes the proposal. An additional 96 tiles calibrate the error bands.
+                Guided tries a new pattern that matches earlier mistakes. Shuffle picks one at random.
+                Both have four tries. We keep a change if it cuts average error by at least 1% on 96 separate
+                check tiles. We use another 96 tiles to set the prediction ranges.
               </p>
             </article>
             <article>
               <h3>Test on new tiles</h3>
               <p>
-                The primary comparison uses the final Guided and Shuffle models in ordinary cases. Shift
-                changes four input distributions. Noise removes the signal and uses separately trained models.
-                Intervals use paired differences across cases. Full fits every pattern type in a single pass.
+                Only after choosing the final models do we score them on new test tiles.
+                Our main test compares Guided and Shuffle on ordinary cases. Shift changes how often
+                certain inputs appear. Noise uses separately trained models with no pattern to learn.
+                We compare strategies on the same cases. Full tries all pattern types at once.
               </p>
             </article>
           </div>
@@ -420,8 +425,8 @@
             <summary>For researchers · Verify the study locally</summary>
             <p>
               Run <code>.venv/bin/python -B -m lab.training.study audit</code> from a local copy of the research code.
-              Synthetic data only. No external sample intake, docking engine, ADMET predictions, physical
-              equipment or biological experiments. The fixed search rule does not rewrite itself.
+              The study used simulated data only. We didn’t handle physical samples, predict drug properties
+              or run biological experiments. The rule for choosing changes stayed fixed.
             </p>
             <p id="seal"></p>
             <a href="/lab/training/index.json" download>Download study summary ↓</a>

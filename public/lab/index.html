@@ -177,9 +177,9 @@
           <summary>How to read the scores</summary>
           <p class="caption">
             A program can be right to withhold an answer when the scans cannot distinguish two rules.
-            Confidence error (Brier loss) measures how closely confidence matched the outcome. Lower is better.
-            Information gained compares each scan with the alternatives, in bits. The 95% confidence ranges
-            use matched groups of trials overall and Wilson intervals for individual tasks.
+            Confidence error measures how closely the program’s confidence matched the outcome. Lower is better.
+            Information gained shows how much a scan helped identify the right answer compared with other scans.
+            The 95% confidence range shows how precise our estimate is.
           </p>
           <p id="paired" class="caption"></p>
         </details>
@@ -198,9 +198,9 @@
         <details>
           <summary>Which checks helped Council?</summary>
           <p class="caption">
-            Follow-up · 60 fresh paired blocks · 420 cases per configuration. Each contrast averages over the
-            other rule. Intervals use paired block differences. Veto means withholding an unstable claim when
-            the leading probability is below 94%.
+            We tried four versions of Council on the same 420 new cases. One check repeats the first scan.
+            The other withholds an answer if removing a reading changes the conclusion and confidence is below 94%.
+            We measured each check’s effect with the other check both on and off.
           </p>
           <div class="scroll" id="factor"></div>
           <p class="caption" id="contrast"></p>
@@ -208,10 +208,10 @@
         <details>
           <summary>Compare one program with a team of five</summary>
           <p class="caption">
-            Separate study · 40 new blocks · 280 cases per configuration. Five statistical programs exchange
-            proposals using two chat formats. The critic sees observations without votes. Single uses the Solo
-            rule. Panel lets operations break ties by cost and the critic a veto on conclusions. Calls count
-            local software invocations. No language models were used.
+            We gave the same 280 new cases to one program (Single) and a team of five (Panel).
+            Single uses the Solo strategy. Panel breaks ties by cost. One team member can stop an answer
+            after reviewing the readings without seeing the votes. Calls count how many times a program ran.
+            No language models were used.
           </p>
           <div class="scroll" id="team"></div>
           <p class="caption" id="teamEffect"></p>
@@ -219,15 +219,15 @@
         <details>
           <summary>Change the second scan and compare both endings</summary>
           <p class="caption">
-            We replaced the second plate with each available alternative at the same scanner and let the program
-            finish. These 3,600 continuations reuse the original cases and sensor draws. Each case has equal
-            weight. Positive differences favor the original scan.
+            We replayed each case with every other available plate for the second scan. We kept the scanner
+            and random noise the same. Across 3,600 replays, each original case counted equally.
+            Positive differences favor the original scan.
           </p>
           <div class="scroll" id="effects"></div>
           <p class="caption">
-            Exploratory analysis. A better reading for the reference observer need not change the eventual
-            verdict. Both accuracy intervals include zero. Helped and hurt count cases where at least one
-            substitute changed the outcome.
+            A more informative scan didn’t always change the final answer. Both 95% confidence ranges for
+            accuracy include zero, so we couldn’t tell whether changing the scan helped overall.
+            “Helped” and “Hurt” count cases where at least one alternative improved or worsened the answer.
           </p>
           <button id="example">Compare both endings · Council, noise trial 28 ↗</button>
         </details>
@@ -242,50 +242,61 @@
             <article>
               <h3>Scan a plate</h3>
               <p>
-                Each of eight inert plates encodes two input pairs. A gantry retrieves the plate, a cart carries
-                it to the scanner and an arm loads it. The response depends on an undisclosed equation or
-                independent integer noise. The plate returns to its original slot.
+                Each of the eight plates carries two pairs of numbers. The robot takes a plate from storage,
+                loads it into a scanner and returns it. A hidden rule turns the numbers into a reading.
+                In some cases the scanner gives a random number instead.
               </p>
               <p>
-                12 credits and 64 simulated clock units per trial. Scanner A costs 2 and takes 10 units with ±1 sensor
-                error. Scanner B costs 3 and takes 14 units without routine error. Either can jam or produce an
-                undisclosed offset. Each scan blocks its bay for 5 more units, or 12 after a jam.
+                Each trial allows 12 credits and 64 units of simulated time. Scanner A costs 2 credits,
+                takes 10 units and can be off by one point. Scanner B costs 3 credits, takes 14 units
+                and normally reads exactly. Either scanner can jam or shift its readings without warning.
+                It takes 5 units to reset after a scan, or 12 after a jam.
               </p>
             </article>
             <article>
               <h3>Choose a rule</h3>
               <p>
-                Random samples decisions. Fixed follows a preset sequence. Bayes prefers new plates. Solo
-                maximizes expected information per credit. Council adds a replication planner, availability
-                checks and a critic who removes one observation at a time. This changes several factors
-                together.
+                Random chooses by chance. Fixed follows a set order. Bayes prefers plates it hasn’t seen.
+                Solo looks for the most information per credit. Council also plans repeat scans, checks
+                which scanners are free and tries removing one reading at a time to see if the answer changes.
               </p>
               <p>
-                In one task, two rules fit every available plate. Withholding an answer earns credit. Transfer combines a new mix of faults and availability constraints. Candidate equations
-                stay in the known family.
+                When two rules fit every available plate, withholding an answer earns credit. In the
+                transfer task, the possible rules stay the same but scanner faults and delays occur in new combinations.
               </p>
             </article>
             <article>
               <h3>Check the answer</h3>
               <p>
-                Every dispatch is replayed with the same sensor draws on each other plate at the same station.
-                We compare the change in log₂ probability of the true label under a reference observer with 10%
-                contamination. A negative difference can reflect bad luck. This observer shares assumptions with
-                Solo and Council.
+                We replay each scan with the other plates, keeping the scanner and noise the same.
+                A separate scoring model estimates how much each reading changed the chance of the correct answer.
+                That model shares assumptions with Solo and Council. A poor reading can also come down to chance.
               </p>
               <p>
-                False discoveries and Brier loss use named claims only. Recovery requires a prior wrong named
-                claim. A conflict means a repeat exceeds combined sensor error bounds. Strategies without
-                conflicting repeats have no opportunities to demonstrate detection. MuJoCo animates the equipment. The simulation scores each trial separately from the animation.
+                We count wrong answers and score confidence only when the program gives an answer.
+                A correction requires an earlier wrong answer. Readings conflict when their gap exceeds
+                what normal scanner error can explain. We can only test whether a program spotted a conflict
+                if it encountered one.
               </p>
             </article>
           </div>
           <details>
+            <summary>How we calculated the scores and confidence ranges</summary>
+            <p>For information gained, we compare changes in the base-2 log of the probability assigned
+              to the correct answer. The scoring model assumes that 10% of readings may come from a different process. Confidence error
+              uses Brier loss. The animation has no effect on either score.</p>
+            <p>We group seven tasks together and compare strategies on the same cases. The main study
+              and the team study each used 40 groups. The two Council checks used 60 new groups.
+              We calculate confidence ranges for differences from the results in each matched group.
+              For accuracy on a single task we use Wilson intervals.</p>
+          </details>
+          <details>
             <summary>For researchers · Verify scores and download trials</summary>
             <p>
               With a local copy of the research code, verify the saved trials with
-              <code>.venv/bin/python -B -m lab.study score</code>. For fresh cases use a clean study directory
-              and run freeze, run, then score. These trials are separate from our private evaluation set.
+              <code>.venv/bin/python -B -m lab.study score</code>. For new cases, start in an empty study folder.
+              Save the test cases before running the programs, then score the finished trials.
+              These trials are separate from our private evaluation set.
             </p>
             <p id="hash"></p>
             <a href="/lab/data/index.json" download>All strategy scores ↓</a> ·

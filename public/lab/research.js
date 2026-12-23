@@ -115,7 +115,7 @@ function stress(data, table) {
     $('stressNote').textContent =
       'Learned minus initial · average error ' +
       ci(s.arms.Start.errorContrast) +
-      ' · top-ten hits ' +
+      ' · top 10 matches ' +
       ci(s.arms.Start.hitContrast) +
       '. In ' +
       s.reversals +
@@ -134,7 +134,7 @@ function timing(data, table) {
     LA: 'Learned / Initial',
     AL: 'Initial / Learned',
     LL: 'Learned / Learned',
-    Energy: 'Energy / Energy',
+    Energy: 'Size-weighted / Size-weighted',
   }
   $('crossTable').innerHTML = table(
     ['First / Second', 'Average error', 'Average top 10 matches'],
@@ -162,7 +162,7 @@ function timing(data, table) {
       ? 'The learned rule helped more on the second choice.'
       : effects.timing[2] < 0
         ? 'The learned rule helped more on the first choice.'
-        : 'The interval leaves the difference between stages unresolved.') +
+        : 'The confidence range includes zero, so either choice could have helped more.') +
     ' Difference in gain ' +
     ci(effects.timing) +
     '.'

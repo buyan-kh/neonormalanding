@@ -50,7 +50,7 @@ export const marketEntries: MarketEntry[] = [
     motif: "checks",
   },
   {
-    name: "Ward follow-up",
+    name: "Patient follow-up",
     line: "Compare a prediction with a recorded follow-up visit.",
     domain: "Clinical",
     type: "Scored test",
@@ -66,7 +66,7 @@ export const marketEntries: MarketEntry[] = [
     soon: true,
   },
   {
-    name: "Bench session",
+    name: "Lab session",
     line: "Follow the decisions in a lab session, step by step.",
     domain: "Lab science",
     type: "Step-by-step runs",
