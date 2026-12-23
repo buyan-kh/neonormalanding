@@ -20,7 +20,7 @@
       </button>
       <nav id="lab-links" aria-label="Lab">
         <a href="/lab/index.html">Optical lab</a>
-        <a href="/lab/molecules.html" aria-current="page">Molecular study</a>
+        <a href="/lab/studies">Molecular studies</a>
         <a href="/lab/training.html">Model training</a>
         <a href="/lab/field.html">Scanner test</a>
         <a href="#coverage">Measurements</a>
@@ -30,13 +30,13 @@
     <main>
       <section id="matches">
         <div class="study-copy">
-          <p class="byline">Norma Lab &nbsp; / &nbsp; Molecular study R4</p>
+          <p class="byline"><a href="/lab/studies">Molecular studies</a> &nbsp; / &nbsp; Published data</p>
           <h1>107 matches.<br />No complete profiles.</h1>
           <p>Can we check a model’s predictions against six measured properties of the same molecule?</p>
-          <p>We matched 107 structures from published screens to our test sets. None had all six measurements, so we couldn’t score the model across all six together.</p>
+          <p>We found 107 structures in both published screening results and our test data. None had all six measurements, so we couldn’t score the model across all six together.</p>
         </div>
         <figure>
-          <figcaption>Where the 107 structures appear</figcaption>
+          <figcaption>Which tests had records for those structures?</figcaption>
           <div class="dots" aria-hidden="true"></div>
           <dl class="key">
             <div><dt>Ames test only</dt><dd>91</dd></div>
@@ -53,21 +53,21 @@
             <button type="button" aria-pressed="false">Missing</button>
           </div>
         </div>
-        <p>Only 16 matches appeared in Biogen’s property data. Each row counts those same 16 structures.</p>
+        <p>Biogen reported at least one property for 16 of the matches. Each row counts those same 16 structures.</p>
         <ul aria-live="polite" aria-label="Measured properties">
           <li>Solubility <span>12 / 16</span></li>
-          <li>Efflux ratio <span>12 / 16</span></li>
-          <li>Human clearance <span>12 / 16</span></li>
-          <li>Rat clearance <span>11 / 16</span></li>
-          <li>Unbound in human plasma <span>1 / 16</span></li>
-          <li>Unbound in rat plasma <span>1 / 16</span></li>
+          <li>Transport out of cells <span>12 / 16</span></li>
+          <li>Breakdown by human liver enzymes <span>12 / 16</span></li>
+          <li>Breakdown by rat liver enzymes <span>11 / 16</span></li>
+          <li>Free in human plasma <span>1 / 16</span></li>
+          <li>Free in rat plasma <span>1 / 16</span></li>
         </ul>
         <p class="caption">Each row is sorted separately. A missing result means we don’t know the outcome.</p>
       </section>
       <section id="notes" aria-label="Study details">
         <details id="counts">
           <summary>How did 646,417 records become 107 matches?</summary>
-          <p>We checked the published screening scores against the LIT-PCBA activity labels. We then looked for exact chemical structures in two test sets that we had set aside before training. We kept differences in charge, salts and stereochemistry.</p>
+          <p>We checked that each published score matched the test and the active or inactive label in the original LIT-PCBA screening records. We then looked for exact chemical structures in two test sets that we had set aside before training. We counted differences in charge, salt form or 3D arrangement as different structures.</p>
           <p>Of 975 structures in the Ames test set, 92 matched. Of 672 in the Biogen set, 16 matched. One was in both sets, giving 92 + 16 − 1 = 107 distinct structures across 603 records.</p>
           <p>A second implementation reproduced the counts using the same chemical structure parser. A match between structures does not establish that the labs tested identical samples under identical conditions.</p>
         </details>
@@ -78,7 +78,7 @@
         </details>
         <details>
           <summary>What do the tests tell us?</summary>
-          <p>The Ames test checks for mutations in bacteria. The six Biogen measurements cover how much dissolves, how readily cells transport the compound out, how quickly human and rat liver preparations break it down, and what fraction remains unbound in human and rat plasma.</p>
+          <p>The Ames test checks for mutations in bacteria. Biogen measured how much of a compound dissolves (solubility), how easily cells transport it out (efflux ratio), how quickly human and rat liver preparations break it down (microsomal clearance), and how much stays free in plasma instead of binding to proteins (unbound fraction).</p>
           <p>Eight matched structures had an active label in at least one screen. None of those eight was in the Biogen test set. We can’t use this overlap to judge how well a model finds active molecules with all six properties.</p>
         </details>
         <details id="sources">
@@ -86,7 +86,7 @@
           <p>Neo Norma compared existing records. The original researchers ran the experiments. This study uses historical data and is separate from our <a href="/lab">optical simulation</a>.</p>
           <div class="references">
             <a href="https://lab.drugdesign.unistra.fr/datasets/lit-pcba/">LIT-PCBA screening labels ↗</a>
-            <a href="https://zenodo.org/records/21860606">Archived docking scores ↗</a>
+            <a href="https://zenodo.org/records/21860606">Predicted binding scores (docking) ↗</a>
             <a href="https://doc.ml.tu-berlin.de/toxbenchmark/">Hansen Ames test data ↗</a>
             <a href="https://github.com/molecularinformatics/Computational-ADME">Biogen property measurements ↗</a>
           </div>

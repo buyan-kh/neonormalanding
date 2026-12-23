@@ -87,7 +87,7 @@ aside {
 }
 #history button {
   display: grid;
-  grid-template-columns: 34px 1fr 80px 55px;
+  grid-template-columns: 62px 1fr 70px 48px;
   width: 100%;
   text-align: left;
   padding: 12px 7px;
@@ -436,5 +436,21 @@ aside {
   #listBars > div {
     grid-template-columns: 126px 1fr 55px;
     gap: 6px;
+  }
+}
+
+@media (max-width: 460px) {
+  .training .transport {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .training #generations {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .training .transport #generations button {
+    min-height: 34px;
+    white-space: nowrap;
+    padding-inline: 1px;
   }
 }

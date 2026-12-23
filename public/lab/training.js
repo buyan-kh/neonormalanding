@@ -50,7 +50,7 @@ function chart() {
   const px = (i) => 48 + 55 * i,
     py = (value) => 109 - (92 * value) / max
   let svg =
-    '<svg viewBox="0 0 282 135" role="img" aria-label="Retained validation errors across generations">'
+    '<svg viewBox="0 0 282 135" role="img" aria-label="Average prediction error by round">'
   for (const ratio of [0, 0.5, 1]) {
     const v = max * ratio,
       y = py(v)
@@ -65,7 +65,7 @@ function chart() {
   }
   for (let i = 0; i < 5; i++)
     svg +=
-      '<text x="' + px(i) + '" y="126" fill="#677581" font-size="10" text-anchor="middle">G' + i + '</text>'
+      '<text x="' + px(i) + '" y="126" fill="#677581" font-size="10" text-anchor="middle">' + (i === 0 ? 'Start' : 'Round ' + i) + '</text>'
   for (const m of ['Shuffle', 'Guided']) {
     const line = block.frames[m].slice(0, generation + 1)
     svg +=
@@ -87,7 +87,7 @@ function chart() {
           chartColors[m] +
           '"><title>' +
           m +
-          ' G' +
+          ' · Round ' +
           i +
           ' · ' +
           fmt(r.validation) +
@@ -121,8 +121,8 @@ function controls() {
       (has && generation === i) +
       '" ' +
       (!has || i >= history().length || busy ? 'disabled' : '') +
-      '>G' +
-      i +
+      '>' +
+      (i === 0 ? 'Start' : 'Round ' + i) +
       '</button>',
   ).join('')
   for (const id of ['policy', 'group', 'new', 'world', 'practice', 'archive']) $(id).disabled = busy
@@ -130,10 +130,10 @@ function controls() {
 function display() {
   const r = current()
   $('version').textContent =
-    (live ? 'Practice' : 'World ' + (1 + Number($('world').value))) + ' / G' + generation + ' / ' + arm()
+    (live ? 'Practice' : 'Case ' + (1 + Number($('world').value))) + ' / Round ' + generation + ' / ' + arm()
   $('error').textContent = fmt(r.validation)
   chart()
-  const verdict = generation === 0 ? 'Baseline' : r.accepted ? 'Promoted' : 'Rejected'
+  const verdict = generation === 0 ? 'Start' : r.accepted ? 'Kept' : 'Discarded'
   const why =
     generation === 0
       ? 'The first model uses eight measurements per tile.'
@@ -152,7 +152,7 @@ function display() {
       ' ms · batch ' +
       results[generation].elapsedMs.toFixed(2) +
       ' ms'
-    : 'Worker ' + (w.lane + 1) + ' · ' + (w.end - w.start).toFixed(1) + ' ms for this world'
+    : 'Training time · ' + (w.end - w.start).toFixed(1) + ' ms for this case'
   $('history').innerHTML = history()
     .map(
       (v, i) =>
@@ -160,12 +160,12 @@ function display() {
         (generation === i ? 'chosen' : '') +
         '" data-g="' +
         i +
-        '"><span>G' +
-        i +
+        '"><span>' +
+        (i === 0 ? 'Start' : 'Round ' + i) +
         '</span><span>' +
         v.proposed +
         '</span><span>' +
-        (i ? (v.accepted ? 'Promoted' : 'Rejected') : 'Baseline') +
+        (i ? (v.accepted ? 'Kept' : 'Discarded') : 'Start') +
         '</span><span>' +
         fmt(v.trial) +
         '</span></button>',
@@ -184,7 +184,7 @@ function display() {
     (generation
       ? '<p>How closely each change matched earlier training errors</p>' +
         table(
-          ['Feature family', 'Magnitude'],
+          ['Pattern type', 'Magnitude'],
           Object.entries(r.diagnosis)
             .sort((a, b) => b[1] - a[1])
             .map(([k, v]) => [k, fmt(v)]),
@@ -219,7 +219,7 @@ function inspect(i, manual) {
     value: block.tiles[i][8],
     index: i,
   }
-  $('probe').textContent = event.plate + ' / Reader ' + event.station
+  $('probe').textContent = event.plate + ' / Scanner ' + event.station
   $('tray').innerHTML = block.tiles
     .map(
       (row, k) =>
@@ -249,7 +249,7 @@ function inspect(i, manual) {
     )
     .join('')
   $('readings').innerHTML = table(
-    ['Channel', 'Prediction', '90% band', 'Simulated'],
+    ['Channel', 'Prediction', '90% range', 'Simulated'],
     names.map((n, k) => [
       n,
       fmt(current().prediction[i][k]),
@@ -260,7 +260,7 @@ function inspect(i, manual) {
   $('probeText').textContent =
     'Rank ' +
     (1 + current().order.indexOf(i)) +
-    ' of 8 by predicted weakest channel. These display tiles are separate from all study splits.'
+    ' of 8 by lowest predicted reading. These example tiles are separate from the training and test data.'
   controls()
 }
 async function fit(first) {
@@ -334,7 +334,7 @@ async function advance() {
   if (generation + 1 >= history().length) {
     busy = true
     controls()
-    $('timing').textContent = 'Two fits queued…'
+    $('timing').textContent = 'Training both models…'
     try {
       await fit(false)
     } catch {
@@ -361,7 +361,7 @@ function tick(now) {
     if (playing || (!reduced && event.once)) elapsed = Math.min(10, elapsed + dt * 4)
     const stage =
       elapsed < 1
-        ? 'Dispatch'
+        ? 'Starting scan'
         : elapsed < 2
           ? 'Retrieve'
           : elapsed < 4
@@ -373,7 +373,7 @@ function tick(now) {
                 : elapsed < 10
                   ? 'Return'
                   : 'Stored'
-    const text = event.plate + ' · ' + stage + ' · illustrative'
+    const text = event.plate + ' · ' + stage
     if ($('activity').textContent !== text) $('activity').textContent = text
     if (elapsed >= 10 && playing) {
       if (generation < 4) advance()
@@ -394,19 +394,19 @@ function compare() {
     (c.ties ? c.ties + ' tied.' : '')
   $('errorInterval').textContent =
     'Average error difference (Guided minus Shuffle) ' + sign(c.delta) +
-    ' · 95% interval ' + sign(c.low) + ' to ' + sign(c.high) + '.'
+    ' · 95% confidence range ' + sign(c.low) + ' to ' + sign(c.high) + '.'
   const max = Math.max(...Object.values(d.overall).map((x) => x.mae))
   $('results').innerHTML = table(
-    ['Model', 'Test MAE ↓', 'Top ten / 10', 'Coverage', 'Mean half-width'],
+    ['Model', 'Average error ↓', 'Top 10 matches', 'Inside 90% range', '± range'],
     ['Linear', 'G1', 'G2', 'G3', 'Guided', 'Shuffle', 'Full'].map((k) => {
       const v = d.overall[k]
       return [
         k === 'Guided'
-          ? 'Guided · G4'
+          ? 'Guided · Round 4'
           : k === 'Shuffle'
-            ? 'Shuffle · G4'
+            ? 'Shuffle · Round 4'
             : k.startsWith('G')
-              ? 'Guided · ' + k
+              ? 'Guided · Round ' + k.slice(1)
               : k,
         fmt(v.mae) + '<i style="width:' + (100 * v.mae) / max + '%"></i>',
         v.hits.toFixed(2),
@@ -421,15 +421,15 @@ function queue() {
   $('queue').innerHTML = [0, 1]
     .map(
       (lane) =>
-        '<div><span class="num">CPU ' +
+        '<div><span class="num">Run ' +
         (1 + lane) +
         '</span><div class="lane">' +
         study.events
           .map((w, i) =>
             w.lane === lane
-              ? '<button aria-label="Inspect world ' +
+              ? '<button aria-label="Inspect case ' +
                 (i + 1) +
-                '" title="World ' +
+                '" title="Case ' +
                 (i + 1) +
                 ' · ' +
                 (w.end - w.start).toFixed(1) +
@@ -451,9 +451,9 @@ function queue() {
     )
     .join('')
   $('workers').textContent =
-    '32 worlds · 704 model fits · ' +
+    '32 cases · 704 model fits · ' +
     (extent / 1000).toFixed(2) +
-    ' seconds from first worker start to last completion. Select a job to replay it. Includes local dispatch and data generation. Excludes sealing and audit.'
+    ' seconds including setup and data generation. Select a case to replay it. Verification time is excluded.'
 }
 for (const id of ['generations', 'history'])
   $(id).onclick = (e) => {
@@ -494,9 +494,9 @@ $('reset').onclick = () => {
   $('focus').value = 'Overview'
   lab?.reset()
 }
-$('seal').textContent = 'Source ' + study.source + ' · Ledger ' + study.seal
+$('seal').textContent = 'Source fingerprint ' + study.source + ' · Results fingerprint ' + study.seal
 compare()
-lab = await createDisplay($('room'), 'MuJoCo · simulation')
+lab = await createDisplay($('room'), '3D simulation')
 await load(false)
 requestAnimationFrame(tick)
 
@@ -507,18 +507,18 @@ function transferTable(report) {
   const passed = ordinary.Start.high < 0 && ordinary.Exchanged.high < 0
   const titles = {
     Start: 'Initial rule',
-    After16: '16 worlds',
-    After64: '64 worlds',
-    After256: '256 worlds',
-    Exchanged: 'Exchanged rewards',
+    After16: '16 cases',
+    After64: '64 cases',
+    After256: '256 cases',
+    Exchanged: 'Swapped feedback',
     Random: 'Random order',
   }
   $('transferTable').innerHTML = table(
     [
       'Training history',
-      'Test MAE ↓',
+      'Average error ↓',
       'Final minus reference',
-      '95% paired interval',
+      '95% confidence range',
       'Final better / worse',
     ],
     Object.entries(titles).map(([arm, title]) => {
@@ -536,7 +536,7 @@ function transferTable(report) {
   )
   $('transferVerdict').textContent =
     (passed ? 'Both primary tests passed.' : 'The primary test for learning did not pass.') +
-    ' This test applies only to ordinary worlds. The shift and noise results are exploratory.'
+    ' This test applies only to ordinary cases. The shift and noise results are exploratory.'
   $('transferData').hidden = false
   research(report, table)
   $('transferCondition').onchange = () => transferTable(report)
@@ -552,7 +552,7 @@ async function updateProgress() {
         report.lineages +
         ' independent training histories · ' +
         report.worlds +
-        ' new worlds per history and test environment.'
+        ' new cases per history and test environment.'
       return
     }
     if (!['127.0.0.1', 'localhost'].includes(location.hostname)) throw Error('loopback only')
@@ -579,7 +579,7 @@ async function updateProgress() {
       new Date().toLocaleTimeString() +
       '. Only verified results appear here.</p>'
   } catch {
-    panel.textContent = 'Live queue unavailable. No verified T2 summary loaded.'
+    panel.textContent = 'We couldn’t load verified results for the test on new cases.'
   }
   window.setTimeout(updateProgress, 30000)
 }
@@ -622,7 +622,7 @@ async function enableComparisons() {
       svg += '<text x="44" y="' + (y0 - 118 * i + 4) + '" text-anchor="end">' + i * h + '</text>'
     }
     svg +=
-      '<text x="302" y="290" text-anchor="middle">Δ test MAE</text><text transform="translate(14 133) rotate(-90)" text-anchor="middle">Δ top ten hits</text>'
+      '<text x="302" y="290" text-anchor="middle">Change in average error</text><text transform="translate(14 133) rotate(-90)" text-anchor="middle">Change in top 10 matches</text>'
     for (const p of [...pts.filter((p) => p.i !== idx), pts[idx]]) {
       const selected = p.i === idx
       svg +=
@@ -638,29 +638,29 @@ async function enableComparisons() {
         (selected ? 6 : 4.5) +
         '" fill="' +
         (reversed(p) ? '#c3661e' : '#155ac3') +
-        '"><title>World ' +
+        '"><title>Case ' +
         (1 + p.i) +
         ' · ' +
         p.x.toFixed(5) +
-        ' MAE · ' +
+        ' average error · ' +
         p.y +
-        ' hits</title></circle>'
+        ' matches</title></circle>'
     }
     $('scatter').innerHTML = svg + '</svg>'
     $('crossings').textContent =
       'Guided lowered error in ' +
       n.better +
-      ' of 32 worlds. Of those, ' +
+      ' of 32 cases. Of those, ' +
       n.reversed +
-      ' lost hits, ' +
+      ' found fewer top 10 tiles, ' +
       n.gain +
-      ' gained hits and ' +
+      ' found more and ' +
       (n.better - n.gain - n.reversed) +
       ' tied.'
     const m = d.rows[idx].metrics
     $('selectedComparison').innerHTML = table(
-      ['World ' + (idx + 1), 'Test MAE', 'Top ten'],
-      ['Guided', ref].map((k) => [k, m[k].mae.toFixed(5), m[k].hits + ' / 10']),
+      ['Case ' + (idx + 1), 'Average error', 'Top 10 matches'],
+      ['Guided', ref].map((k) => [k === 'G3' ? 'Guided · Round 3' : k, m[k].mae.toFixed(5), m[k].hits + ' / 10']),
     )
     $('openWorld').disabled = false
   }

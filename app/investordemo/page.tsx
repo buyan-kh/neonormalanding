@@ -1,4 +1,6 @@
 import { Benchmarks } from "./Benchmarks";
+import { MolecularStudy } from "@/components/MolecularStudy";
+import { publishedStudies } from "@/lib/studies";
 import { Workcell } from "./Workcell";
 import { Campus } from "./Campus";
 import { Stack, Trace } from "./Diagrams";
@@ -21,15 +23,15 @@ export const metadata: Metadata = {
 const examples = [
   {
     name: "Experiment selection",
-    question: "Which agent made the best use of 12 credits?",
-    result: "Five local agents faced the same 280 cases. Solo got 266 right, compared with 242 for Council. Solo also spent fewer credits on average.",
-    link: "Compare all 5 agents",
+    question: "Which strategy made the most of its scan budget?",
+    result: "Each scan cost 2 or 3 credits out of 12. Solo chose scans for the information they could give. Council added extra checks. Solo solved 266 of 280 cases and Council solved 242.",
+    link: "Compare all 5 strategies",
     href: "/lab#results",
   },
   {
     name: "Noise detection",
     question: "Can one different scan change the answer?",
-    result: "In trial 28, Council was unsure. We changed its second scan and let it choose the rest. This time it correctly identified random noise.",
+    result: "In trial 28, the Council program was unsure. We changed its second scan and let it choose the rest. This time it correctly identified random noise.",
     link: "Replay both versions of trial 28",
     href: "/lab?mode=Council&task=Noise%20discrimination&block=28",
   },
@@ -67,6 +69,7 @@ export default function InvestorDemo() {
         </section>
 
         <Workcell />
+        <MolecularStudy study={publishedStudies[0]} latest />
         <Benchmarks />
         <HowItWorks />
         <section id="examples" className="examples">

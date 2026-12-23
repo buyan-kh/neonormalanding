@@ -15,7 +15,7 @@ const ibm = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Neo Norma",
   description:
-    "RL evaluation tasks and verifiable environments for science. Deterministic Harbor and Docker environments with Python verifiers.",
+    "Training AI to choose the next experiment and learn from scientific results.",
   authors: [{ name: "Neo Norma", url: `mailto:${CONTACT_EMAIL}` }],
   other: {
     contact: CONTACT_EMAIL,

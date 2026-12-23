@@ -1,7 +1,7 @@
 import type { ServiceMotif } from "@/components/newui/DitherTile";
 
 export const marketDomains = ["Clinical", "Genomics", "Lab science", "Quantitative"] as const;
-export const marketTypes = ["RL Environment", "RL Eval", "SFT Data", "Agent Trajectories"] as const;
+export const marketTypes = ["Interactive task", "Scored test", "Expert examples", "Step-by-step runs"] as const;
 
 export type MarketDomain = (typeof marketDomains)[number];
 export type MarketType = (typeof marketTypes)[number];
@@ -19,65 +19,65 @@ export type MarketEntry = {
 export const marketEntries: MarketEntry[] = [
   {
     ref: "NN-ENV-01",
-    name: "Plasma liquid biopsy",
-    line: "A clinical plasma record, kept where it was made.",
+    name: "Blood test results",
+    line: "Interpret DNA fragments found in blood plasma.",
     domain: "Clinical",
-    type: "RL Environment",
+    type: "Interactive task",
     motif: "target",
   },
   {
     ref: "NN-ENV-02",
-    name: "Residual disease sequencing",
-    line: "A genomic record across time, still at home.",
+    name: "Signs of remaining disease",
+    line: "Compare DNA readings taken at different times after treatment.",
     domain: "Genomics",
-    type: "RL Environment",
+    type: "Interactive task",
     motif: "trail",
   },
   {
     ref: "NN-ENV-03",
-    name: "Perturbation and combination",
-    line: "A bench record of cells under treatment.",
+    name: "Cell responses",
+    line: "Compare recorded responses of cells to different treatments.",
     domain: "Lab science",
-    type: "RL Environment",
+    type: "Interactive task",
     motif: "lattice",
   },
   {
     ref: "NN-ENV-04",
-    name: "Oncology trial reading",
-    line: "A quantitative record of a trial that already happened.",
+    name: "Cancer trial results",
+    line: "Interpret outcomes from a completed cancer trial.",
     domain: "Quantitative",
-    type: "RL Environment",
+    type: "Interactive task",
     motif: "checks",
   },
   {
     name: "Ward follow-up",
-    line: "A clinical question the chart already answered.",
+    line: "Compare a prediction with a recorded follow-up visit.",
     domain: "Clinical",
-    type: "RL Eval",
+    type: "Scored test",
     motif: "pages",
     soon: true,
   },
   {
-    name: "Cohort traces",
-    line: "Expert reasoning on a genomic record.",
+    name: "Genetics examples",
+    line: "Follow how an expert interprets a genetic record.",
     domain: "Genomics",
-    type: "SFT Data",
+    type: "Expert examples",
     motif: "vault",
     soon: true,
   },
   {
     name: "Bench session",
-    line: "Long work through a living lab.",
+    line: "Follow the decisions in a lab session, step by step.",
     domain: "Lab science",
-    type: "Agent Trajectories",
+    type: "Step-by-step runs",
     motif: "trail",
     soon: true,
   },
   {
-    name: "Endpoint reading",
-    line: "A quantitative question the follow-up already settled.",
+    name: "Follow-up outcomes",
+    line: "Check an estimate against a recorded outcome.",
     domain: "Quantitative",
-    type: "RL Eval",
+    type: "Scored test",
     motif: "target",
     soon: true,
   },

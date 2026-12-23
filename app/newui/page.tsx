@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { DitherHelix } from "@/components/newui/DitherHelix";
 import { DitherTile } from "@/components/newui/DitherTile";
 import { FrayLines } from "@/components/newui/FrayLines";
@@ -96,8 +97,8 @@ export default function NewuiHome() {
 
       <section className="nu-reveal flex flex-col items-start gap-6 py-20">
         <p className="text-[28px] leading-snug">Neo Norma. The new standard.</p>
-        <a className="nu-tap nu-label border-b nu-rule" href="mailto:hi@neonorma.si">
-          hi@neonorma.si
+        <a className="nu-tap nu-label border-b nu-rule" href={`mailto:${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
         </a>
       </section>
     </div>

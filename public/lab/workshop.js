@@ -1,6 +1,6 @@
 import { workshop } from './selector.js'
 const get = (id) => document.getElementById(id)
-const policy = ['Original', 'Learned', 'Exchanged']
+const policy = ['Original', 'Learned', 'Swapped feedback']
 const points = [...document.querySelectorAll('[data-point]')]
 let source,
   model,
@@ -29,7 +29,7 @@ function show() {
   const paths = model.test(n, world)
   const arm = Number(get('credit').value)
   const decision = Number(get('whichMove').value)
-  get('inspected').textContent = 'Checkpoint ' + n
+  get('inspected').textContent = n + (n === 1 ? ' training case' : ' training cases')
   points.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.point) === n)))
   const info = get('courseFeedback')
   info.replaceChildren()
@@ -41,7 +41,7 @@ function show() {
       ),
     )
   } else {
-    info.append(node('span', 'World ' + n + ' · validation reward'))
+    info.append(node('span', 'Case ' + n + ' · feedback on the two changes'))
     for (const [i, step] of model.trace[n - 1].entries()) {
       const box = document.createElement('div')
       box.append(
@@ -85,7 +85,7 @@ function show() {
   })
   const move = paths[arm][decision]
   get('exampleNote').textContent =
-    'Starting validation MAE ' +
+    'Starting average error on validation tiles ' +
     source.practice[world].base.toFixed(4) +
     '. ' +
     policy[arm] +
@@ -93,7 +93,7 @@ function show() {
     move.name +
     ' on the ' +
     (decision === 0 ? 'first' : 'second') +
-    ' attempt. Its validation MAE was ' +
+    ' attempt. Its average error on validation tiles was ' +
     move.validation.toFixed(4) +
     ', so the model ' +
     (move.accepted ? 'kept' : 'rejected') +

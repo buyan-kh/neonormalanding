@@ -1,0 +1,10 @@
+[
+  {
+    "published": true,
+    "title": "Matching molecular measurements",
+    "source": "Published data",
+    "finding": "We matched 107 molecular structures. None had all six measurements.",
+    "href": "/lab/molecules.html",
+    "dots": { "amesOnly": 91, "both": 1, "biogenOnly": 15 }
+  }
+]

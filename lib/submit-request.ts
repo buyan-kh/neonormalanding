@@ -1,5 +1,7 @@
+import { CONTACT_EMAIL } from "./contact";
+
 export const REQUEST_THANKS = "Thanks, we'll be in touch.";
-export const REQUEST_ERROR = "We could not send that. Email hi@neonorma.si.";
+export const REQUEST_ERROR = `We could not send that. Email ${CONTACT_EMAIL}.`;
 
 export function requestContext() {
   const params = new URLSearchParams(window.location.search);

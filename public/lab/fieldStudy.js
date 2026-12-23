@@ -7,11 +7,11 @@ const number = (x, digits = 5) => x.toFixed(digits).replace('-', '−')
 const percent = (x) => number(100 * x, 2) + '%'
 const effect = (x) => (x > 0 ? '+' : '') + number(x, 6)
 const metrics = {
-  mae: 'Mean absolute error ↓',
+  mae: 'Average error ↓',
   axis: 'Exact diagnosis ↑',
-  hits: 'Hits out of ten ↑',
-  coverage: 'Band coverage',
-  brier: 'Confidence Brier loss ↓',
+  hits: 'Top 10 matches ↑',
+  coverage: 'Inside 90% range',
+  brier: 'Confidence error ↓',
 }
 function node(tag, label) {
   const n = document.createElement(tag)
@@ -35,7 +35,7 @@ function chart(rows, metric) {
   const limit = rate ? 1 : Math.max(0.01, Math.ceil(upper * 20) / 20)
   const y = (v) => 234 - (210 * v) / limit
   const x = (j) => 74 + j * 124
-  add('title', {}, metrics[metric] + ' over four checks by policy')
+  add('title', {}, metrics[metric] + ' over four scans by strategy')
   for (let j = 0; j < 5; j++) {
     const py = y((limit * j) / 4)
     add('line', { x1: 66, y1: py, x2: 588, y2: py, stroke: '#e0e6e8' })
@@ -43,7 +43,7 @@ function chart(rows, metric) {
     add(
       'text',
       { x: x(j), y: 257, 'text-anchor': 'middle', fill: '#55646d' },
-      j === 0 ? 'Start' : j === 1 ? '1 check' : j + ' checks',
+      j === 0 ? 'Start' : j === 1 ? '1 scan' : j + ' scans',
     )
   }
   curves.forEach((values, i) => {
@@ -58,7 +58,7 @@ function chart(rows, metric) {
     values.forEach((v, j) => {
       const dot = add('circle', { cx: x(j), cy: y(v), r: 4, fill: 'white', stroke: color, 'stroke-width': 2 })
       const label = document.createElementNS(svg.namespaceURI, 'title')
-      label.textContent = names[i] + ' · ' + j + ' checks · ' + f(v)
+      label.textContent = names[i] + ' · ' + j + ' scans · ' + f(v)
       dot.append(label)
     })
   })
@@ -71,22 +71,22 @@ function render(summary) {
   const primary = stratum === 'Pooled' && comparator === 'Uniform'
   el('estimand').textContent =
     (primary
-      ? 'Primary comparison'
+      ? 'Main comparison'
       : stratum === 'Pooled' && comparator === 'Static'
-        ? 'Secondary comparison'
-        : 'Descriptive comparison') + ' · average error'
+        ? 'Follow-up'
+        : 'Selected group') + ' · average error'
   el('contrast').textContent = effect(estimate)
-  el('interval').textContent = 'Paired 95% interval [' + effect(lo) + ', ' + effect(hi) + ']'
+  el('interval').textContent = '95% confidence range [' + effect(lo) + ', ' + effect(hi) + ']'
   el('interpret').textContent =
     'Adaptive minus ' +
     comparator +
-    ' after four checks. ' +
+    ' after four scans. ' +
     (hi < 0
       ? 'Adaptive had lower error.'
       : lo > 0
         ? 'Adaptive had higher error.'
         : 'The interval includes zero.') +
-    (comparator === 'Blind' ? ' Blind used no checks.' : '')
+    (comparator === 'Blind' ? ' Blind used no scans.' : '')
   chart(rows, el('measure').value)
   const stage = Number(el('turns').value)
   const body = el('finalRows')
@@ -118,7 +118,7 @@ function recovery(data) {
     format(a.firstWrong) +
     ' incorrect diagnoses across ' +
     format(a.cases) +
-    ' simulated scanners. Here is the share corrected by the fourth check.'
+    ' simulated scanners. Here is the share corrected by the fourth scan.'
   const bars = el('fixbars')
   bars.replaceChildren()
   for (const name of ['Static', 'Adaptive']) {

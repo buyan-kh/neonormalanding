@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id)
 const labels = {
   Start: 'Initial rule',
   After256: 'Learned rule',
-  Exchanged: 'Exchanged rewards',
+  Exchanged: 'Swapped feedback',
   Random: 'Random',
   Full: 'Full',
 }
@@ -26,7 +26,7 @@ function learning(payload) {
     range = Math.max(1e-8, Math.max(...vals) - min)
   const px = (i) => 108 + 132 * i,
     py = (n) => 158 - (115 * (n - min)) / range
-  let svg = '<svg viewBox="0 0 570 220" role="img" aria-label="Mean held-out error by training checkpoint">'
+  let svg = '<svg viewBox="0 0 570 220" role="img" aria-label="Average error on new cases as training progresses">'
   for (const ratio of [0, 0.5, 1]) {
     const v = min + ratio * range
     svg += text(52, py(v) + 4, decimal(v), 'end') + path('M61 ' + py(v) + 'H538')
@@ -36,12 +36,12 @@ function learning(payload) {
     svg +=
       dot(px(i), py(v)) +
       text(px(i), py(v) - 12, decimal(v)) +
-      text(px(i), 184, ['Initial', '16 worlds', '64 worlds', '256 worlds'][i])
+      text(px(i), 184, ['Initial', '16 cases', '64 cases', '256 cases'][i])
   })
   $('trajectory').innerHTML = svg + '</svg>'
   $('curveNote').textContent =
     series.strict +
-    ' of 128 histories improved at every checkpoint. Each point averages all 128 histories. The vertical axis spans the observed means.'
+    ' of 128 histories improved at every stage. Each point averages all 128 histories. The vertical axis spans the observed means.'
   const c = series.changes
   $('editNote').textContent =
     'Compared with the initial rule, ' +
@@ -63,15 +63,15 @@ function shortlist(s) {
     (s.arms.After256.hits < chance ? 'Yes. ' : 'No. ') +
     'Across ' +
     render(s.cases) +
-    ' cases the learned policy recovered ' +
+    ' cases the trained strategy recovered ' +
     render(total) +
-    ' top-ten tiles. A uniform draw would recover about ' +
+    ' top 10 matches. A random selection would get about ' +
     render(Math.round(chance * s.cases)) +
-    ' in expectation.'
+    ' on average.'
   const data = [
     ['Learned · measured', s.arms.After256.hits],
     ['Initial · measured', s.arms.Start.hits],
-    ['Uniform · expected', chance],
+    ['Random picks · expected', chance],
   ]
   const limit = Math.max(...data.map((row) => row[1]))
   const chart = $('listBars')
@@ -89,10 +89,10 @@ function shortlist(s) {
 function stress(data, table) {
   const desc = {
     Pooled: 'All three conditions, weighted equally.',
-    Interference: 'Unknown frequencies and phase offsets change the response to each tile.',
-    Mixing: 'A hidden rotation of the input coordinates is followed by nonlinear saturation.',
+    Interference: 'A repeating pattern changes the readings in ways the model hasn’t learned.',
+    Mixing: 'The inputs interact in new ways and the readings level off at the extremes.',
     Shortcut:
-      'A visible coordinate tracks a hidden signal during development. Its association reverses on the test set.',
+      'A clue that worked during training points in the opposite direction on new tiles.',
   }
   const refresh = () => {
     const regime = $('stressMode').value
@@ -100,7 +100,7 @@ function stress(data, table) {
     $('stressDescription').textContent = desc[regime]
     shortlist(s)
     $('stressTable').innerHTML = table(
-      ['Policy', 'Test MAE', 'Hits / 10', '90% coverage', 'Mean half-width'],
+      ['Strategy', 'Average error', 'Top 10 matches', 'Inside 90% range', '± range'],
       Object.entries(labels).map(([id, label]) => {
         const a = s.arms[id]
         return [
@@ -113,7 +113,7 @@ function stress(data, table) {
       }),
     )
     $('stressNote').textContent =
-      'Learned minus initial · MAE ' +
+      'Learned minus initial · average error ' +
       ci(s.arms.Start.errorContrast) +
       ' · top-ten hits ' +
       ci(s.arms.Start.hitContrast) +
@@ -121,7 +121,7 @@ function stress(data, table) {
       s.reversals +
       ' of ' +
       s.cases +
-      ' cases, the learned rule lowered error but recovered fewer top-ten tiles.'
+      ' cases, the learned rule lowered error but recovered fewer top 10 matches.'
   }
   $('stressMode').onchange = refresh
   $('stress').hidden = false
@@ -137,7 +137,7 @@ function timing(data, table) {
     Energy: 'Energy / Energy',
   }
   $('crossTable').innerHTML = table(
-    ['First / Second', 'Test MAE', 'Mean hits / 10'],
+    ['First / Second', 'Average error', 'Average top 10 matches'],
     Object.entries(rows).map(([k, v]) => [v, decimal(mae[k]), hits[k].toFixed(2)]),
   )
   const points = [effects.first, effects.second, effects.timing]
@@ -145,7 +145,7 @@ function timing(data, table) {
     max = Math.max(0, ...points.map((a) => a[2]))
   const x = (v) => 140 + (295 * (v - min)) / (max - min || 1)
   let svg =
-    '<svg viewBox="0 0 540 175" role="img" aria-label="Effects of switching a policy at each action">' +
+    '<svg viewBox="0 0 540 175" role="img" aria-label="Effects of switching a strategy at each action">' +
     path('M' + x(0) + ' 14V143', '#8895a1')
   points.forEach(([v, lo, hi], i) => {
     const y = 32 + i * 44

@@ -18,7 +18,7 @@ figcaption {font-size:16px;letter-spacing:-.02em}
 #coverage .intro {margin-bottom:10px}
 #coverage p {color:var(--muted)}
 #coverage ul {list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
-#coverage li {display:grid;grid-template-columns:210px 1fr 76px;gap:12px;align-items:center}
+#coverage li {display:grid;grid-template-columns:248px 1fr 76px;gap:12px;align-items:center}
 #coverage li span {grid-column:3}
 .strip {display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
 .strip i {height:12px;background:#e9eef4}

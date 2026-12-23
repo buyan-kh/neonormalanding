@@ -161,7 +161,7 @@ export function Benchmarks() {
     <div className="heading"><h2>Evaluations</h2><small>Simulated scores and tokens</small></div>
     <figure data-picture="" aria-labelledby="evaluation-caption">
       <figcaption id="evaluation-caption">
-        Each line shows one model on one task. The four points run from fewest to most reasoning tokens.
+        Each line shows one model on one task. The four points show increasing amounts of reasoning, measured in tokens.
       </figcaption>
       <div className="plotHead metric">
         <span>Score (%)</span>

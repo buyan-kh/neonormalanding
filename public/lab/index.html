@@ -20,10 +20,10 @@
       </button>
       <nav id="lab-links" aria-label="Lab">
         <a href="/lab/index.html" aria-current="page">Optical lab</a>
-        <a href="/lab/molecules.html">Molecular study</a>
+        <a href="/lab/studies">Molecular studies</a>
         <a href="/lab/training.html">Model training</a>
         <a href="/lab/field.html">Scanner test</a>
-        <a href="#results">Agent scores</a>
+        <a href="#results">Strategy scores</a>
         <a href="#methods">Scoring rules</a>
       </nav>
     </header>
@@ -31,9 +31,9 @@
       <section id="facility">
         <div class="lab-intro">
           <h1>Norma Lab</h1>
-          <p>Five programs tried to uncover hidden rules in 280 simulated cases. Solo solved 266 and made three wrong claims. Council solved 242 and made two.</p>
+          <p>Five programs tried to find hidden rules in 280 simulated cases. Solo chose scans for the information they could give. Council added extra checks. Solo solved 266 cases and Council solved 242.</p>
           <div class="shortcuts">
-            <a href="#results">Compare 5 agents</a>
+            <a href="#results">Compare 5 strategies</a>
             <a href="#decisions">See scan decisions</a>
             <a class="study-link" href="/lab/molecules.html">Molecular study · 107 matches</a>
           </div>
@@ -48,7 +48,7 @@
             >Task
             <select id="task"></select></label
           ><label
-            >Agent
+            >Strategy
             <select id="mode"></select
           ></label>
           <label id="blockLabel"
@@ -150,10 +150,10 @@
       <section id="results">
         <div class="intro">
           <div>
-            <h2>How often was each agent right?</h2>
+            <h2>How often was each strategy right?</h2>
           </div>
           <p>
-            5 local agents · 280 simulated cases · 7 tasks
+            5 programs · 280 simulated cases · 7 tasks
           </p>
         </div>
         <div class="tools">
@@ -165,8 +165,8 @@
             <select id="sort">
               <option value="correct">Accuracy</option>
               <option value="efficiency">Efficiency</option>
-              <option value="gain">Evidence gain</option>
-              <option value="brier">Brier loss</option>
+              <option value="gain">Information gained</option>
+              <option value="brier">Confidence error</option>
               <option value="cost">Cost</option>
             </select></label
           >
@@ -176,18 +176,18 @@
         <details>
           <summary>How to read the scores</summary>
           <p class="caption">
-            Accuracy includes correct abstentions. Intervals are 95% across matched blocks overall and Wilson
-            intervals by task. Lower Brier loss is better. Bits compare the selected scan with other available
-            plates.
+            A program can be right to withhold an answer when the scans cannot distinguish two rules.
+            Confidence error (Brier loss) measures how closely confidence matched the outcome. Lower is better.
+            Information gained compares each scan with the alternatives, in bits. The 95% confidence ranges
+            use matched groups of trials overall and Wilson intervals for individual tasks.
           </p>
           <p id="paired" class="caption"></p>
         </details>
         <details>
           <summary>How well did confidence match accuracy?</summary>
           <p>
-            Named final claims only, across all tasks. Each cell shows mean confidence, observed accuracy and
-            claim count. Bins include the lower edge, with 100% in the last bin. Compare coverage before
-            interpreting a small Brier loss.
+            Each group shows average confidence, accuracy and the number of answers given. A program that
+            skips hard cases can have a low confidence error. Check how often it answered, too.
           </p>
           <div class="scroll" id="calibration"></div>
         </details>
@@ -196,7 +196,7 @@
           <div id="failures"></div>
         </details>
         <details>
-          <summary>Which checks helped the Council agent?</summary>
+          <summary>Which checks helped Council?</summary>
           <p class="caption">
             Follow-up · 60 fresh paired blocks · 420 cases per configuration. Each contrast averages over the
             other rule. Intervals use paired block differences. Veto means withholding an unstable claim when
@@ -206,12 +206,12 @@
           <p class="caption" id="contrast"></p>
         </details>
         <details>
-          <summary>Compare one agent with a team of five</summary>
+          <summary>Compare one program with a team of five</summary>
           <p class="caption">
             Separate study · 40 new blocks · 280 cases per configuration. Five statistical programs exchange
             proposals using two chat formats. The critic sees observations without votes. Single uses the Solo
             rule. Panel lets operations break ties by cost and the critic a veto on conclusions. Calls count
-            local software invocations. No language models were run.
+            local software invocations. No language models were used.
           </p>
           <div class="scroll" id="team"></div>
           <p class="caption" id="teamEffect"></p>
@@ -219,7 +219,7 @@
         <details>
           <summary>Change the second scan and compare both endings</summary>
           <p class="caption">
-            We replaced the second plate with each legal alternative at the same station and let the agent
+            We replaced the second plate with each available alternative at the same scanner and let the program
             finish. These 3,600 continuations reuse the original cases and sensor draws. Each case has equal
             weight. Positive differences favor the original scan.
           </p>
@@ -234,7 +234,7 @@
       </section>
       <section id="methods" class="folded">
         <details>
-          <summary>How we scored each trial</summary>
+          <summary>Methods and verification</summary>
           <div class="intro">
             <p id="version"></p>
           </div>
@@ -243,12 +243,12 @@
               <h3>Scan a plate</h3>
               <p>
                 Each of eight inert plates encodes two input pairs. A gantry retrieves the plate, a cart carries
-                it to the reader and an arm loads it. The response depends on an undisclosed equation or
+                it to the scanner and an arm loads it. The response depends on an undisclosed equation or
                 independent integer noise. The plate returns to its original slot.
               </p>
               <p>
-                12 credits and 64 simulated clock units per episode. A costs 2 and takes 10 units with ±1 sensor
-                error. B costs 3 and takes 14 units without routine error. Either can jam or produce an
+                12 credits and 64 simulated clock units per trial. Scanner A costs 2 and takes 10 units with ±1 sensor
+                error. Scanner B costs 3 and takes 14 units without routine error. Either can jam or produce an
                 undisclosed offset. Each scan blocks its bay for 5 more units, or 12 after a jam.
               </p>
             </article>
@@ -261,8 +261,7 @@
                 together.
               </p>
               <p>
-                The linked-input task rewards abstention because distinct equations agree on every available
-                plate. Transfer combines a new mix of faults and availability constraints. Candidate equations
+                In one task, two rules fit every available plate. Withholding an answer earns credit. Transfer combines a new mix of faults and availability constraints. Candidate equations
                 stay in the known family.
               </p>
             </article>
@@ -276,22 +275,20 @@
               </p>
               <p>
                 False discoveries and Brier loss use named claims only. Recovery requires a prior wrong named
-                claim. A conflict means a repeat exceeds combined sensor error bounds. Policies without
-                conflicting repeats have no opportunities to demonstrate detection. Physical travel is
-                illustrative. The event engine sets all scores.
+                claim. A conflict means a repeat exceeds combined sensor error bounds. Strategies without
+                conflicting repeats have no opportunities to demonstrate detection. MuJoCo animates the equipment. The simulation scores each trial separately from the animation.
               </p>
             </article>
           </div>
           <details>
-            <summary>Verify the scores and download trial records</summary>
+            <summary>For researchers · Verify scores and download trials</summary>
             <p>
-              In the research checkout, verify the sealed trial set with
+              With a local copy of the research code, verify the saved trials with
               <code>.venv/bin/python -B -m lab.study score</code>. For fresh cases use a clean study directory
-              and run freeze, run, then score. These offline episodes are independent of the Level 3 private
-              suite.
+              and run freeze, run, then score. These trials are separate from our private evaluation set.
             </p>
             <p id="hash"></p>
-            <a href="/lab/data/index.json" download>All agent scores ↓</a> ·
+            <a href="/lab/data/index.json" download>All strategy scores ↓</a> ·
             <a href="/lab/data/panel.json" download>Team comparison ↓</a> ·
             <a href="/lab/data/branch.json" download>Second-scan results ↓</a> ·
             <a href="/lab/data/ablation.json" download>Council checks ↓</a> ·

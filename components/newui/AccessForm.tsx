@@ -4,9 +4,9 @@ import { useState, type FormEvent } from "react";
 import { postRequest, REQUEST_ERROR, REQUEST_THANKS, requestContext } from "@/lib/submit-request";
 
 const roles = [
-  { id: "labs", as: "lab", label: "building intelligence" },
-  { id: "data", as: "holder", label: "holding a record" },
-  { id: "investors", as: "fund", label: "funding" },
+  { id: "labs", as: "lab", label: "building AI models" },
+  { id: "data", as: "holder", label: "managing scientific or clinical data" },
+  { id: "investors", as: "fund", label: "funding research" },
 ] as const;
 
 type Role = (typeof roles)[number]["id"];

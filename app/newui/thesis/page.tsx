@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -76,8 +77,8 @@ export default function ThesisPage() {
           The world grades, and the record stays home.
         </p>
         <p className="mt-8 text-[20px]">
-          <a className="nu-tap border-b nu-rule" href="mailto:hi@neonorma.si">
-            hi@neonorma.si
+          <a className="nu-tap border-b nu-rule" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
           </a>
         </p>
       </div>

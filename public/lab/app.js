@@ -37,13 +37,13 @@ function showDecision(decision, done) {
   const brief = []
   if (!done && pick) brief.push(['Next scan', pick[1] + ' on scanner ' + pick[2]])
   if (!done && lead) brief.push(['Most likely rule', lead[1] + ' · ' + lead[2]])
-  if (!done && !brief.length && notes.length) brief.push(['Agent choice', explainNote(notes[0][1])])
+  if (!done && !brief.length && notes.length) brief.push(['Next choice', explainNote(notes[0][1])])
   $('decisionBrief').innerHTML = brief
     .map(([label, value]) => '<p><span>' + label + '</span>' + safe(value) + '</p>')
     .join('')
 }
 function options(id, items, value) {
-  $(id).replaceChildren(...items.map((x) => new Option(x, x)))
+  $(id).replaceChildren(...items.map((x) => new Option(x === "Probe selection" ? "Scan selection" : x, x)))
   if (items.includes(value)) $(id).value = value
 }
 const err = (e) => {
@@ -78,7 +78,7 @@ const [db, ablation, intervention, team, calibration] = await Promise.all(
 const archiveModes = [...db.modes, 'Single', 'Panel']
 const cells = { Base: 'Neither rule', R: 'Repeat first scan', V: 'Critic veto', RV: 'Repeat and veto' }
 $('factor').innerHTML =
-  '<table><tr><th>Configuration</th><th>Solved / 420</th><th>Accuracy</th><th>Abstentions</th><th>Wrong claims</th></tr>' +
+  '<table><tr><th>Configuration</th><th>Solved / 420</th><th>Accuracy</th><th>Withheld answers</th><th>Wrong claims</th></tr>' +
   Object.entries(cells)
     .map(([k, name]) => {
       const r = ablation[k]
@@ -109,9 +109,9 @@ $('contrast').textContent =
 $('paired').textContent =
   'Council minus Solo across all tasks, ' +
   points(db.paired) +
-  '. Conflict counts show how many episodes contained a conflicting repeat. A dash means there were no eligible cases.'
+  '. Conflict counts show how many trials contained a conflicting repeat. A dash means there were no eligible cases.'
 $('effects').innerHTML =
-  '<table><tr><th>Agent</th><th>Change in local evidence</th><th>Change in accuracy, 95% interval</th><th>Helped / 280</th><th>Hurt / 280</th></tr>' +
+  '<table><tr><th>Strategy</th><th>Change in local evidence</th><th>Change in accuracy, 95% interval</th><th>Helped / 280</th><th>Hurt / 280</th></tr>' +
   Object.entries(intervention.results)
     .map(
       ([m, r]) =>
@@ -130,7 +130,7 @@ $('effects').innerHTML =
     .join('') +
   '</table>'
 $('team').innerHTML =
-  '<table><tr><th>Provider</th><th>Accuracy</th><th>Solved</th><th>Wrong / claims</th><th>Brier</th><th>Credits</th><th>Calls</th><th>Episode</th></tr>' +
+  '<table><tr><th>Strategy</th><th>Accuracy</th><th>Solved</th><th>Wrong / claims</th><th>Confidence error</th><th>Credits</th><th>Calls</th><th>Trial</th></tr>' +
   Object.entries(team.results)
     .map(
       ([m, r]) =>
@@ -174,7 +174,7 @@ function bin(rows) {
   return avg(0) + ' / ' + avg(1) + ' (' + rows.length + ')'
 }
 $('calibration').innerHTML =
-  '<table><tr><th>Agent</th><th>0–20%</th><th>20–40%</th><th>40–60%</th><th>60–80%</th><th>80–100%</th></tr>' +
+  '<table><tr><th>Strategy</th><th>0–20%</th><th>20–40%</th><th>40–60%</th><th>60–80%</th><th>80–100%</th></tr>' +
   db.modes
     .map(
       (m) =>
@@ -304,7 +304,7 @@ async function load(auto = false) {
           s.branches[1].selected +
           ' to ' +
           s.branches[1].alternative +
-          ' and watch the same agent continue.'
+          ' and watch the same program continue.'
       }
     }
     go(0)
@@ -600,18 +600,18 @@ function board() {
         : (['cost', 'brier'].includes(k) ? 1 : -1) * (a[1][k] - b[1][k]),
   )
   const labels = [
-    'Agent',
+    'Strategy',
     'Accuracy',
-    '95% interval',
+    '95% confidence range',
     'Solved',
     'Complete',
     'Correct per credit',
     'Wrong / claims',
-    'Brier',
-    'Recovered',
+    'Confidence error',
+    'Mistakes corrected',
     'Conflict accuracy',
     'Flagged / conflicts',
-    'Info (bits)',
+    'Information gained (bits)',
     'Negative / cases',
     'Credits',
     'Time',
@@ -665,7 +665,7 @@ function board() {
         s.wrong +
         ' wrong claims · ' +
         (s.n - s.wins - s.wrong) +
-        ' missed by abstaining</span><span>' +
+        ' missed by withholding an answer</span><span>' +
         (fail ? 'Replay first miss ↗' : 'No misses') +
         '</span></button>'
       )
@@ -723,10 +723,10 @@ $('guide').innerHTML =
     )
     .join('')
 $('version').textContent =
-  'Optical archive v1 · 40 matched blocks, 1,400 trials. The council and solo agent share a measurement budget. Their computation differs.'
-$('hash').textContent = 'Source ' + db.source + ' · Trial seal ' + db.seal
+  '1,400 trials across 40 groups of seven cases. Solo and Council had the same scan budget but used different amounts of computation.'
+$('hash').textContent = 'Source fingerprint ' + db.source + ' · Trial fingerprint ' + db.seal
 board()
-lab = await createDisplay($('room'), 'MuJoCo / simulated')
+lab = await createDisplay($('room'), '3D simulation')
 await load(!reduced)
 if (query.get('alternate') === '1') showFork(true, true)
 requestAnimationFrame(frame)

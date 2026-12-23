@@ -1,6 +1,6 @@
 import { display as createDisplay } from './display.js'
 const $ = (id) => document.getElementById(id)
-const stateName = (n) => (n === 0 ? 'Unchanged' : 'Axis ' + n)
+const stateName = (n) => (n === 0 ? 'Unchanged' : 'Setting ' + n)
 const tile = (j) => 'ABC'[Math.floor(j / 8)] + String((j % 8) + 1).padStart(2, '0')
 const pct = (p) => (p >= 0.9995 ? '>99.9%' : p < 0.0005 ? '<0.1%' : (p * 100).toFixed(1) + '%')
 const fmt = (n) => n.toFixed(3)
@@ -35,7 +35,7 @@ function table(id, labels, rows, em = -1) {
   $(id).replaceChildren(h, body)
 }
 for (let i = 0; i <= 8; i++) {
-  if (i) $('preview').add(new Option('Axis ' + i + ' reversed', i))
+  if (i) $('preview').add(new Option('Setting ' + i + ' reversed', i))
   $('choice').add(new Option(stateName(i), i))
   const row = document.createElement('div')
   const track = document.createElement('div')
@@ -58,11 +58,11 @@ function preview() {
   const k = Number($('preview').value)
   table(
     'expected',
-    [tile(selected), 'I', 'II', 'III'],
+    [tile(selected), 'Reading 1', '2', '3'],
     [
       ['Unchanged', ...data[0].map(fmt)],
       [stateName(k), ...data[k].map(fmt)],
-      ['Error scale', ...state.scale.map(fmt)],
+      ['Typical noise', ...state.scale.map(fmt)],
     ],
   )
 }
@@ -81,7 +81,7 @@ function controls() {
     b.dataset.used = String(!!used)
     b.dataset.best = String(state?.suggested === j)
     b.setAttribute('aria-pressed', String(j === selected))
-    b.setAttribute('aria-label', tile(j) + (used ? ' checked' : state?.suggested === j ? ' suggested' : ''))
+    b.setAttribute('aria-label', tile(j) + (used ? ' scanned' : state?.suggested === j ? ' suggested' : ''))
   })
 }
 function draw() {
@@ -91,18 +91,18 @@ function draw() {
   $('live').setAttribute('aria-pressed', String(!recorded))
   $('recorded').setAttribute('aria-pressed', String(recorded))
   $('mode').textContent = recorded
-    ? 'Fixed path · illustrative replay'
+    ? 'Recorded sequence of scans'
     : 'Local session · excluded from study'
   $('again').textContent = recorded ? 'Restart replay' : 'New test'
-  $('count').textContent = turn + ' / 4 checks'
-  $('remaining').textContent = 24 - turn + ' unchecked'
+  $('count').textContent = turn + ' / 4 scans'
+  $('remaining').textContent = 24 - turn + ' unscanned'
   $('leader').textContent = stateName(best(belief)) + ' · ' + pct(Math.max(...belief))
   Array.from($('belief').children).forEach((r, i) => {
     r.lastChild.textContent = turn === 0 && i > 0 ? '6.25%' : pct(belief[i])
     r.querySelector('i').style.width = belief[i] * 100 + '%'
     r.classList.toggle('best', i === best(belief))
   })
-  $('activity').textContent = turn ? 'Last check · ' + tile(observations.at(-1)[0]) : 'Ready for inspection'
+  $('activity').textContent = turn ? 'Last scan · ' + tile(observations.at(-1)[0]) : 'Ready for inspection'
   $('observe').hidden = turn === 4
   $('judge').hidden = turn < 4 || !!result
   $('suggest').hidden = recorded
@@ -113,8 +113,8 @@ function draw() {
   $('trayHelp').hidden = turn === 4
   $('trayHelp').textContent = recorded
     ? 'The replay follows a fixed sequence of tiles.'
-    : 'Pick an unused tile, then press Check. Blue marks the suggestion.'
-  $('send').textContent = turn < 4 ? (recorded ? 'Replay ' : 'Check ') + tile(selected) : 'Finished'
+    : 'Pick an unused tile, then press Scan. Blue marks the suggestion.'
+  $('send').textContent = turn < 4 ? (recorded ? 'Replay ' : 'Scan ') + tile(selected) : 'Finished'
   $('commit').textContent = recorded ? 'Reveal outcome' : 'Submit diagnosis'
   $('advice').textContent = result
     ? 'True state · ' + stateName(result.target)
@@ -129,7 +129,7 @@ function draw() {
   preview()
   table(
     'history',
-    ['Check', 'Tile', 'Channel I', 'II', 'III', 'Top diagnosis', 'Probability'],
+    ['Scan', 'Tile', 'Reading 1', '2', '3', 'Top diagnosis', 'Probability'],
     observations.map(([j, y], i) => [
       i + 1,
       tile(j),
@@ -146,7 +146,7 @@ function draw() {
       stateName(result.target)
     table(
       'comparison',
-      ['Policy', 'Checks', 'Final state', 'MAE', 'Hits / 10', 'Coverage'],
+      ['Strategy', 'Scans', 'Final diagnosis', 'Average error', 'Top 10 matches', 'Inside 90% range'],
       ['Manual', 'Adaptive', 'Static', 'Uniform', 'Blind']
         .map((name) => [name, result.policies[name]])
         .map(([name, row]) => [
@@ -279,7 +279,7 @@ function tick(t) {
   requestAnimationFrame(tick)
 }
 start(!local)
-createDisplay($('room'), 'MuJoCo · simulation')
+createDisplay($('room'), '3D simulation')
   .then((scene) => {
     lab = scene
     requestAnimationFrame(tick)

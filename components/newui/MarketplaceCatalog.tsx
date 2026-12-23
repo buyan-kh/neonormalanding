@@ -23,7 +23,7 @@ export function MarketplaceCatalog() {
       </div>
 
       {shown.length === 0 ? (
-        <p className="border-b nu-rule py-16 text-[28px] leading-snug">Nothing in this room yet.</p>
+        <p className="border-b nu-rule py-16 text-[28px] leading-snug">No tasks match these filters.</p>
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((entry) => (
@@ -31,13 +31,13 @@ export function MarketplaceCatalog() {
               <div className="w-32">
                 <DitherTile motif={entry.motif} />
               </div>
-              {entry.ref ? <p className="nu-label mt-5">{entry.ref}</p> : null}
-              <h2 className={`text-[28px] leading-snug ${entry.ref ? "mt-2" : "mt-5"}`}>{entry.name}</h2>
+              <h2 className="mt-5 text-[28px] leading-snug">{entry.name}</h2>
               <p className="nu-ink-60 mt-2 text-[18px] leading-relaxed">{entry.line}</p>
               <p className="nu-label mt-4">
                 <span>{entry.domain}</span>
                 <span aria-hidden="true"> · </span>
                 <span className="text-[#0A0A0A]/55">{entry.type}</span>
+                {entry.ref && <span className="text-[#0A0A0A]/60"> · Ref {entry.ref}</span>}
               </p>
               {entry.soon ? <p className="nu-label mt-3 text-[#0A0A0A]/55">Coming soon</p> : null}
               <a className="nu-btn mt-6 self-start" href="/access?as=lab&source=/marketplace">

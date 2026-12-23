@@ -1,0 +1,22 @@
+.study-line {
+  border-top:1px solid #e0e4e6;
+  padding:21px 0;
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:#141719;
+  text-decoration:none;
+}
+.study-line .finding {flex:1;font-size:16px;letter-spacing:-.018em;line-height:1.36}
+.study-line small {display:block;font:11px/1.45 var(--font-ibm),monospace;color:#555b61;margin-bottom:6px;letter-spacing:0}
+.study-line .read {font-size:13px;color:#125fbd}
+.study-line:hover .read,.study-line:focus-visible .read {text-decoration:underline;text-underline-offset:3px}
+.study-line .cells {display:grid;grid-template-columns:repeat(18,4px);gap:3px}
+.study-line i {background:#8dbbea;width:4px;height:4px;border-radius:100%}
+.study-line .biogenOnly {background:#125fbd}
+.study-line .both {background:#0e2f54;outline:1px solid #0e2f54;outline-offset:1px}
+@media(max-width:760px) {
+  .study-line {gap:10px;align-items:start;flex-direction:column}
+  .study-line .cells {display:none}
+  .study-line .finding {font-size:15px}
+}

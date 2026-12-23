@@ -65,3 +65,19 @@ if (initialTarget?.matches('main > section') && performance.getEntriesByType('na
   observer.observe(initialTarget)
   observer.observe(initialTarget.parentElement)
 }
+
+// These terms describe the simulation, not the separate study of published records.
+const experiments = document.querySelector('.other-experiments')
+if (experiments) {
+  const glossary = document.createElement('details')
+  glossary.id = 'lab-terms'
+  glossary.innerHTML = `
+    <summary>Lab terms and scoring</summary>
+    <p><strong>Case and trial.</strong> A case is one problem. A trial is one attempt to solve it. Testing five strategies on 280 cases gives 1,400 trials.</p>
+    <p><strong>Strategy.</strong> The rule a program uses to choose its next scan or model change.</p>
+    <p><strong>Scan.</strong> A scanner takes a reading from a simulated sample. The optical lab uses plates. The training and scanner tests use tiles.</p>
+    <p><strong>Average error.</strong> The average distance between the predicted and actual readings, ignoring which was higher. Smaller is better.</p>
+    <p><strong>Confidence error.</strong> A wrong answer with high confidence costs more than a wrong answer with low confidence. Smaller is better.</p>
+    <p><strong>95% confidence range.</strong> An estimate of the uncertainty in a result across cases. The 90% prediction range on a tile describes where an individual reading might fall.</p>`
+  experiments.before(glossary)
+}

@@ -21,18 +21,18 @@
       </button>
       <nav id="lab-links" aria-label="Lab">
         <a href="/lab/index.html">Optical lab</a>
-        <a href="/lab/molecules.html">Molecular study</a>
+        <a href="/lab/studies">Molecular studies</a>
         <a href="/lab/training.html">Model training</a>
         <a href="/lab/field.html" aria-current="page">Scanner test</a>
         <a href="#study">Test results</a>
-        <a href="#method">Scanner rules</a>
+        <a href="#method">Methods</a>
       </nav>
     </header>
     <main>
       <section>
         <div class="lab-intro">
           <h1>Test the scanner</h1>
-          <p>Use four scans to find out if a setting is reversed.</p>
+          <p>Use four scans to find out which of eight settings, if any, is reversed.</p>
           <div class="shortcuts">
             <a id="tileLink" href="#trayArea">Choose from 24 tiles</a>
             <a id="studyLink" hidden href="#study">Compare 4 strategies</a>
@@ -65,13 +65,13 @@
           <aside>
             <div class="head">
               <div class="tag">Most likely diagnosis</div>
-              <div id="count" class="num">0 / 4 checks</div>
+              <div id="count" class="num">0 / 4 scans</div>
             </div>
             <h2 id="leader">—</h2>
             <div id="belief" aria-label="Probability by hypothesis"></div>
             <p id="advice"></p>
             <div class="actions" id="observe">
-              <button id="send" disabled>Check tile</button
+              <button id="send" disabled>Scan tile</button
               ><button id="suggest" disabled>Use suggestion</button>
             </div>
             <div class="actions" id="judge" hidden>
@@ -86,9 +86,7 @@
           <h2 id="result"></h2>
           <div class="scroll"><table id="comparison"></table></div>
           <p>
-            Mean absolute error (MAE) measures the distance from the hidden readings. Lower is better. Hits
-            count the true top ten tiles recovered. Coverage is the share of readings within the model’s
-            nominal 90% bands. These practice scores stay separate from the study.
+            Average error measures how far predictions were from actual readings. Lower is better. Top 10 matches count how many of the ten best tiles the model found. The 90% range aims to include nine in ten readings. These practice scores stay separate from the study.
           </p>
         </div>
         <div class="bench" id="trayArea">
@@ -99,7 +97,7 @@
             </div>
             <div id="tray" aria-label="24 optical tiles"></div>
             <p id="trayHelp">
-              Choose a tile, then press Check.
+              Choose a tile, then press Scan.
             </p>
           </article>
           <article>
@@ -113,7 +111,7 @@
         </div>
         <div class="head">
           <h3>Your scan results</h3>
-          <span class="num">Three channels per reading</span>
+          <span class="num">Three readings per scan</span>
         </div>
         <div class="scroll"><table id="history"></table></div>
         <p id="empty">Scan a tile to see its readings.</p>
@@ -122,23 +120,23 @@
         <div class="intro">
           <h2>How much did four scans help?</h2>
           <p>
-            4 strategies · 16,384 pairs of simulated scanners
+            16,384 pairs of simulated scanners. Adaptive chooses the next tile after each scan. Static sticks to a plan, Uniform picks at random and Blind skips all scans.
           </p>
         </div>
         <div class="tools">
           <label
             >Cases<select id="subset">
-              <option>Pooled</option>
-              <option>Stable</option>
-              <option>Flipped</option>
+              <option value="Pooled">All scanners</option>
+              <option value="Stable">Unchanged</option>
+              <option value="Flipped">Reversed</option>
             </select></label
           >
           <label>Show<select id="measure"></select></label>
           <label
             >Compare Adaptive with<select id="baseline">
-              <option>Uniform</option>
-              <option>Static</option>
-              <option>Blind</option>
+              <option value="Uniform">Uniform · random order</option>
+              <option value="Static">Static · fixed plan</option>
+              <option value="Blind">Blind · no scans</option>
             </select></label
           >
         </div>
@@ -148,7 +146,7 @@
               id="values"
               viewBox="0 0 620 272"
               role="img"
-              aria-label="Performance by number of checks. Exact values are available in the table below."
+              aria-label="Performance by number of scans. Exact values are available in the table below."
             ></svg>
             <div id="legend"></div>
           </div>
@@ -164,11 +162,11 @@
           <div class="head">
             <label
               >After<select id="turns">
-                <option value="0">0 checks</option>
-                <option value="1">1 check</option>
-                <option value="2">2 checks</option>
-                <option value="3">3 checks</option>
-                <option value="4" selected>4 checks</option>
+                <option value="0">0 scans</option>
+                <option value="1">1 scan</option>
+                <option value="2">2 scans</option>
+                <option value="3">3 scans</option>
+                <option value="4" selected>4 scans</option>
               </select></label
             >
           </div>
@@ -179,9 +177,9 @@
                   <th>Strategy</th>
                   <th>Average error ↓</th>
                   <th>Correct diagnosis ↑</th>
-                  <th>Hits ↑</th>
-                  <th>Coverage</th>
-                  <th>Brier ↓</th>
+                  <th>Top 10 matches ↑</th>
+                  <th>Inside 90% range</th>
+                  <th>Confidence error ↓</th>
                   <th>False alarms ↓</th>
                   <th>Misses ↓</th>
                 </tr>
@@ -190,9 +188,7 @@
             </table>
           </div>
           <p>
-            False alarms always use stable scanners. Misses count an unchanged diagnosis on flipped scanners. A
-            wrong nonzero axis also fails the exact state test. Brier loss compares confidence in the chosen
-            state against whether it was correct.
+            A false alarm flags a working scanner. A miss overlooks a reversal. Naming the wrong setting also counts as an incorrect diagnosis. Confidence error (Brier loss) compares the predicted confidence with the outcome. Lower is better.
           </p>
         </details>
         <article id="recovery" hidden>
@@ -217,7 +213,7 @@
             <p id="confidence"></p>
             <p>
               Counts refer to the selected scanner group. These comparisons were chosen after grading. The two
-              policies had exactly the same first reading and first diagnosis in each case.
+              strategies had exactly the same first reading and first diagnosis in each case.
             </p>
           </details>
         </article>
@@ -232,8 +228,8 @@
             scanners share their original model, tile coordinates and disturbances.
           </p>
           <p>
-            The scripted policies already know the nine possible states. This study uses fresh synthetic
-            cases. It cannot establish a repair for the earlier failure on unfamiliar rules. Ties in the plot
+            The strategies already know the nine possible states. This study uses fresh synthetic
+            cases. This doesn’t show that the model can handle <a href="/lab/training.html#stress">unfamiliar patterns</a>. Ties in the plot
             can hide overlapping lines. Use the table to inspect each step.
           </p>
           <a href="/lab/training/orientation.json" download>Download scanner test results ↓</a>
@@ -241,19 +237,19 @@
       </section>
       <section id="method" class="folded">
         <details>
-          <summary>How the scanner test works</summary>
+          <summary>Methods and verification</summary>
           <div class="columns">
             <article>
               <h3>Before the first scan</h3>
               <p>
-                The scanner is unchanged half the time. Otherwise, a single input axis reverses for the entire
-                session. Each reversal starts at 6.25% probability. All tiles and disturbances are fictional.
+                The scanner is unchanged half the time. Otherwise, one of eight settings reverses for the entire
+                session. Each reversal starts at 6.25% probability. All tiles and scanner faults are fictional.
               </p>
             </article>
             <article>
               <h3>Choose the next tile</h3>
               <p>
-                Each check reveals three noisy readings. The model updates all nine probabilities using the
+                Each scan reveals three noisy readings. The model updates all nine probabilities using the
                 calibration error. Adaptive suggests a tile on which plausible states disagree most, after
                 accounting for noise. Static uses the initial probabilities throughout. Uniform follows a random
                 order.
@@ -262,17 +258,16 @@
             <article>
               <h3>Make a diagnosis</h3>
               <p>
-                Commit after four checks. Every policy faces the same test tiles and the same underlying fault.
-                Blind spends no checks and always trusts the scanner. Only the four-check strategies share the
+                Commit after four scans. Every strategy faces the same test tiles and the same underlying fault.
+                Blind spends no scans and always trusts the scanner. Only the four-scan strategies share the
                 same budget. A confident guess can be wrong.
               </p>
             </article>
           </div>
           <details>
-            <summary>What practice and replay can show</summary>
+            <summary>For researchers · Run the scanner locally</summary>
             <p>
-              Run <code>.venv/bin/python -B -m lab.training.field</code> in the research checkout for live
-              practice over loopback. A recorded example follows one fixed adaptive path, step by step. Neither
+              Run <code>.venv/bin/python -B -m lab.training.field</code> from a local copy of the research code to start a practice session. A recorded example follows one fixed adaptive path, step by step. Neither
               mode contributes to the measured study.
             </p>
             <p>
@@ -286,7 +281,7 @@
       <div role="navigation" class="other-experiments" aria-label="Other lab experiments">
           <a href="/lab/index.html">
             <img src="/lab/art/01-optical-tiles.svg" alt="" width="74" height="58" loading="lazy" />
-            <span><strong>Watch an agent choose a scan</strong><small>Find the hidden rule in 12 credits.</small></span>
+            <span><strong>Watch a program choose a scan</strong><small>Find the hidden rule in 12 credits.</small></span>
           </a>
           <a href="/lab/training.html#course">
             <img src="/lab/art/02-model-training.svg" alt="" width="74" height="58" loading="lazy" />
