@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scanner test · Norma Lab</title>
+    <link rel="icon" href="/molecules/lab/icon.svg" />
+    <link rel="stylesheet" href="/molecules/lab/style.css" />
+    <link rel="stylesheet" href="/molecules/lab/field.css" />
+    <link rel="stylesheet" href="/molecules/lab/lab-theme.css" />
+    <link rel="stylesheet" href="/molecules/lab/site-nav.css" />
+    <script src="/molecules/lab/navigation.js" defer></script>
+    <script type="importmap">
+      { "imports": { "three": "/lab/vendor/three.module.js" } }
+    </script>
+  </head>
+  <body class="field">
+    <header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab">Lab floor</a><a href="/molecules/lab/scans.html">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html">Training</a><a href="/molecules/lab/field.html" aria-current="page">Scanner</a></nav>
+    <main>
+      <section>
+        <div class="lab-intro">
+          <h1>Test the scanner</h1>
+          <p>Use four scans to find out which of eight settings, if any, is reversed.</p>
+          <div class="shortcuts">
+            <a id="tileLink" href="#trayArea">Choose from 24 tiles</a>
+            <a id="studyLink" hidden href="#study">Compare 4 strategies</a>
+            <a href="#method">Methods</a>
+          </div>
+          <img src="/lab/art/03-scanner.svg" alt="" width="138" height="106" />
+        </div>
+        <div class="tools">
+          <div class="tabs">
+            <button id="live">Choose tiles</button><button id="recorded">Replay example</button>
+          </div>
+          <span class="num" id="mode" role="status">Loading scanner…</span>
+          <button id="again">Start over</button>
+        </div>
+        <div id="warning" role="alert" hidden></div>
+        <div class="stage">
+          <div class="viewport">
+            <canvas id="room" aria-label="Optical station, drag to orbit or scroll to zoom"></canvas>
+            <div class="hud"><span id="engine">Preparing 3D</span><span>Optical scanner</span></div>
+            <div class="readout" id="activity" aria-live="polite">Waiting for tiles</div>
+            <div class="camera">
+              <select id="focus" aria-label="Camera area">
+                <option>Overview</option>
+                <option>Archive</option>
+                <option>Scanner A</option>
+                <option>Scanner B</option>
+              </select>
+              <button id="reset" aria-label="Reset camera">⌂</button>
+            </div>
+          </div>
+          <aside>
+            <div class="head">
+              <div class="tag">Most likely diagnosis</div>
+              <div id="count" class="num">0 / 4 scans</div>
+            </div>
+            <h2 id="leader">—</h2>
+            <div id="belief" aria-label="Probability by hypothesis"></div>
+            <p id="advice"></p>
+            <div class="actions" id="observe">
+              <button id="send" disabled>Scan tile</button
+              ><button id="suggest" disabled>Use suggestion</button>
+            </div>
+            <div class="actions" id="judge" hidden>
+              <select id="choice" aria-label="Final diagnosis"></select>
+              <button id="commit">Submit diagnosis</button>
+            </div>
+            <a id="jump" hidden href="#outcome">Compare your diagnosis ↓</a>
+          </aside>
+        </div>
+        <div id="outcome" hidden>
+          <div class="tag">Practice only &nbsp; / &nbsp; 384 fresh test tiles</div>
+          <h2 id="result"></h2>
+          <div class="scroll"><table id="comparison"></table></div>
+          <p>
+            Average error measures how far predictions were from actual readings. Lower is better. Top 10 matches count how many of the ten best tiles the model found. The 90% range aims to include nine in ten readings. These practice scores stay separate from the study.
+          </p>
+        </div>
+        <div class="bench" id="trayArea">
+          <article>
+            <div class="head">
+              <h3 id="trayTitle">Choose a tile</h3>
+              <span class="num" id="remaining"></span>
+            </div>
+            <div id="tray" aria-label="24 optical tiles"></div>
+            <p id="trayHelp">
+              Choose a tile, then press Scan.
+            </p>
+          </article>
+          <article>
+            <div class="head">
+              <h3>Expected readings</h3>
+              <select id="preview" aria-label="Compare against unchanged"></select>
+            </div>
+            <div class="scroll"><table id="expected"></table></div>
+            <p>Compare three readings with and without a fault.</p>
+          </article>
+        </div>
+        <div class="head">
+          <h3>Your scan results</h3>
+          <span class="num">Three readings per scan</span>
+        </div>
+        <div class="scroll"><table id="history"></table></div>
+        <p id="empty">Scan a tile to see its readings.</p>
+      </section>
+      <section id="study" hidden>
+        <div class="intro">
+          <h2>How much did four scans help?</h2>
+          <p>
+            16,384 pairs of simulated scanners. Adaptive chooses the next tile after each scan. Static sticks to a plan, Uniform picks at random and Blind skips all scans.
+          </p>
+        </div>
+        <div class="tools">
+          <label
+            >Cases<select id="subset">
+              <option value="Pooled">All scanners</option>
+              <option value="Stable">Unchanged</option>
+              <option value="Flipped">Reversed</option>
+            </select></label
+          >
+          <label>Show<select id="measure"></select></label>
+          <label
+            >Compare Adaptive with<select id="baseline">
+              <option value="Uniform">Uniform · random order</option>
+              <option value="Static">Static · fixed plan</option>
+              <option value="Blind">Blind · no scans</option>
+            </select></label
+          >
+        </div>
+        <div id="studyPlots">
+          <div>
+            <svg
+              id="values"
+              viewBox="0 0 620 272"
+              role="img"
+              aria-label="Performance by number of scans. Exact values are available in the table below."
+            ></svg>
+            <div id="legend"></div>
+          </div>
+          <div aria-live="polite">
+            <div id="estimand" class="tag"></div>
+            <div id="contrast" class="effect"></div>
+            <div id="interval" class="num"></div>
+            <p id="interpret"></p>
+          </div>
+        </div>
+        <details>
+          <summary>See scores after each scan</summary>
+          <div class="head">
+            <label
+              >After<select id="turns">
+                <option value="0">0 scans</option>
+                <option value="1">1 scan</option>
+                <option value="2">2 scans</option>
+                <option value="3">3 scans</option>
+                <option value="4" selected>4 scans</option>
+              </select></label
+            >
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Average error ↓</th>
+                  <th>Correct diagnosis ↑</th>
+                  <th>Top 10 matches ↑</th>
+                  <th>Inside 90% range</th>
+                  <th>Confidence error ↓</th>
+                  <th>False alarms ↓</th>
+                  <th>Misses ↓</th>
+                </tr>
+              </thead>
+              <tbody id="finalRows"></tbody>
+            </table>
+          </div>
+          <p>
+            A false alarm flags a working scanner. A miss overlooks a reversal. Naming the wrong setting also counts as an incorrect diagnosis. Confidence error measures the squared gap between a prediction’s confidence and the outcome. Lower is better.
+          </p>
+        </details>
+        <article id="recovery" hidden>
+          <details>
+            <summary>How often did later scans fix a wrong diagnosis?</summary>
+            <p id="common"></p>
+            <div id="fixbars"></div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>First diagnosis</th>
+                    <th>Both finish right</th>
+                    <th>Only Adaptive right</th>
+                    <th>Only Static right</th>
+                    <th>Both finish wrong</th>
+                  </tr>
+                </thead>
+                <tbody id="cohorts"></tbody>
+              </table>
+            </div>
+            <p id="confidence"></p>
+            <p>
+              Counts refer to the selected scanner group. These comparisons were chosen after grading. The two
+              strategies had exactly the same first reading and first diagnosis in each case.
+            </p>
+          </details>
+        </article>
+        <details>
+          <summary>How to read and verify the results</summary>
+          <p>Our main test uses <strong>All scanners</strong>. It compares Adaptive with Uniform, which
+            scans tiles in random order. Comparing Adaptive with Static shows whether choosing the next
+            tile based on earlier readings helped.</p>
+          <p>
+            The model learned from 192 tiles. We used another 96 to estimate how much readings normally vary.
+            Each strategy could choose from 24 tiles. After the final choice, we scored each scanner on
+            384 tiles the model hadn’t seen.
+          </p>
+          <p>
+            We paired scanners that shared the same starting model, tiles and random noise.
+            We averaged the differences in each group of 128 pairs, then used 128 independent
+            group averages to calculate the 95% confidence range.
+          </p>
+          <p>
+            All four strategies knew the nine possible scanner settings. This test doesn’t tell us how well
+            they handle <a href="/molecules/lab/training.html#stress">unfamiliar patterns</a>.
+            If lines overlap, the table shows each score.
+          </p>
+          <a href="/lab/training/orientation.json" download>Download scanner test results ↓</a>
+        </details>
+      </section>
+      <section id="method" class="folded">
+        <details>
+          <summary>Methods and verification</summary>
+          <div class="columns">
+            <article>
+              <h3>Before the first scan</h3>
+              <p>
+                The scanner is unchanged half the time. Otherwise, one of eight settings reverses for the entire
+                session. Each reversal starts at 6.25% probability. All tiles and scanner faults are fictional.
+              </p>
+            </article>
+            <article>
+              <h3>Choose the next tile</h3>
+              <p>
+                Each scan gives three readings. The model uses the usual amount of scanner noise to update
+                how likely each fault is. Adaptive picks a tile that best separates the likely explanations.
+                Static sticks to the original plan. Uniform picks tiles in random order.
+              </p>
+            </article>
+            <article>
+              <h3>Make a diagnosis</h3>
+              <p>
+                Give your diagnosis after four scans. Every strategy faces the same test tiles and the same underlying fault.
+                Blind spends no scans and always trusts the scanner. Only the four-scan strategies share the
+                same budget. A confident guess can be wrong.
+              </p>
+            </article>
+          </div>
+          <details>
+            <summary>For researchers · Run the scanner locally</summary>
+            <p>
+              Run <code>.venv/bin/python -B -m lab.training.field</code> from a local copy of the research code to start a practice session. A recorded example follows one fixed adaptive path, step by step. Neither
+              mode contributes to the measured study.
+            </p>
+            <p>
+              The animation shows how tiles move. A separate program simulates the readings.
+              The results cover the faults built into this simulation. We haven’t tested real scanners here.
+            </p>
+          </details>
+        </details>
+      </section>
+      <div role="navigation" class="other-experiments" aria-label="Other lab experiments">
+          <a href="/molecules/lab/optical.html">
+            <img src="/lab/art/01-optical-tiles.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Watch a program choose a scan</strong><small>Find the hidden rule in 12 credits.</small></span>
+          </a>
+          <a href="/molecules/lab/training.html#course">
+            <img src="/lab/art/02-model-training.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Train a model in your browser</strong><small>Two tries per case, 256 cases.</small></span>
+          </a>
+      </div>
+      <footer>Norma Lab · Simulated experiments <a href="/molecules">Neo Norma home ↗</a></footer>
+    </main>
+    <script type="module" src="/molecules/lab/field.js"></script>
+    <script type="module" src="/molecules/lab/fieldStudy.js"></script>
+  </body>
+</html>

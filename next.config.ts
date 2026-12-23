@@ -4,8 +4,22 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   agentRules: false,
+  async headers() {
+    return [{
+      source: "/molecules/:path*",
+      headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+      ],
+    }];
+  },
   async rewrites() {
-    return [{ source: "/lab", destination: "/lab/index.html" }];
+    return [
+      { source: "/lab", destination: "/lab/index.html" },
+      { source: "/molecules", destination: "/molecules/index.html" },
+      { source: "/molecules/lab", destination: "/molecules/lab/index.html" },
+      { source: "/molecules/studies", destination: "/molecules/studies/index.html" },
+    ];
   },
   async redirects() {
     return [

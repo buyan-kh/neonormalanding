@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/molecules/lab/icon.svg">
+  <title>Choosing measurements with Codex · Neo Norma</title>
+  <link rel="stylesheet" href="/molecules/art/font.css"><link rel="stylesheet" href="/molecules/main.css">
+  <link rel="stylesheet" href="/molecules/lab/site-nav.css">
+  <script defer src="/molecules/lab/navigation.js"></script>
+  <script defer src="/molecules/main.js"></script>
+</head>
+<body id="top">
+<header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies" aria-current="location">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header><nav class="lab-tabs" aria-label="Studies"><a href="/molecules/studies">All studies</a><a href="/molecules/studies/coverage.html">Coverage</a><a href="/molecules/studies/solubility.html">Solubility</a><a href="/molecules/studies/budget.html" aria-current="page">Test selection</a><a href="/molecules/studies/docking.html">Docking</a><a href="/molecules/studies/records.html">Lab records</a></nav>
+<main><section class="article-intro"><div class="crumb"><a href="/molecules/studies">← All studies</a> &nbsp; / &nbsp; Test selection · Historical replay</div><h1>Did the AI improve its measurement plan?</h1><p>We asked Codex, an AI agent, for three plans to select solubility measurements. We compared each original plan with a version that Codex could revise after seeing earlier results.</p></section>
+<section class="split"><div><h2>One plan improved. Two got worse.</h2>
+<p>Both versions started with the same information. After 500 more results, the revised plans had 0.23% higher average error. The difference was too small to establish which approach worked better.</p>
+<p>Random selection had the lowest average error of the three. Its lead was also uncertain.</p>
+<p class="note">Move the slider to compare errors after each batch. The scale is enlarged to show small differences. Error is the average absolute difference on a log scale.</p></div><figure class="budget-figure">
+<header><strong>Solubility prediction error</strong><span>Lower is better</span></header>
+<svg id="trend" role="img" viewBox="0 0 432 220" aria-label="Average prediction error as more BigSolDB results are revealed. At 500, random selection had the lowest average error of the three."></svg>
+<label><span><b id="spent">500</b> results revealed</span><input type="range" min="0" max="500" step="50" value="500" id="spend" aria-label="Additional results revealed"></label>
+<figcaption class="legend"><span>Revised plan<b id="adaptive">0.80742</b></span><span>Original plan<b id="planned">0.80556</b></span><span>Random<b id="random">0.79905</b></span></figcaption>
+</figure>
+<script defer src="/molecules/budget.js"></script>
+</section>
+<section class="split"><div><h2>What did Codex actually choose?</h2>
+<p>Codex chose among six rules for selecting measurements. Local software used each rule to reveal historical results and update the same prediction model.</p>
+<p>After the first 100 results, Codex could revise its choice every 100 results. It changed 9 of 12 choices across the three plans.</p></div>
+<div class="process"><div><b>1,000 starting results</b><span>Each replay began with known measurements.</span></div>
+<div><b>500 choices from 5,000 hidden results</b><span>Both versions had the same budget.</span></div>
+<div><b>703 separate test results</b><span>We scored predictions for 92 substances kept out of the selection process.</span></div></div></section>
+<section class="folds">
+<details><summary>How did the three plans compare?</summary>
+<div class="table-wrap"><table><thead><tr><th>Plan</th><th>Original error</th><th>Revised error</th><th>Outcome</th></tr></thead><tbody>
+<tr><th>1</th><td>0.81572</td><td>0.81330</td><td>Better</td></tr>
+<tr><th>2</th><td>0.80411</td><td>0.80660</td><td>Worse</td></tr>
+<tr><th>3</th><td>0.79683</td><td>0.80238</td><td>Worse</td></tr></tbody></table></div>
+<p>Each plan ran from ten different starting points. Those runs shared one set of decisions, so we counted three plans. The 95% range for the change ran from 1.22% more error to 0.81% less error. With so few plans, the estimate is uncertain.</p></details>
+<details><summary>Where did the measurements come from?</summary>
+<p>The <a href="https://www.nature.com/articles/s41597-025-05559-8">BigSolDB 2.0 paper</a> appeared in July 2025. Its authors collected 103,944 solubility measurements from earlier publications across many solvents. We replayed a subset of the <a href="https://zenodo.org/records/15094979">published data</a>. We made no new measurements.</p><p>The earlier <a href="/molecules/studies/solubility.html">AqSolDB and ESOL study</a> asked how often two models agreed and both missed. This study asks whether changing the next test improved predictions. The numbers answer different questions.</p></details>
+<details><summary>What did the other selection tests find?</summary>
+<p>In our earlier budget study, a selection rule had 0.69% more error than random selection after 500 solubility results, averaged over 1,865 test cases. The difference was uncertain.</p>
+<p>In a later check, a rule written by Codex had 3.84% more error than a randomly generated rule on 152 separate solubility cases. This was a secondary comparison. These studies used different test sets drawn from the same archive, so we show them separately.</p></details>
+<details><summary>What does this result establish?</summary>
+<p>This pilot tested three plans for each of three properties. We show the solubility results here. Across solubility, melting point and superconducting transition temperature, revisions helped two plans, hurt five and left two unchanged.</p>
+<p>Codex saw numerical summaries. It never saw the test answers. The revised version also got extra opportunities to reconsider, so we can’t isolate the effect of feedback alone. The exact model version was unrecorded. The replay does not establish savings in a physical lab.</p></details>
+</section><div class="next"><a href="/molecules/studies">← All studies</a><a class="go" href="/molecules/lab">Watch the lab simulation</a></div></main>
+<footer><a href="/molecules" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/molecules/studies">All studies</a><a href="/molecules#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
+</body></html>

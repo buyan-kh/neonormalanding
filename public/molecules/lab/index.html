@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/molecules/lab/icon.svg">
+  <title>Norma Lab · Neo Norma</title>
+  <link rel="stylesheet" href="/molecules/art/font.css"><link rel="stylesheet" href="/molecules/main.css">
+  <link rel="stylesheet" href="/molecules/lab/site-nav.css">
+  <script defer src="/molecules/lab/navigation.js"></script>
+  <script defer src="/molecules/main.js"></script>
+<link rel="stylesheet" href="/molecules/lab/tour.css?v=3"><script type="module" src="/molecules/lab/preview.js?v=3"></script></head>
+<body id="top">
+<header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab" aria-current="page">Lab floor</a><a href="/molecules/lab/scans.html">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html">Training</a><a href="/molecules/lab/field.html">Scanner</a></nav>
+<main><section class="tour-intro">
+<h1>Norma Lab</h1>
+<p>Three robot arms work on different batches at the same time. This continuous simulation uses fictional samples and readings.</p>
+</section>
+<div class="batch-player">
+<div class="cell">
+<canvas id="room" aria-label="Fixed view of three robot arms sorting vials, loading the next rack and moving plates between readers"></canvas>
+<div class="view-caption"><span id="engine">Preparing lab…</span><span id="mode">Parallel operation</span></div>
+</div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<div class="transport">
+<button id="play" disabled>Play</button>
+<button id="reset">Reset</button>
+<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<output id="stage">3 robot arms</output>
+</div>
+</div>
+
+<div class="operations" aria-label="Current activity">
+<div><h2>Vial sorting</h2><p id="sorting"></p></div>
+<div><h2>Next batch</h2><p id="queue"></p></div>
+<div><h2>Plate handling</h2><p id="plates"></p></div>
+</div>
+<section class="logbook">
+<details id="archive"><summary>See an example batch record</summary>
+<p>One fictional batch started with six vials. The system set four aside for different reasons. Of the two that remained, it queued N06 because the signal repeated. The other vial needs a stability check.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Fictional sample records">
+<table><thead><tr><th>Vial</th><th>Observation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">N01</th><td>Label mismatch</td><td>Held at intake</td></tr>
+<tr><th scope="row">N02</th><td>Cloudy sample</td><td>Set aside</td></tr>
+<tr><th scope="row">N03</th><td>No clear signal</td><td>Stopped after first reading</td></tr>
+<tr><th scope="row">N04</th><td>Signal did not repeat</td><td>Stopped after second reading</td></tr>
+<tr><th scope="row">N05</th><td>Strong signal</td><td>Stability uncertain</td></tr>
+<tr><th scope="row">N06</th><td>Weaker signal that repeated</td><td>Queued for follow-up</td></tr>
+</tbody></table></div></details>
+<details><summary>What is simulated?</summary>
+<p>The arms, dispenser, readers and turntable follow a scripted loop. The animation illustrates lab decisions. It does not model chemical reactions or predict whether a drug will work.</p>
+<p>Keeping the failed checks in the record lets us distinguish a missing result from a negative one. <a href="/molecules/studies/coverage.html">Read the public data study</a>.</p></details>
+</section>
+<div class="next"><a href="/molecules/lab/scans.html">Try the four-scan puzzle →</a><a class="go" href="/molecules/studies/records.html">Next · Private lab records</a></div>
+</main>
+<footer><a href="/molecules" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/molecules/studies">All studies</a><a href="/molecules#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
+</body></html>

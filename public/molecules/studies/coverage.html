@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/molecules/lab/icon.svg" />
+    <title>Coverage study · Neo Norma</title>
+    <link rel="stylesheet" href="/molecules/lab/style.css" />
+    <link rel="stylesheet" href="/molecules/lab/lab-theme.css" />
+    <link rel="stylesheet" href="/molecules/lab/site-nav.css" />
+    <script src="/molecules/lab/navigation.js" defer></script>
+    <link rel="stylesheet" href="/molecules/lab/molecules.css" />
+    <meta name="description" content="How much evidence do 107 molecular structures share across published screens and property tests? A retrospective study by Neo Norma." />
+    <script src="/molecules/lab/molecules.js" defer></script>
+  </head>
+  <body class="molecules">
+    <header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies" aria-current="location">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header><nav class="lab-tabs" aria-label="Studies"><a href="/molecules/studies">All studies</a><a href="/molecules/studies/coverage.html" aria-current="page">Coverage</a><a href="/molecules/studies/solubility.html">Solubility</a><a href="/molecules/studies/budget.html">Test selection</a><a href="/molecules/studies/docking.html">Docking</a><a href="/molecules/studies/records.html">Lab records</a></nav>
+    <main>
+      <section id="matches">
+        <div class="study-copy">
+          <p class="byline"><a href="/molecules/studies">← All molecular studies</a> &nbsp; / &nbsp; Published data</p>
+          <h1>107 matches.<br />No complete profiles.</h1>
+          <p>Can we check a model’s predictions against six measured properties of the same molecule?</p>
+          <p>We found 107 structures in both published screening results and our test data. None had all six measurements, so we couldn’t score the model across all six together.</p>
+          <div class="shortcuts"><a href="#coverage">Measurements ↓</a><a href="#sources">Sources ↓</a></div>
+        </div>
+        <figure>
+          <figcaption>Which tests had records for those structures?</figcaption>
+          <div class="dots" aria-hidden="true"></div>
+          <dl class="key">
+            <div><dt>Ames test only</dt><dd>91</dd></div>
+            <div><dt>Both sets</dt><dd>1</dd></div>
+            <div><dt>Biogen properties only</dt><dd>15</dd></div>
+          </dl>
+        </figure>
+      </section>
+      <section id="coverage">
+        <div class="intro">
+          <h2>Which measurements were available?</h2>
+          <div class="tabs" role="group" aria-label="Count measurements" hidden>
+            <button type="button" aria-pressed="true">Measured</button>
+            <button type="button" aria-pressed="false">Missing</button>
+          </div>
+        </div>
+        <p>Biogen reported at least one property for 16 of the matches. Each row counts those same 16 structures.</p>
+        <ul aria-live="polite" aria-label="Measured properties">
+          <li>Solubility <span>12 / 16</span></li>
+          <li>Transport out of cells <span>12 / 16</span></li>
+          <li>Breakdown by human liver enzymes <span>12 / 16</span></li>
+          <li>Breakdown by rat liver enzymes <span>11 / 16</span></li>
+          <li>Free in human plasma <span>1 / 16</span></li>
+          <li>Free in rat plasma <span>1 / 16</span></li>
+        </ul>
+        <p class="caption">Each row is sorted separately. A missing result means we don’t know the outcome.</p>
+      </section>
+      <section id="notes" aria-label="Study details">
+        <details id="counts">
+          <summary>How did 646,417 records become 107 matches?</summary>
+          <p>We checked that each published score matched the test and the active or inactive label in the LIT-PCBA drug-screening dataset. We then looked for exact chemical structures in two test sets that we had set aside before training. We counted differences in charge, salt form or 3D arrangement as different structures.</p>
+          <p>Of 975 structures in the Ames test set, 92 matched. Of 672 in the Biogen set, 16 matched. One was in both sets, giving 92 + 16 − 1 = 107 distinct structures across 603 records.</p>
+          <p>We repeated the count with a second program and got the same totals. Both programs used the same software to read chemical structures. A match between structures does not establish that the labs tested identical samples under identical conditions.</p>
+        </details>
+        <details>
+          <summary>Did repeated tests always agree?</summary>
+          <p>The 603 records covered 423 distinct combinations of structure and test. Of the 133 combinations that appeared more than once, one had both active and inactive labels. We kept both labels.</p>
+          <p>Across the full archive, 53 of 6,352 repeated combinations had conflicting labels. We checked this after the main analysis. Different sample preparations or test conditions could explain disagreements.</p>
+        </details>
+        <details>
+          <summary>What do the tests tell us?</summary>
+          <p>The Ames test checks for mutations in bacteria. Biogen measured how much of a compound dissolves (solubility), how easily cells transport it out (efflux ratio), how quickly human and rat liver preparations break it down (microsomal clearance), and how much stays free in plasma instead of binding to proteins (unbound fraction).</p>
+          <p>Eight matched structures had an active label in at least one screen. None of those eight was in the Biogen test set. We can’t use this overlap to judge how well a model finds active molecules with all six properties.</p>
+        </details>
+        <details id="sources">
+          <summary>View the four published sources</summary>
+          <p>Neo Norma compared existing records. The original researchers ran the experiments. This study uses historical data and is separate from our <a href="/molecules/lab/optical.html">optical simulation</a>.</p>
+          <div class="references">
+            <a href="https://lab.drugdesign.unistra.fr/datasets/lit-pcba/">LIT-PCBA screening labels ↗</a>
+            <a href="https://zenodo.org/records/21860606">Predicted binding scores (docking) ↗</a>
+            <a href="https://doc.ml.tu-berlin.de/toxbenchmark/">Hansen Ames test data ↗</a>
+            <a href="https://github.com/molecularinformatics/Computational-ADME">Biogen property measurements ↗</a>
+          </div>
+        </details>
+      </section>
+      <footer>Published records · Coverage <a href="/molecules/studies/solubility.html">Next study · Solubility →</a></footer>
+    </main>
+  </body>
+</html>

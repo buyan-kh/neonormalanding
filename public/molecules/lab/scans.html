@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/molecules/lab/icon.svg">
+  <title>Assay decisions · Neo Norma</title>
+  <link rel="stylesheet" href="/molecules/art/font.css"><link rel="stylesheet" href="/molecules/main.css">
+  <link rel="stylesheet" href="/molecules/lab/site-nav.css">
+  <script defer src="/molecules/lab/navigation.js"></script>
+  <script defer src="/molecules/main.js"></script>
+<link rel="stylesheet" href="/molecules/lab/assay.css"><script type="importmap">{"imports":{"three":"/lab/vendor/three.module.js"}}</script></head>
+<body id="top">
+<header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab">Lab floor</a><a href="/molecules/lab/scans.html" aria-current="page">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html">Training</a><a href="/molecules/lab/field.html">Scanner</a></nav>
+<main><section class="lab-intro">
+<div class="crumb">Norma Lab &nbsp; / &nbsp; Synthetic simulation</div>
+<h1>Can you catch both errors?</h1>
+<p>Both models miss one sample by at least 10×. One scanner also reads 10× too high or too low. You have four scans to find both.</p>
+</section>
+<div id="assay">
+<div class="testbar">
+<div class="switch" role="group" aria-label="Simulated property">
+<button data-test="0" aria-pressed="true">Solubility</button>
+<button data-test="1" aria-pressed="false">Plasma binding</button>
+<button data-test="2" aria-pressed="false">Liver clearance</button>
+</div>
+<div class="simtools"><button id="guide">Watch a solution</button><button id="startover">Reset</button><button id="another">New case ↻</button></div>
+</div>
+<div class="bench">
+<div class="viewer">
+<div class="viewport">
+<canvas id="room" aria-label="Robot transferring sample plates from the rack to scanners A and B"></canvas>
+<span class="camera" hidden></span>
+<div class="viewbar"><span id="engine">Preparing 3D view…</span><span id="budget">4 scans left</span></div>
+<div id="movement">Ready</div>
+</div>
+<div class="under"><span id="message" role="status">Select a scan to move the robot.</span><button id="skip" hidden>Skip motion</button></div>
+</div>
+<div class="panel">
+<h2 id="question"></h2>
+<div class="unit" id="units"></div>
+<table aria-label="Model predictions and scanner readings">
+<thead><tr><th>Plate</th><th>Model 1</th><th>Model 2</th><th>Scanner A</th><th>Scanner B</th></tr></thead>
+<tbody id="samples"></tbody></table>
+<p class="hint" id="hint"></p>
+</div>
+</div>
+<form id="call">
+<label>Which sample did both models miss?
+<select id="sample" required><option value="">Choose a sample</option><option>N01</option><option>N02</option><option>N03</option></select></label>
+<label>Which scanner is off?
+<select id="fault" required><option value="">Choose a scanner</option><option value="A">Scanner A</option><option value="B">Scanner B</option></select></label>
+<button class="primary" id="grade">Check my answer</button>
+</form>
+<div id="result" hidden tabindex="-1">
+<div class="heading"><h2 id="score"></h2><button id="again" class="go">Try another case</button></div>
+<p id="why"></p><div id="audit" class="table-wrap"></div>
+</div>
+</div>
+<section class="folds labnotes">
+<details><summary>How do I use the four scans?</summary>
+<p>Choose a Scan button in the table. Each reading costs one scan. Check the reference plate against its known value to identify the faulty scanner, then use the other scanner on the three samples. You can also try a different order.</p>
+<p>You get one point for naming the sample where both predictions are at least tenfold too high or both tenfold too low, and one for identifying the faulty scanner. You can submit early. “Watch a solution” starts the same case over and shows a fixed rule solving it.</p></details>
+<details><summary>Which parts are simulated?</summary>
+<p>Every sample, prediction and reading here is invented. The robot moves plates to two fictional readers that display preset property values. Each reader gives consistent results. Exactly one has a fixed tenfold error. These simplified rules let you test a decision, without modeling the chemistry or procedures of a real assay.</p>
+<p>The challenge takes its question from <a href="/molecules/studies/solubility.html">our solubility study</a>. The number of mistakes in this puzzle is fixed by design. It cannot estimate real model accuracy or instrument failure rates.</p></details>
+<details><summary>What else can I try in Norma Lab?</summary>
+<p>The original optical simulations use fictional plates and tiles. <a href="/molecules/lab/optical.html">Compare scan strategies</a>, <a href="/molecules/lab/field.html">diagnose a scanner</a> or <a href="/molecules/lab/training.html">train a small model</a>. Their results apply only to those simulations.</p></details>
+</section>
+<div class="next"><a href="/molecules/studies/solubility.html">← Solubility study</a><a href="/molecules/studies/records.html" class="go">Next · Private lab records</a></div>
+<script type="module" src="/molecules/lab/assay.js"></script>
+</main>
+<footer><a href="/molecules" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/molecules/studies">All studies</a><a href="/molecules#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,66 @@
+.lab-intro{padding:34px 0 26px;border:0}
+.lab-intro .crumb{margin-bottom:13px}
+.lab-intro h1{font-size:clamp(30px,3.3vw,40px)}
+.lab-intro p{max-width:68ch;font-size:15px}
+.testbar,.simtools,.under,.viewbar{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.testbar{flex-wrap:wrap;padding-bottom:18px}
+.simtools,.under button{color:var(--blue);font-size:13px}
+.simtools button:enabled:hover,.under button:hover{text-decoration:underline;text-underline-offset:4px}
+#assay button:disabled{cursor:default}
+.simtools button:disabled{color:#697685}
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:3.8%;align-items:center}
+.viewer{border:1px solid var(--line);min-width:0}
+.viewport{background:linear-gradient(165deg,#edf6fb,#dcecf4 58%,#f4f8fa);position:relative;aspect-ratio:1.55;min-height:240px;color:#17395d;font:11px var(--mono)}
+.viewport canvas{display:block;position:absolute;width:100%;height:100%;pointer-events:none}
+.viewbar,#movement{position:absolute;inset:14px 14px auto;gap:5px}
+#movement{top:auto;bottom:12px}
+#budget{color:#064f9e}
+.under{font-size:12px;line-height:1.35;min-height:48px;padding:8px 13px;color:var(--muted)}
+.under button{white-space:nowrap;font-size:12px}
+.panel{min-width:0}
+.panel h2{font-size:22px;letter-spacing:-.03em;text-wrap:pretty}
+.unit,.hint{color:var(--muted);font-size:13px}
+.unit{margin-top:6px}
+.panel table{margin:12px 0;font-size:14px;table-layout:fixed}
+.panel td,.panel th{padding:8px 2px;text-align:center}
+.panel thead th{font-size:12px;color:var(--muted);white-space:normal}
+.panel :is(th,td):first-child{text-align:left;width:14%}
+.panel tbody tr:last-child{background:var(--light);font-size:13px;color:#24415e}
+.panel tbody tr:last-child th{padding-left:5px}
+.panel td button{background:#edf5ff;border:1px solid #c6def8;font-size:13px;height:31px;color:var(--blue);width:88%;border-radius:2px}
+.panel td button:enabled:hover,.panel td button:enabled:focus-visible{background:#125fbd;color:white}
+.panel td button:disabled{background:transparent;color:#67727c;border-color:#e2e8ed}
+.panel td button[data-read]{color:var(--blue);font-weight:550;border:0;font-size:15px}
+#call{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:22px;padding:22px 0;margin-top:28px}
+#call label{display:grid;gap:7px;font-size:14px}
+#call select,.primary{border:1px solid #c2d0dd;background:white;height:40px;font:14px "Helvetica Neue",Arial,sans-serif;color:#16293d;padding:0 12px;border-radius:2px}
+#call .primary{background:#135eb7;color:white;border-color:transparent;padding-inline:23px}
+#call :disabled{opacity:.55}
+#call .primary:enabled:hover{background:#164b87}
+#result{padding:24px;background:var(--light);outline:0}
+#result table{min-width:385px}
+#result .heading{gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.labnotes{padding:15px 0 30px;border-top:0}
+.labnotes p{padding-bottom:12px}
+@media(max-width:970px){
+ .panel thead th{font-size:11px}
+ .bench{gap:2%}
+ .panel td button{width:98%}
+}
+@media(max-width:760px){
+ .bench{grid-template-columns:minmax(0,1fr);gap:24px}
+ .testbar{gap:12px}
+ .simtools{width:100%;max-width:340px}
+ #call{grid-template-columns:1fr;gap:14px;margin-top:19px}
+ #call select{font-size:16px}
+ .lab-intro{padding:22px 0}
+ #result{padding:18px}
+ .viewport{max-height:315px}
+ .panel th,.panel td{white-space:normal}
+ .panel td button{height:36px}
+ .viewport,.panel thead th{font-size:10.5px}
+ .panel :is(th,td):first-child{width:16%}
+ .switch{width:100%}
+ .switch button{flex:1;padding:8px 2px}
+}
+.viewport{width:100%}

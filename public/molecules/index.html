@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/molecules/lab/icon.svg">
+  <title>Private AI evaluations for drug discovery · Neo Norma</title>
+  <link rel="stylesheet" href="/molecules/art/font.css"><link rel="stylesheet" href="/molecules/main.css">
+  <link rel="stylesheet" href="/molecules/lab/site-nav.css">
+  <script defer src="/molecules/lab/navigation.js"></script>
+  <script defer src="/molecules/main.js"></script>
+</head>
+<body id="top">
+<header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header>
+<main><section class="campus">
+<div class="panorama" aria-hidden="true"><video muted playsinline loop poster="/campus.png" preload="none" src="/campus.mp4"></video></div>
+<div class="statement"><h1>Test your AI on real<br>lab results.</h1>
+<p>Neo Norma tests AI for drug discovery. Our proposed pilot uses records that rarely leave a lab, including failed experiments and repeat tests.</p>
+<div class="actions"><a class="email-action" href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot <span aria-hidden="true">↗</span></a><a class="go" href="/molecules/studies">Explore studies</a></div></div>
+<button class="playback" type="button" aria-label="Play background video"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg></button>
+</section><section id="tests" class="split">
+<div><div class="chapter">01 &nbsp; / &nbsp; The missing evidence</div>
+<h2>How do you score a test the model skipped?</h2>
+<p>Suppose an AI orders a solubility test and skips a second test that would have ruled the compound out. To catch that mistake, you need both results.</p>
+<p>We looked for six measurements on the same molecules across three public datasets. Among 107 matching structures, we found no complete profiles.</p>
+<a class="go" href="/molecules/studies/coverage.html">Trace the missing measurements</a></div>
+<figure class="ledger"><figcaption>What the public records covered</figcaption>
+<dl><div><dt>Screening records checked</dt><dd>646,417</dd></div>
+<div><dt>Structures matching either test set</dt><dd>107</dd></div>
+<div><dt>With all six measurements</dt><dd>0</dd></div></dl>
+<p>Across the full archive, 53 of 6,352 repeated structure and test combinations had conflicting labels.</p></figure>
+</section><section class="split feature" id="agreement">
+<div><div class="chapter">02 &nbsp; / &nbsp; Shared mistakes</div>
+<h2>Two models can agree and both be wrong.</h2>
+<p>We looked at the half of cases where two solubility predictions were closest. In AqSolDB, both models missed by at least 10× in the same direction in 230 of 718 cases. In ESOL, it was 24 of 132.</p>
+<p>Agreement alone would have let those mistakes through. A second opinion needs a check against a real measurement.</p>
+<a class="go" href="/molecules/studies/solubility.html">See where both models missed</a></div><figure class="matrix">
+<div class="chart-top"><div class="switch" role="group" aria-label="Solubility dataset"><button type="button" aria-pressed="true" data-set="aq">AqSolDB</button><button type="button" aria-pressed="false" data-set="es">ESOL</button></div><span class="chart-label">Published measurements</span></div>
+<div class="stat" aria-live="polite"><strong>32.0%</strong> <span>230 of 718 cases</span></div>
+<div class="dots-chart" aria-hidden="true"></div>
+<figcaption><span><i></i>Both missed by 10× or more</span><span><i></i>Other cases</span></figcaption>
+</figure></section><section class="split feature" id="finding">
+<div><div class="chapter">03 &nbsp; / &nbsp; Choosing the next test</div>
+<h2>Can AI beat random selection?</h2>
+<p>We let Codex, an AI agent, choose how to reveal 500 historical solubility results from BigSolDB 2.0. It could revise its plan as results came in.</p>
+<p>One plan improved. Two got worse. Random selection had the lowest average error of the three strategies shown, but the differences were uncertain.</p>
+<p>That’s the comparison we want every model to face before a lab spends money on its recommendations.</p>
+<a class="go" href="/molecules/studies/budget.html">Compare the three strategies</a></div><figure class="budget-figure">
+<header><strong>Solubility prediction error</strong><span>Lower is better</span></header>
+<svg id="trend" role="img" viewBox="0 0 432 220" aria-label="Average prediction error as more BigSolDB results are revealed. At 500, random selection had the lowest average error of the three."></svg>
+<label><span><b id="spent">500</b> results revealed</span><input type="range" min="0" max="500" step="50" value="500" id="spend" aria-label="Additional results revealed"></label>
+<figcaption class="legend"><span>Revised plan<b id="adaptive">0.80742</b></span><span>Original plan<b id="planned">0.80556</b></span><span>Random<b id="random">0.79905</b></span></figcaption>
+</figure>
+<script defer src="/molecules/budget.js"></script>
+</section><section class="split tour-demo" id="simulations">
+<div><div class="chapter">Norma Lab &nbsp; / &nbsp; Simulation</div>
+<h2>Inside an automated lab</h2>
+<p>While one arm sets aside a mislabeled vial, a second moves a plate between readers and a third loads the next rack.</p>
+<p>Each station handles a different fictional batch. The records keep track of failed checks as well as promising results.</p>
+<a class="go" href="/molecules/lab">See the full lab</a></div>
+<iframe title="Continuous simulation of an automated lab" src="/molecules/lab/preview.html?v=3" loading="lazy"></iframe></section><section id="approach" class="partnership">
+<div class="chapter">04 &nbsp; / &nbsp; Product &amp; partnerships</div>
+<h2>The record stays in the lab. The model takes the test.</h2>
+<p>We’re looking for one lab with a completed solubility study and one AI team to test against it. The AI team pays for the evaluation. The lab keeps its records and approves the report.</p>
+<div class="offers">
+<article><img src="/molecules/art/pose.svg" alt="" width="80" height="65">
+<h3>For AI teams</h3>
+<p>Test your model on private measurements of properties like solubility and liver clearance. See where predictions fail, how often the model catches its mistakes, and whether it chooses better tests than a simple rule.</p>
+<a class="email-action" href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot <span aria-hidden="true">↗</span></a>
+</article>
+<article><img src="/molecules/art/private.svg" alt="" width="80" height="65">
+<h3>For wet labs and biotechs</h3>
+<p>Turn complete experiment records, including failed runs, into scored tests. You choose the permitted uses and negotiate a share of licensing revenue before any work begins.</p>
+<a class="email-action" href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20lab%20partnership&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20lab%20partnership.%0A%0ALab%20and%20role%20%E2%80%94%20%0ATypes%20of%20records%2C%20in%20general%20terms%20%E2%80%94%20%0AQuestions%20about%20licensing%20or%20privacy%20%E2%80%94%20%0A%0A">Partner with your lab <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+<a class="go pilot-brief" href="/molecules/studies/records.html">Read the pilot design</a>
+<details><summary>How would a pilot work?</summary>
+<p>We agree on one question, a budget and a scoring rule with both teams. The lab runs the test on its own systems and reviews the summary before sharing it. Any use for model training would require separate permission.</p>
+</details>
+</section>
+<section id="contact" class="get-in-touch">
+<div><h2>What would you like to test?</h2>
+<p>Send a short description of your model or lab. Leave out compounds, files and confidential results.</p></div>
+<a href="mailto:buyan.khurel@gmail.com">buyan.khurel@gmail.com <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer><a href="/molecules" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/molecules/studies">All studies</a><a href="/molecules#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
+</body></html>

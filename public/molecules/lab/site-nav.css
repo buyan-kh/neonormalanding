@@ -1,0 +1,77 @@
+/* Same navigation on the Next.js pages and the standalone lab replays. */
+header.site-header, nav.lab-tabs {
+  box-sizing:border-box;
+  width:min(90%,980px);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  font:14px/1.5 'Helvetica Neue',Arial,sans-serif;
+}
+header.site-header {
+  position:relative;
+  justify-content:space-between;
+  z-index:5;
+  height:78px;
+  border:0;
+}
+.site-header .brand {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:22px;
+  font-weight:550;
+  letter-spacing:-.04em;
+  color:#111;
+}
+.site-header nav {display:flex;align-items:center;gap:clamp(14px,2.3vw,32px);color:#515151}
+.site-header a,nav.lab-tabs a {color:inherit;text-decoration:none;white-space:nowrap}
+.site-header a:hover,.site-header nav a[aria-current],nav.lab-tabs a:hover {color:#125fbd;text-decoration:none}
+.site-header .menu-toggle {display:none}
+nav.lab-tabs {
+  gap:clamp(20px,3vw,36px);
+  border-top:1px solid #e0e4e6;
+  color:#555e65;
+  font-size:13px;
+}
+nav.lab-tabs a {padding:13px 0 11px;border-bottom:2px solid transparent}
+nav.lab-tabs a[aria-current] {color:#125fbd;border-bottom-color:currentColor;font-weight:500}
+@media(max-width:900px) {
+  .site-header nav {gap:14px;font-size:13px}
+}
+@media(max-width:760px) {
+  header.site-header,nav.lab-tabs {width:calc(100% - 36px)}
+  header.site-header {height:68px}
+  .site-header .brand {font-size:20px}
+  .site-header .menu-toggle {display:grid;padding:12px;gap:6px;margin-right:-10px;cursor:pointer;border:0;background:none}
+  .site-header .menu-toggle span {width:23px;height:1.5px;background:#111}
+  .site-header .menu-toggle[aria-expanded=true] span:first-child {transform:translateY(3.75px) rotate(45deg)}
+  .site-header .menu-toggle[aria-expanded=true] span:last-child {transform:translateY(-3.75px) rotate(-45deg)}
+  .site-header nav {display:none;position:absolute;inset:100% -18px auto;background:white;padding:0 20px 24px;box-shadow:0 14px 14px #0001}
+  .site-header nav[data-open=true] {display:grid;gap:0}
+  .site-header nav a {padding:14px 0;border-top:1px solid #eee;font-size:17px}
+}
+@media(max-width:510px) {
+  nav.lab-tabs {justify-content:space-between;gap:4px;font-size:12px}
+  .lab-tabs .extra {display:none}
+}
+@media(max-width:355px) {
+  nav.lab-tabs {font-size:11px}
+}
+@media(max-width:510px) {
+ nav.lab-tabs[aria-label="Studies"] {font-size:11px}
+ nav.lab-tabs[aria-label="Studies"] a {white-space:normal;text-align:center}
+}
+@media(max-width:360px) {
+ nav.lab-tabs[aria-label="Studies"] {line-height:1.2}
+ nav.lab-tabs[aria-label="Studies"] a {padding:10px 2px;min-height:49px;display:grid;align-items:center}
+}
+@media(max-width:380px){
+  nav.lab-tabs[aria-label="Studies"] {font-size:10.5px;gap:3px}
+}
+.site-header nav a[href^="mailto:"]{color:#105cbb}
+.site-header nav a[href^="mailto:"]:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px) and (max-width:870px){.site-header nav{gap:12px;font-size:12.5px}}
+@media(max-width:540px){
+ nav.lab-tabs[aria-label="Simulations"]{display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:12px}
+ nav.lab-tabs[aria-label="Simulations"] a{padding:8px 2px;min-height:36px;text-align:center;white-space:normal}
+}

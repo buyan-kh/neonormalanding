@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Model training · Norma Lab</title>
+    <link rel="icon" href="/molecules/lab/icon.svg" />
+    <link rel="stylesheet" href="/molecules/lab/style.css" />
+    <link rel="stylesheet" href="/molecules/lab/training.css" />
+    <link rel="stylesheet" href="/molecules/lab/lab-theme.css" />
+    <link rel="stylesheet" href="/molecules/lab/site-nav.css" />
+    <script src="/molecules/lab/navigation.js" defer></script>
+    <script type="importmap">
+      { "imports": { "three": "/lab/vendor/three.module.js" } }
+    </script>
+  </head>
+  <body class="training">
+    <header class="site-header">
+      <a class="brand" href="/molecules"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="main-links" aria-label="Main"><a href="/molecules/studies">Studies</a><a href="/molecules#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/molecules#approach">Partnerships</a><a href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20pilot%20request&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20pilot%20evaluation.%0A%0ATeam%20and%20role%20%E2%80%94%20%0AModel%20capability%20to%20test%20%E2%80%94%20%0AWhat%20success%20would%20look%20like%20%E2%80%94%20%0A%0A">Request a pilot ↗</a></nav>
+    </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab">Lab floor</a><a href="/molecules/lab/scans.html">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html" aria-current="page">Training</a><a href="/molecules/lab/field.html">Scanner</a></nav>
+    <main>
+      <section id="train">
+        <div class="lab-intro">
+          <h1>Model training</h1>
+          <p>Guided picks changes based on past mistakes. Shuffle picks at random. Compare their errors over four rounds.</p>
+          <div class="shortcuts">
+            <a href="#course">Train on 256 practice cases</a>
+            <a href="#study">Compare test errors</a>
+            <a href="#protocol">Methods</a>
+          </div>
+          <img src="/lab/art/02-model-training.svg" alt="" width="138" height="106" />
+        </div>
+        <div class="tools">
+          <div class="tabs">
+            <button id="archive" aria-pressed="true">Recorded run</button
+            ><button id="practice" aria-pressed="false">Train locally</button>
+          </div>
+          <label id="worldLabel">Case<select id="world"></select></label>
+          <label
+            >Data<select id="group">
+              <option value="signal">Signal</option>
+              <option value="noise">Pure noise</option>
+            </select></label
+          >
+          <label
+            >Strategy<select id="policy">
+              <option>Guided</option>
+              <option>Shuffle</option>
+            </select></label
+          >
+          <button id="new" hidden>Start over</button>
+        </div>
+        <div id="message" role="alert" hidden></div>
+        <div class="workbench">
+          <div class="stage">
+            <div class="viewport">
+              <canvas id="room" aria-label="Optical tile inspection, drag to orbit or scroll to zoom"></canvas>
+              <div class="hud"><span id="engine">Preparing 3D</span><span id="probe"></span></div>
+              <div class="readout" id="activity" aria-live="polite"></div>
+              <div class="camera">
+                <select id="focus" aria-label="Camera area">
+                  <option>Overview</option>
+                  <option>Archive</option>
+                  <option>Scanner A</option>
+                  <option>Scanner B</option></select
+                ><button id="reset" aria-label="Reset camera">⌂</button>
+              </div>
+            </div>
+            <aside>
+              <div class="tag" id="version">Loading first round</div>
+              <div class="big" id="error">—</div>
+              <div class="num">Average error on check tiles · lower is better</div>
+              <div id="curve"></div>
+              <div id="review"></div>
+            </aside>
+          </div>
+          <div class="transport">
+            <button id="play" disabled>Play</button>
+            <div id="generations" aria-label="Training rounds"></div>
+            <button id="next" disabled>Next round →</button>
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Version history</h3>
+            <div id="history"></div>
+          </div>
+          <div>
+            <h3>Inspect a training tile</h3>
+            <div id="tray"></div>
+            <div class="scroll" id="readings"></div>
+            <p class="caption" id="probeText"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Model details and prediction errors</summary>
+          <p class="caption" id="explain"></p>
+          <div class="num" id="timing"></div>
+          <div id="card"></div>
+          <a id="download" download="optical-checkpoint.json" hidden>Download live model ↓</a>
+        </details>
+      </section>
+      <section id="course">
+        <div class="intro">
+          <div>
+            <h2>Teach a model which change to try</h2>
+          </div>
+          <p>
+            Try two changes per case. We use separate check tiles to decide which changes to keep. What happens if we swap the feedback?
+          </p>
+        </div>
+        <div class="tools">
+          <button id="startCourse">Load 256 practice cases</button>
+          <button id="teach" disabled>Run one case</button>
+          <button id="finishCourse" disabled>Finish all 256</button>
+          <button id="resetCourse" disabled>Reset training</button>
+          <span class="num" id="trained" aria-live="polite">0 / 256 cases</span>
+        </div>
+        <p class="caption" id="courseNote">
+          Training runs in your browser. Your practice results stay separate from the study.
+        </p>
+        <div id="work" hidden>
+          <div class="trackline">
+            <label for="checkpoint" id="inspected">0 training cases</label>
+            <input id="checkpoint" type="range" min="0" max="0" value="0" step="1" />
+            <button data-point="0">Start</button><button data-point="16">16</button
+            ><button data-point="64">64</button><button data-point="256">256</button>
+          </div>
+          <div id="courseFeedback"></div>
+          <div class="tools">
+            <label>Practice case<select id="exampleWorld"></select></label>
+            <label
+              >Compare strategy<select id="credit">
+                <option value="1">Learned</option>
+                <option value="2">Swapped feedback</option>
+                <option value="0">Original</option>
+              </select></label
+            >
+            <label
+              >Decision<select id="whichMove">
+                <option value="0">First</option>
+                <option value="1">Second</option>
+              </select></label
+            >
+          </div>
+          <div class="coursegrid">
+            <article>
+              <h3>Two attempts on the same tiles</h3>
+              <div class="scroll">
+                <table id="proposals">
+                  <thead>
+                    <tr>
+                      <th>Strategy</th>
+                      <th>First</th>
+                      <th>Second</th>
+                      <th>Average error ↓</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p id="exampleNote"></p>
+              <p class="caption">
+                Crossed-out changes were discarded. The last column shows the average error on a separate set of tiles after both attempts.
+                Each strategy keeps a revision only if it cuts error by at least 1%.
+              </p>
+            </article>
+            <article>
+              <h3 id="rankLabel">How the model ranked each change</h3>
+              <table>
+                <tbody id="rankings"></tbody>
+              </table>
+              <p class="caption">
+                Higher scores rank first. The original rule looks for patterns in past mistakes.
+                The trained model estimates how much each change would reduce error on the check tiles.
+                Compare rankings within each strategy because their scores use different scales.
+              </p>
+            </article>
+          </div>
+        </div>
+        <details>
+          <summary>How the browser learns from feedback</summary>
+          <p>
+            We calculated the possible results in advance. Your browser tries two changes per case.
+            Each time, it has a 25% chance of exploring a random option. It learns only from the two
+            changes it tried.
+          </p>
+          <p>
+            One model gets the correct feedback for each change. The other gets the two results swapped.
+            Use the slider to see how their choices change with practice.
+          </p>
+          <p>
+            The examples you can inspect never train the models. To see whether practice helped on
+            unfamiliar cases, see the <a href="#transfer">test on new cases</a>.
+          </p>
+        </details>
+      </section>
+      <section id="study">
+        <div class="intro">
+          <div>
+            <h2>Which strategy had smaller errors?</h2>
+          </div>
+          <p>
+            32 simulated cases · Tested on unseen tiles
+          </p>
+        </div>
+        <div class="tools">
+          <label
+            >Test environment<select id="condition">
+              <option>Ordinary</option>
+              <option>Shift</option>
+              <option>Noise</option>
+            </select></label
+          >
+        </div>
+        <div id="difference"></div>
+        <details>
+          <summary>Compare all 7 models and their errors</summary>
+          <p id="errorInterval"></p>
+          <div class="scroll" id="results"></div>
+          <p class="caption">
+            Top 10 matches count how many of the ten highest-ranked tiles the model found among 384 tiles. We rank each tile by its lowest reading. The 90% range aims to include nine in ten readings. We show how often it did and the average distance from a prediction to the edge of its range.
+          </p>
+        </details>
+        <details>
+          <summary>Compare prediction errors and top 10 picks</summary>
+          <div class="tools">
+            <label
+              >Compare Guided against
+              <select id="reference">
+                <option value="Full">Full</option>
+                <option>Shuffle</option>
+                <option>Linear</option>
+                <option value="G3">Guided · Round 3</option>
+              </select></label
+            >
+            <label>Inspect case<select id="inspectWorld"></select></label>
+          </div>
+          <div class="trade">
+            <div
+              id="scatter"
+              aria-label="Change in average error versus change in top 10 matches by case"
+            ></div>
+            <div>
+              <div class="tag">32 cases · Comparing two scores</div>
+              <p id="crossings"></p>
+              <div class="scroll" id="selectedComparison"></div>
+              <button id="openWorld">Open this case at round 4 ↗</button>
+            </div>
+          </div>
+          <p class="caption">
+            Each dot compares two strategies on the same case. Farther left means less error for Guided.
+            Higher means more top 10 matches. Orange marks cases where error fell but the model found
+            fewer of the top 10. Use the case menu to inspect overlapping dots.
+            The plot treats differences of a trillionth or less as ties. The study uses the full values.
+          </p>
+        </details>
+        <details>
+          <summary>Training time for all 32 cases</summary>
+          <div id="queue"></div>
+          <p class="caption" id="workers"></p>
+        </details>
+      </section>
+      <section id="transfer" class="folded">
+        <details>
+          <summary>Does practice help on new cases?</summary>
+          <div class="intro">
+            <p>
+              We ran 128 training runs. In each run, the model practiced on 256 cases, then got two tries on each new case.
+            </p>
+          </div>
+          <div id="progress" aria-live="polite"></div>
+          <div id="transferData" hidden>
+            <div class="tools">
+              <label
+                >Test environment<select id="transferCondition">
+                  <option>Ordinary</option>
+                  <option>Shift</option>
+                  <option>Noise</option>
+                </select></label
+              >
+            </div>
+            <div class="trade" id="learningFigure" hidden>
+              <div id="trajectory"></div>
+              <div>
+                <div class="tag">Average error on new cases · Lower is better</div>
+                <p id="curveNote"></p>
+                <p id="editNote" class="caption"></p>
+              </div>
+            </div>
+            <div class="scroll" id="transferTable"></div>
+            <p class="caption" id="transferVerdict"></p>
+            <a href="/lab/training/transfer.json" download>Download results on new cases ↓</a>
+          </div>
+          <details>
+            <summary>How we compared the strategies</summary>
+            <p>
+              The starting rule looks for patterns in past errors. The trained strategy learns which changes
+              helped before. We also tested a model that got the feedback for its two changes swapped
+              and a strategy that picks changes at random.
+            </p>
+            <p>
+              A negative difference means the trained strategy made smaller errors. We required a clear
+              improvement over both the starting rule and swapped feedback on ordinary cases.
+              Both 95% confidence ranges had to stay entirely below zero.
+            </p>
+            <p>
+              We compared 128 independent training runs. Testing on new cases left the trained strategy
+              and the learning rules unchanged.
+            </p>
+          </details>
+        </details>
+      </section>
+      <section id="stress" hidden class="folded">
+        <details>
+          <summary>Test the model on unfamiliar patterns</summary>
+          <div class="intro">
+            <p>
+              How much do predictions and uncertainty estimates change when the hidden rules go beyond the
+              available model features?
+            </p>
+          </div>
+          <div class="tools">
+            <label
+              >Setting<select id="stressMode">
+                <option value="Pooled">All settings</option>
+                <option>Interference</option>
+                <option>Mixing</option>
+                <option>Shortcut</option>
+              </select></label
+            >
+          </div>
+          <p id="stressDescription" class="caption"></p>
+          <div class="scroll" id="stressTable"></div>
+          <p id="stressNote" class="caption"></p>
+          <article class="shortlists">
+            <div>
+              <div class="tag">Top 10 matches</div>
+              <h3>Would a random shortlist do better?</h3>
+              <p id="listVerdict"></p>
+            </div>
+            <div id="listBars"></div>
+          </article>
+          <p class="caption">
+            Picking 10 different tiles at random from 384 gives about 0.26 top 10 matches on average. The Random strategy in the table instead picks patterns at random and uses them to make predictions.
+          </p>
+          <p class="caption">
+            Each training run faces 128 new cases in each setting. The 95% confidence ranges compare strategies on the same 128 training runs. The five
+            strategies share the same inputs, readings from check tiles and test tiles. Full uses every pattern type. The other strategies have two attempts each.
+          </p>
+          <a href="/lab/training/stress.json" download>Download stress test results ↓</a>
+        </details>
+      </section>
+      <section id="timingStudy" hidden class="folded">
+        <details>
+          <summary>Did the first or second change help more?</summary>
+          <div class="intro">
+            <p>
+              We switch the first and second decisions independently in 8,192 new cases. Each second choice
+              responds to the result of its actual first choice.
+            </p>
+          </div>
+          <div class="trade">
+            <div id="crossoverPlot"></div>
+            <div>
+              <p id="timingResult"></p>
+              <p class="caption">
+                Positive values mean less error. Horizontal lines show 95% confidence ranges. The main comparison
+                subtracts the first-choice gain from the second-choice gain.
+              </p>
+            </div>
+          </div>
+          <div id="crossTable" class="scroll"></div>
+          <p class="caption">
+            Each strategy gets two attempts. The size-weighted strategy scores a group by adding up the squared strengths of the links between its patterns and past errors. Larger groups can get more weight.
+            We used the same trained strategies as in the <a href="#transfer">test on new cases</a>.
+          </p>
+          <a href="/lab/training/timing.json" download>Download first and second choice results ↓</a>
+        </details>
+      </section>
+      <section id="protocol" class="folded">
+        <details>
+          <summary>Methods and verification</summary>
+          <div class="intro">
+            <p>
+              We trained models on fictional tiles. The animation replays recorded results. Playback speed has no effect on scores.
+            </p>
+          </div>
+          <div class="columns">
+            <article>
+              <h3>Train the model</h3>
+              <p>
+                The model learns from 192 tiles. It uses eight surface measurements to predict three fictional
+                readings called alignment, glow and echo. The simulation and the model use the same eight types of patterns.
+              </p>
+            </article>
+            <article>
+              <h3>Check its predictions</h3>
+              <p>
+                Guided tries a new pattern that matches earlier mistakes. Shuffle picks one at random.
+                Both have four tries. We keep a change if it cuts average error by at least 1% on 96 separate
+                check tiles. We use another 96 tiles to set the prediction ranges.
+              </p>
+            </article>
+            <article>
+              <h3>Test on new tiles</h3>
+              <p>
+                Only after choosing the final models do we score them on new test tiles.
+                Our main test compares Guided and Shuffle on ordinary cases. Shift changes how often
+                certain inputs appear. Noise uses separately trained models with no pattern to learn.
+                We compare strategies on the same cases. Full tries all pattern types at once.
+              </p>
+            </article>
+          </div>
+          <details>
+            <summary>For researchers · Verify the study locally</summary>
+            <p>
+              Run <code>.venv/bin/python -B -m lab.training.study audit</code> from a local copy of the research code.
+              The study used simulated data only. We didn’t handle physical samples, predict drug properties
+              or run biological experiments. The rule for choosing changes stayed fixed.
+            </p>
+            <p id="seal"></p>
+            <a href="/lab/training/index.json" download>Download study summary ↓</a>
+          </details>
+        </details>
+      </section>
+      <div role="navigation" class="other-experiments" aria-label="Other lab experiments">
+          <a href="/molecules/lab/optical.html">
+            <img src="/lab/art/01-optical-tiles.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Watch a program choose a scan</strong><small>Find the hidden rule in 12 credits.</small></span>
+          </a>
+          <a href="/molecules/lab/field.html">
+            <img src="/lab/art/03-scanner.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Test the scanner</strong><small>Check eight settings in four scans.</small></span>
+          </a>
+      </div>
+      <footer>Norma Lab · Simulated experiments <a href="/molecules">Neo Norma home ↗</a></footer>
+    </main>
+    <script type="module" src="/molecules/lab/training.js"></script>
+    <script type="module" src="/molecules/lab/workshop.js"></script>
+  </body>
+</html>
