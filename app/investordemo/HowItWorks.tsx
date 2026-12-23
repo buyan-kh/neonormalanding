@@ -1,29 +1,118 @@
 "use client";
 
-import { useState } from "react";
-import { Spot } from "./Spot";
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  ["Ask","Start with a question","Do drugs A and C work better together? We give the AI earlier results and a limited number of tests.","07-task"],
-  ["Predict","Write down the prediction","If 80% of cells survive A and 70% survive C, we’d expect 56% to survive both if the drugs act independently.","06-records"],
-  ["Choose","Pick the next test","Should we try a new pair or double-check an earlier result? The AI explains what it could learn from each choice.","03-work"],
-  ["Run","Send the samples to the reader","The robot moves the plate into place. The scanner reads the samples twice so we can check whether the numbers agree.","02-samples"],
-  ["Verify","Look for disagreement","The first reading shows 30% survival. The second shows 58%. That gap is too large to trust either reading, so the robots repeat the test.","04-grade"],
-  ["Learn","Use the repeat to decide","The repeat gives 54% and 56%. Both are close to the original prediction of 56%. The AI can now move on to a different pair.","08-score"],
+  ["Ask","Is there a pattern in the readings?","In trial 28, an agent has 12 credits to decide whether the scanner readings follow a rule or come from random noise.","07-task"],
+  ["Predict","Make a prediction","If a rule explains the readings, scanning the same plate again should give a similar number.","06-records"],
+  ["Choose","Change one decision","The agent first scanned plate N01 twice. In the replay, we switch the second scan to N03 and let the agent choose what comes next.","03-work"],
+  ["Run","Check the same plate three times","The agent picks plate N04. Scanner A reads 1, scanner B reads 5, then scanner A reads 1 again.","02-samples"],
+  ["Verify","Check the gap","Normal scanner error explains a gap of up to one point. These readings differ by four.","04-grade"],
+  ["Learn","Revise the answer","In the original run the agent held back. With the new evidence it correctly identifies random noise.","08-score"],
 ];
 
+const holdAfterDrawing = 1000;
+
 export function HowItWorks(){
-  const [step,setStep]=useState(0);
-  return <section id="process" className="band loop">
+  const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const loop = useRef<HTMLElement>(null);
+  const pulse = useRef<SVGGElement>(null);
+  const drawing = useRef<HTMLObjectElement>(null);
+  const animations = useRef<Animation[]>([]);
+  const running = useRef(false);
+  const showComplete = useRef(false);
+  const playing = visible && !paused;
+
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    function sync() { setVisible(inView && !document.hidden); }
+    function preference() { setPaused(motion.matches); }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.25;
+      sync();
+    }, {threshold: 0.25});
+    preference();
+    observer.observe(loop.current!);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", preference);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", preference);
+    };
+  }, []);
+
+  useEffect(() => {
+    running.current = playing;
+    for (const animation of animations.current) {
+      // Playing a finished stroke would restart it after a pause.
+      if (animation.playState === "finished") continue;
+      if (playing) animation.play();
+      else animation.pause();
+    }
+  }, [playing]);
+
+  useEffect(() => {
+    const image = drawing.current!;
+    const line = pulse.current!;
+    let sweep: Animation | undefined;
+
+    function start() {
+      if (sweep) return;
+      const strokes = image.contentDocument?.getAnimations() ?? [];
+      // Ignore decorative animations that repeat after the illustration is complete.
+      const durations = strokes.map(a => Number(a.effect?.getComputedTiming().endTime));
+      const drawingTime = Math.max(0, ...durations.filter(Number.isFinite));
+      sweep = line.animate(
+        [{transform: "rotate(0deg)"}, {transform: "rotate(60deg)"}],
+        {duration: drawingTime + holdAfterDrawing, fill: "forwards"},
+      );
+      animations.current = [...strokes, sweep];
+      for (const animation of animations.current) {
+        animation.currentTime = showComplete.current && animation !== sweep ? drawingTime : 0;
+        if (!running.current) animation.pause();
+      }
+      sweep.onfinish = () => {
+        showComplete.current = false;
+        setStep(i => (i + 1) % steps.length);
+      };
+    }
+
+    image.addEventListener("load", start);
+    image.addEventListener("error", start);
+    // The first illustration can already be loaded when React hydrates the page.
+    if (image.contentDocument?.documentElement.localName === "svg") start();
+    return () => {
+      image.removeEventListener("load", start);
+      image.removeEventListener("error", start);
+      if (sweep) {
+        sweep.onfinish = null;
+        sweep.cancel();
+      }
+      animations.current = [];
+    };
+  }, [step]);
+
+  function choose(index: number) {
+    // A manual step should still show its illustration when autoplay is paused.
+    showComplete.current = paused;
+    setStep((index + steps.length) % steps.length);
+  }
+
+  return <section ref={loop} id="process" className="band loop" data-playing={playing}>
     <div>
       <h2>How it works</h2>
-      <div className="explain" aria-live="polite" key={step}>
+      <div className="explain" aria-live={playing ? "off" : "polite"} key={step}>
         <small>0{step+1} / 06</small>
         <h3>{steps[step][1]}</h3><p>{steps[step][2]}</p>
       </div>
       <div className="stepNav">
-        <button onClick={()=>setStep((step+5)%6)} aria-label="Previous step">←</button>
-        <button onClick={()=>setStep((step+1)%6)}>{steps[(step+1)%6][0]} →</button>
+        <button onClick={()=>choose(step-1)} aria-label="Previous step">←</button>
+        <button onClick={()=>setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
+        <button onClick={()=>choose(step+1)}>{steps[(step+1)%6][0]} →</button>
       </div>
     </div>
     <div className="cycle">
@@ -31,22 +120,26 @@ export function HowItWorks(){
         <g transform="translate(210 168)">
           <g className="filaments">
           {Array.from({length:22},(_,i)=>
-            <ellipse key={i} rx="151" ry="114" transform={`rotate(${i*8.18})`} stroke={i%3?"#7ab9bc":"#699bc9"} strokeWidth=".76" opacity=".48"/>
+            <ellipse key={i} rx="151" ry="114" transform={`rotate(${i*8.18})`} stroke={i%3?"#88b9ef":"#548cd1"} strokeWidth=".76" opacity=".48"/>
           )}
           </g>
-          {[30,90,150,210,270,330].map(angle=><path key={angle} d="M-4 -137L2 -133L-4 -129" transform={`rotate(${angle})`} stroke="#086c62" strokeWidth="1.6"/>)}
-          <circle r="133" stroke="#18857d" strokeDasharray="1 6"/>
-          <circle className="pulse" r="133" stroke="#01897f" strokeWidth="2.4" strokeDasharray="61 774.66" strokeLinecap="round"/>
-          <circle className="pulse" r="133" stroke="#ec7246" strokeWidth="5" strokeDasharray=".1 835.56" strokeDashoffset="-60" strokeLinecap="round"/>
-          <g style={{transform:`rotate(${step*60}deg)`}} className="arc">
-            <path d="M-65 -115.9 A133 133 0 0 1 65 -115.9" stroke="#006d64" strokeWidth="1.6"/>
+          {[30,90,150,210,270,330].map(angle=><path key={angle} d="M-4 -137L2 -133L-4 -129" transform={`rotate(${angle})`} stroke="#184c8b" strokeWidth="1.6"/>)}
+          <circle r="133" stroke="#548cd1" strokeDasharray="1 6"/>
+          <g transform={`rotate(${step*60})`}>
+            <g ref={pulse}>
+              <path d="M-67 -114.9 A133 133 0 0 1 0 -133" stroke="var(--accent)" strokeWidth="2.6" strokeLinecap="round"/>
+              <circle cy="-133" r="3.5" fill="var(--accent)" stroke="#fff"/>
+            </g>
           </g>
         </g>
       </svg>
-      <div className="core" key={step}><Spot name={steps[step][3]}/></div>
+      <div className="core" key={step} aria-hidden="true">
+        <object ref={drawing} type="image/svg+xml" data={`/line/${steps[step][3]}.svg`}
+          className="science-spot" tabIndex={-1} />
+      </div>
       {steps.map(([name],i)=>{
         const [left,top]=[[50,10],[81,30],[81,70],[50,90],[19,70],[19,30]][i];
-        return <button key={name} style={{left:left+"%",top:top+"%"}} aria-pressed={i===step} onClick={()=>setStep(i)}>
+        return <button key={name} style={{left:left+"%",top:top+"%"}} aria-pressed={i===step} onClick={()=>choose(i)}>
           <span>0{i+1}</span> {name}
         </button>;
       })}

@@ -7,7 +7,7 @@ export function Trace({ index }: {index:number}) {
         `M${12+i*9} 0V${20+i*3}L${32+i*9} ${40+i*3}V88`,
         `M0 ${6+i*4}H${30+i*4}v10h21v12h25v8h60`
       ][index];
-      return <path key={i} d={curve} fill="none" stroke={i<6?"#03978e":"#fb8159"} strokeWidth="1.1" style={{animationDelay:-i*.14+"s"}}/>
+      return <path key={i} d={curve} fill="none" stroke={i<6?"var(--accent)":"#83b6ef"} strokeWidth="1.1" style={{animationDelay:-i*.14+"s"}}/>
     })}
   </svg>
 }
@@ -26,11 +26,11 @@ export function Stack(){
           <path d="M-196 0L0 -88L196 0L0 88Z" fill={i?"#ffffffec":"#33414e"} stroke="#9eabb3"/>
           <path d="M-182 0L0 -82L182 0L0 82Z" fill="url(#dots)" opacity=".46"/>
           <g transform="matrix(1 .45 -1 .45 0 0)">
-            {i===0 && Array.from({length:8},(_,j)=><rect key={j} x={-74+j*19} y="-51" width="11" height="102" rx="2" fill={j%3?"#8e9dab":"#67e5ca"}/>)}
-            {i===1 && Array.from({length:7},(_,j)=><path key={j} d={`M-78 ${j*17-52}h48l22 -19h82`} fill="none" stroke={j%2?"#008c88":"#4894ec"} strokeWidth="2" className="flow"/>)}
-            {i===2 && <><circle r="57" stroke="#9acdc4" fill="#f4fffc"/><circle r="48" fill="none" stroke="#149c89" strokeWidth="4" strokeDasharray="235 68" className="dial"/><path d="M-20 0l14 16 29-36" stroke="#12836f" fill="none" strokeWidth="6"/></>}
+            {i===0 && Array.from({length:8},(_,j)=><rect key={j} x={-74+j*19} y="-51" width="11" height="102" rx="2" fill={j%3?"#8e9dab":"#9acaff"}/>)}
+            {i===1 && Array.from({length:7},(_,j)=><path key={j} d={`M-78 ${j*17-52}h48l22 -19h82`} fill="none" stroke={j%2?"#174980":"#4894ec"} strokeWidth="2" className="flow"/>)}
+            {i===2 && <><circle r="57" stroke="#a4c8ef" fill="#f5faff"/><circle r="48" fill="none" stroke="var(--accent)" strokeWidth="4" strokeDasharray="235 68" className="dial"/><path d="M-20 0l14 16 29-36" stroke="#164a8a" fill="none" strokeWidth="6"/></>}
           </g>
-          <path d="M161 -16h55" stroke="#afbac0"/><circle cx="161" cy="-16" r="3" fill="#198879"/>
+          <path d="M161 -16h55" stroke="#afbac0"/><circle cx="161" cy="-16" r="3" fill="var(--accent)"/>
           <text x="226" y="-11" fontSize="15">{name}</text>
         </g>
       </g>)}

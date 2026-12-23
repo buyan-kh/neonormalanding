@@ -19,10 +19,34 @@ export const metadata: Metadata = {
 };
 
 const examples = [
-  ["Cancer in blood","Which changes in a blood sample came from a tumor?", "DNA from a blood sample.", "Aging blood cells can look like signs of cancer."],
-  ["Cancer returning","Has the cancer come back after surgery?", "Blood samples taken after treatment.", "A mistake made while reading the sample can look like a new change in DNA."],
-  ["Drug pairs","Do two drugs work better together?", "Cell counts after each drug and the pair.", "Samples at the edge of a tray can dry out faster and change the result."],
-  ["Clinical trials","Did a treatment help patients live longer?", "Treatment dates and patient follow-up records.", "Some patients left the study early, so we don’t know what happened to them later."],
+  {
+    name: "Experiment selection",
+    question: "Which agent made the best use of 12 credits?",
+    result: "Five local agents faced the same 280 cases. Solo got 266 right, compared with 242 for Council. Solo also spent fewer credits on average.",
+    link: "Compare all 5 agents",
+    href: "/lab#results",
+  },
+  {
+    name: "Noise detection",
+    question: "Can one different scan change the answer?",
+    result: "In trial 28, Council was unsure. We changed its second scan and let it choose the rest. This time it correctly identified random noise.",
+    link: "Replay both versions of trial 28",
+    href: "/lab?mode=Council&task=Noise%20discrimination&block=28",
+  },
+  {
+    name: "Model training",
+    question: "Do past mistakes help a model learn?",
+    result: "Choosing changes based on past errors beat choosing at random in 29 of 32 cases. We tested both models on tiles they had never seen.",
+    link: "Compare prediction errors",
+    href: "/lab/training.html#study",
+  },
+  {
+    name: "Scanner diagnosis",
+    question: "Can four scans reveal a reversed setting?",
+    result: "Across 32,768 simulated scanners, choosing each tile based on earlier readings gave the right diagnosis 99.3% of the time. Random choices reached 96.6%.",
+    link: "Compare 4 scanning strategies",
+    href: "/lab/field.html#study",
+  },
 ];
 
 export default function InvestorDemo() {
@@ -37,7 +61,7 @@ export default function InvestorDemo() {
             <p>We train AI to choose the next experiment and learn from the results.</p>
             <div className="actions">
               <a href="#benchmarks">Evaluations</a>
-              <a href="#wetlab">Explore the lab</a>
+              <a href="/lab">Explore the lab</a>
             </div>
           </div>
         </section>
@@ -46,14 +70,22 @@ export default function InvestorDemo() {
         <Benchmarks />
         <HowItWorks />
         <section id="examples" className="examples">
-          <div className="row-heading"><h2>Example tests</h2></div>
-          <div className="test-grid">{examples.map(([name,question,data,error],i)=>
-            <details key={name}>
-              <summary><Trace index={i}/><span><small>{name}</small>{question}</span></summary>
-              <p><strong>Data</strong> {data}</p>
-              <p><strong>What can go wrong</strong> {error}</p>
-            </details>
-          )}</div>
+          <div className="row-heading">
+            <h2>Example tests</h2>
+            <small>Recorded runs in Norma Lab</small>
+          </div>
+          <div className="test-grid">
+            {examples.map(({name, question, result, link, href}, i) => (
+              <details key={name}>
+                <summary>
+                  <Trace index={i} />
+                  <span><small>{name}</small>{question}</span>
+                </summary>
+                <p>{result}</p>
+                <a href={href}>{link} →</a>
+              </details>
+            ))}
+          </div>
         </section>
         <section className="spread" id="vision">
           <Stack />

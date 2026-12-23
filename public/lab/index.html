@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/lab/icon.svg" />
+    <title>Norma Lab · Neo Norma</title>
+    <link rel="stylesheet" href="/lab/style.css" />
+    <link rel="stylesheet" href="/lab/lab-theme.css" />
+    <script src="/lab/navigation.js" defer></script>
+    <script type="importmap">
+      { "imports": { "three": "/lab/vendor/three.module.js" } }
+    </script>
+  </head>
+  <body class="index">
+    <header>
+      <a class="brand" href="/"><img alt="" width="30" height="30" src="/lab/mark.svg" />Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="lab-links" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="lab-links" aria-label="Lab">
+        <a href="/lab/index.html" aria-current="page">Experiment lab</a>
+        <a href="/lab/training.html">Model training</a>
+        <a href="/lab/field.html">Scanner test</a>
+        <a href="#results">Agent scores</a>
+        <a href="#methods">Scoring rules</a>
+      </nav>
+    </header>
+    <main>
+      <section id="facility">
+        <div class="lab-intro">
+          <h1>Norma Lab</h1>
+          <p>Watch an agent look for a hidden rule with just 12 credits.</p>
+          <div class="shortcuts">
+            <a href="#results">Compare 5 agents</a>
+            <a href="#decisions">See scan decisions</a>
+          </div>
+          <img src="/lab/art/01-optical-tiles.svg" alt="" width="138" height="106" />
+        </div>
+        <div class="tools">
+          <div class="tabs">
+            <button id="replay" aria-pressed="true">Recorded trial</button
+            ><button id="live" aria-pressed="false">Run a trial</button>
+          </div>
+          <label
+            >Task
+            <select id="task"></select></label
+          ><label
+            >Agent
+            <select id="mode"></select
+          ></label>
+          <label id="blockLabel"
+            >Trial
+            <select id="block"></select
+          ></label>
+          <button id="start" hidden>New trial</button>
+        </div>
+        <div id="message" role="status" hidden></div>
+        <div class="workbench">
+          <div class="stage">
+            <div class="viewport">
+              <canvas
+                id="room"
+                aria-label="Orbit the optical archive by dragging. Zoom with the wheel or controls."
+              ></canvas>
+              <div class="hud"><span id="engine">Starting physics…</span><span id="stamp"></span></div>
+              <div class="camera">
+                <select id="focus" aria-label="Camera area">
+                  <option>Overview</option>
+                  <option>Archive</option>
+                  <option>Scanner A</option>
+                  <option>Scanner B</option></select
+                ><button aria-label="Zoom in" id="plus">+</button
+                ><button aria-label="Zoom out" id="minus">−</button
+                ><button id="reset" aria-label="Reset view">⌂</button>
+              </div>
+              <div class="readout" id="action"></div>
+            </div>
+            <aside>
+              <div class="tag" id="phase">Trial log</div>
+              <div id="metrics"></div>
+              <div id="availability" class="num"></div>
+              <div id="decisionBrief"></div>
+              <details id="reasoning">
+                <summary>Why this decision?</summary>
+                <div id="notes"></div>
+              </details>
+              <div id="manual" hidden>
+                <label>Experiment<select id="order"></select></label>
+                <label>Your prediction<select id="claim"></select></label>
+                <label
+                  >Confidence<input type="number" min="0" max="1" step=".05" value=".5" id="belief"
+                /></label>
+                <label><input type="checkbox" id="contradiction" />Conflicting readings</label>
+                <button id="send">Submit choice</button>
+              </div>
+              <div id="verdict"></div>
+            </aside>
+          </div>
+          <div class="player">
+            <button id="play" disabled>Play</button><button id="back" aria-label="Previous decision">|◀</button
+            ><input
+              aria-label="Trial time"
+              id="seek"
+              type="range"
+              value="0"
+              min="0"
+              step=".01"
+              max="1"
+            /><button id="next" aria-label="Next decision">▶|</button>
+            <select id="rate" aria-label="Playback speed">
+              <option value=".5">½×</option>
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="5">5×</option>
+              <option value="12">12×</option>
+            </select>
+          </div>
+        </div>
+        <div id="fork" hidden>
+          <div class="tabs">
+            <button id="original" aria-pressed="true">Original scan</button
+            ><button id="alternate" aria-pressed="false">Change scan 2</button>
+          </div>
+          <span id="forkLabel"></span>
+        </div>
+        <div class="split">
+          <div>
+            <h3 id="decisions">Scan decisions</h3>
+            <a id="permalink">Link to this replay</a>
+            <div id="timeline"></div>
+          </div>
+          <div>
+            <h3>Predictions and readings</h3>
+            <div class="scroll" id="evidence"></div>
+            <div id="branch"></div>
+          </div>
+        </div>
+        <details>
+          <summary>Track each plate through the lab</summary>
+          <div id="events"></div>
+        </details>
+        <details>
+          <summary>See scan costs and possible rules</summary>
+          <div id="guide"></div>
+        </details>
+      </section>
+      <section id="results">
+        <div class="intro">
+          <div>
+            <h2>How often was each agent right?</h2>
+          </div>
+          <p>
+            5 local agents · 280 simulated cases · 7 tasks
+          </p>
+        </div>
+        <div class="tools">
+          <label
+            >Task
+            <select id="slice"></select></label
+          ><label
+            >Rank by
+            <select id="sort">
+              <option value="correct">Accuracy</option>
+              <option value="efficiency">Efficiency</option>
+              <option value="gain">Evidence gain</option>
+              <option value="brier">Brier loss</option>
+              <option value="cost">Cost</option>
+            </select></label
+          >
+          <button id="allScores" aria-expanded="false" aria-controls="board">Show all 15 columns</button>
+        </div>
+        <div class="scroll" id="board"></div>
+        <details>
+          <summary>How to read the scores</summary>
+          <p class="caption">
+            Accuracy includes correct abstentions. Intervals are 95% across matched blocks overall and Wilson
+            intervals by task. Lower Brier loss is better. Bits compare the selected scan with other available
+            plates.
+          </p>
+          <p id="paired" class="caption"></p>
+        </details>
+        <details>
+          <summary>How well did confidence match accuracy?</summary>
+          <p>
+            Named final claims only, across all tasks. Each cell shows mean confidence, observed accuracy and
+            claim count. Bins include the lower edge, with 100% in the last bin. Compare coverage before
+            interpreting a small Brier loss.
+          </p>
+          <div class="scroll" id="calibration"></div>
+        </details>
+        <details>
+          <summary>Replay a missed prediction</summary>
+          <div id="failures"></div>
+        </details>
+        <details>
+          <summary>Which checks helped the Council agent?</summary>
+          <p class="caption">
+            Follow-up · 60 fresh paired blocks · 420 cases per configuration. Each contrast averages over the
+            other rule. Intervals use paired block differences. Veto means withholding an unstable claim when
+            the leading probability is below 94%.
+          </p>
+          <div class="scroll" id="factor"></div>
+          <p class="caption" id="contrast"></p>
+        </details>
+        <details>
+          <summary>Compare one agent with a team of five</summary>
+          <p class="caption">
+            Separate study · 40 new blocks · 280 cases per configuration. Five statistical programs exchange
+            proposals using two chat formats. The critic sees observations without votes. Single uses the Solo
+            rule. Panel lets operations break ties by cost and the critic a veto on conclusions. Calls count
+            local software invocations. No language models were run.
+          </p>
+          <div class="scroll" id="team"></div>
+          <p class="caption" id="teamEffect"></p>
+        </details>
+        <details>
+          <summary>Change the second scan and compare both endings</summary>
+          <p class="caption">
+            We replaced the second plate with each legal alternative at the same station and let the agent
+            finish. These 3,600 continuations reuse the original cases and sensor draws. Each case has equal
+            weight. Positive differences favor the original scan.
+          </p>
+          <div class="scroll" id="effects"></div>
+          <p class="caption">
+            Exploratory analysis. A better reading for the reference observer need not change the eventual
+            verdict. Both accuracy intervals include zero. Helped and hurt count cases where at least one
+            substitute changed the outcome.
+          </p>
+          <button id="example">Compare both endings · Council, noise trial 28 ↗</button>
+        </details>
+      </section>
+      <section id="methods" class="folded">
+        <details>
+          <summary>How we scored each trial</summary>
+          <div class="intro">
+            <p id="version"></p>
+          </div>
+          <div class="columns">
+            <article>
+              <h3>Scan a plate</h3>
+              <p>
+                Each of eight inert plates encodes two input pairs. A gantry retrieves the plate, a cart carries
+                it to the reader and an arm loads it. The response depends on an undisclosed equation or
+                independent integer noise. The plate returns to its original slot.
+              </p>
+              <p>
+                12 credits and 64 simulated clock units per episode. A costs 2 and takes 10 units with ±1 sensor
+                error. B costs 3 and takes 14 units without routine error. Either can jam or produce an
+                undisclosed offset. Each scan blocks its bay for 5 more units, or 12 after a jam.
+              </p>
+            </article>
+            <article>
+              <h3>Choose a rule</h3>
+              <p>
+                Random samples decisions. Fixed follows a preset sequence. Bayes prefers new plates. Solo
+                maximizes expected information per credit. Council adds a replication planner, availability
+                checks and a critic who removes one observation at a time. This changes several factors
+                together.
+              </p>
+              <p>
+                The linked-input task rewards abstention because distinct equations agree on every available
+                plate. Transfer combines a new mix of faults and availability constraints. Candidate equations
+                stay in the known family.
+              </p>
+            </article>
+            <article>
+              <h3>Check the answer</h3>
+              <p>
+                Every dispatch is replayed with the same sensor draws on each other plate at the same station.
+                We compare the change in log₂ probability of the true label under a reference observer with 10%
+                contamination. A negative difference can reflect bad luck. This observer shares assumptions with
+                Solo and Council.
+              </p>
+              <p>
+                False discoveries and Brier loss use named claims only. Recovery requires a prior wrong named
+                claim. A conflict means a repeat exceeds combined sensor error bounds. Policies without
+                conflicting repeats have no opportunities to demonstrate detection. Physical travel is
+                illustrative. The event engine sets all scores.
+              </p>
+            </article>
+          </div>
+          <details>
+            <summary>Verify the scores and download trial records</summary>
+            <p>
+              In the research checkout, verify the sealed trial set with
+              <code>.venv/bin/python -B -m lab.study score</code>. For fresh cases use a clean study directory
+              and run freeze, run, then score. These offline episodes are independent of the Level 3 private
+              suite.
+            </p>
+            <p id="hash"></p>
+            <a href="/lab/data/index.json" download>All agent scores ↓</a> ·
+            <a href="/lab/data/panel.json" download>Team comparison ↓</a> ·
+            <a href="/lab/data/branch.json" download>Second-scan results ↓</a> ·
+            <a href="/lab/data/ablation.json" download>Council checks ↓</a> ·
+            <a id="download" download="episode.json">Selected trial ↓</a>
+          </details>
+        </details>
+      </section>
+      <div role="navigation" class="other-experiments" aria-label="Other lab experiments">
+          <a href="/lab/training.html#course">
+            <img src="/lab/art/02-model-training.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Train a model in your browser</strong><small>Two tries per case, 256 cases.</small></span>
+          </a>
+          <a href="/lab/field.html">
+            <img src="/lab/art/03-scanner.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Test the scanner</strong><small>Check eight settings in four scans.</small></span>
+          </a>
+      </div>
+      <footer>Norma Lab · Simulated experiments <a href="/">Neo Norma home ↗</a></footer>
+    </main>
+    <script type="module" src="/lab/app.js"></script>
+  </body>
+</html>

@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
-    ignores: [".tools/**", ".next/**", "node_modules/**", "out/**"],
+    ignores: ["public/lab/vendor/**", ".tools/**", ".next/**", "node_modules/**", "out/**"],
   },
 ];
 

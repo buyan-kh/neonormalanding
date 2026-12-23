@@ -17,8 +17,8 @@ export function Header() {
         <span /><span />
       </button>
       <nav id="main-links" aria-label="Main" data-open={open} onClick={() => setOpen(false)}>
-        <a href="#wetlab">Wet lab</a>
         <a href="#benchmarks">Evaluations</a>
+        <a href="/lab">Norma Lab</a>
         <a href="#process">How it works</a>
         <a href="#examples">Tests</a>
         <a href="#contact">Contact</a>

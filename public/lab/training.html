@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Model training · Norma Lab</title>
+    <link rel="icon" href="/lab/icon.svg" />
+    <link rel="stylesheet" href="/lab/style.css" />
+    <link rel="stylesheet" href="/lab/training.css" />
+    <link rel="stylesheet" href="/lab/lab-theme.css" />
+    <script src="/lab/navigation.js" defer></script>
+    <script type="importmap">
+      { "imports": { "three": "/lab/vendor/three.module.js" } }
+    </script>
+  </head>
+  <body class="training">
+    <header>
+      <a class="brand" href="/"><img alt="" width="30" height="30" src="/lab/mark.svg" />Neo Norma</a>
+      <button class="menu-toggle" type="button" aria-controls="lab-links" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="lab-links" aria-label="Lab">
+        <a href="/lab/index.html">Experiment lab</a>
+        <a href="/lab/training.html" aria-current="page">Model training</a>
+        <a href="/lab/field.html">Scanner test</a>
+        <a href="#study">Test scores</a>
+        <a href="#protocol">Training rules</a>
+      </nav>
+    </header>
+    <main>
+      <section id="train">
+        <div class="lab-intro">
+          <h1>Model training</h1>
+          <p>Compare guided and random changes over four training rounds.</p>
+          <div class="shortcuts">
+            <a href="#course">Train on 256 practice cases</a>
+            <a href="#study">Compare test errors</a>
+          </div>
+          <img src="/lab/art/02-model-training.svg" alt="" width="138" height="106" />
+        </div>
+        <div class="tools">
+          <div class="tabs">
+            <button id="archive" aria-pressed="true">Recorded run</button
+            ><button id="practice" aria-pressed="false">Train locally</button>
+          </div>
+          <label id="worldLabel">Case<select id="world"></select></label>
+          <label
+            >Data<select id="group">
+              <option value="signal">Signal</option>
+              <option value="noise">Pure noise</option>
+            </select></label
+          >
+          <label
+            >Strategy<select id="policy">
+              <option>Guided</option>
+              <option>Shuffle</option>
+            </select></label
+          >
+          <button id="new" hidden>Start over</button>
+        </div>
+        <div id="message" role="alert" hidden></div>
+        <div class="workbench">
+          <div class="stage">
+            <div class="viewport">
+              <canvas id="room" aria-label="Optical tile inspection, drag to orbit or scroll to zoom"></canvas>
+              <div class="hud"><span id="engine">Preparing 3D</span><span id="probe"></span></div>
+              <div class="readout" id="activity" aria-live="polite"></div>
+              <div class="camera">
+                <select id="focus" aria-label="Camera area">
+                  <option>Overview</option>
+                  <option>Archive</option>
+                  <option>Scanner A</option>
+                  <option>Scanner B</option></select
+                ><button id="reset" aria-label="Reset camera">⌂</button>
+              </div>
+            </div>
+            <aside>
+              <div class="tag" id="version">Waiting for checkpoint</div>
+              <div class="big" id="error">—</div>
+              <div class="num">Average prediction error · lower is better</div>
+              <div id="curve"></div>
+              <div id="review"></div>
+            </aside>
+          </div>
+          <div class="transport">
+            <button id="play" disabled>Play</button>
+            <div id="generations" aria-label="Model checkpoints"></div>
+            <button id="next" disabled>Next round →</button>
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Version history</h3>
+            <div id="history"></div>
+          </div>
+          <div>
+            <h3>Inspect a training tile</h3>
+            <div id="tray"></div>
+            <div class="scroll" id="readings"></div>
+            <p class="caption" id="probeText"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Model details and prediction errors</summary>
+          <p class="caption" id="explain"></p>
+          <div class="num" id="timing"></div>
+          <div id="card"></div>
+          <a id="download" download="optical-checkpoint.json" hidden>Download live model ↓</a>
+        </details>
+      </section>
+      <section id="course">
+        <div class="intro">
+          <div>
+            <h2>Teach a model which change to try</h2>
+          </div>
+          <p>
+            Give the model two tries per case. See what happens when you swap the feedback.
+          </p>
+        </div>
+        <div class="tools">
+          <button id="startCourse">Load 256 practice cases</button>
+          <button id="teach" disabled>Run one case</button>
+          <button id="finishCourse" disabled>Finish all 256</button>
+          <button id="resetCourse" disabled>Reset training</button>
+          <span class="num" id="trained" aria-live="polite">0 / 256 cases</span>
+        </div>
+        <p class="caption" id="courseNote">
+          Training runs in your browser. Your practice results stay separate from the study.
+        </p>
+        <div id="work" hidden>
+          <div class="trackline">
+            <label for="checkpoint" id="inspected">Checkpoint 0</label>
+            <input id="checkpoint" type="range" min="0" max="0" value="0" step="1" />
+            <button data-point="0">Start</button><button data-point="16">16</button
+            ><button data-point="64">64</button><button data-point="256">256</button>
+          </div>
+          <div id="courseFeedback"></div>
+          <div class="tools">
+            <label>Practice case<select id="exampleWorld"></select></label>
+            <label
+              >Compare strategy<select id="credit">
+                <option value="1">Learned</option>
+                <option value="2">Exchanged</option>
+                <option value="0">Original</option>
+              </select></label
+            >
+            <label
+              >Decision<select id="whichMove">
+                <option value="0">First</option>
+                <option value="1">Second</option>
+              </select></label
+            >
+          </div>
+          <div class="coursegrid">
+            <article>
+              <h3>Two attempts on the same tiles</h3>
+              <div class="scroll">
+                <table id="proposals">
+                  <thead>
+                    <tr>
+                      <th>Strategy</th>
+                      <th>First</th>
+                      <th>Second</th>
+                      <th>Average error ↓</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p id="exampleNote"></p>
+              <p class="caption">
+                A strike marks a rejected revision. The last column is validation error after both attempts.
+                Each policy keeps a revision only if it cuts error by at least 1%.
+              </p>
+            </article>
+            <article>
+              <h3 id="rankLabel">How the model ranked each change</h3>
+              <table>
+                <tbody id="rankings"></tbody>
+              </table>
+              <p class="caption">
+                Higher scores rank first. The original rule uses correlation. Trained scores estimate the
+                proportional change in validation error. The scales differ.
+              </p>
+            </article>
+          </div>
+        </div>
+        <details>
+          <summary>How the browser learns</summary>
+          <p>
+            Each world has a precomputed tree of possible regression fits. Your browser chooses two branches
+            using the current selector with a fixed 25% chance of exploration. Only those two observed rewards
+            update the model. One model gets the actual reward of each proposal. A second model learns from
+            the same proposals with the two rewards exchanged within each world.
+          </p>
+          <p>
+            After each world, the browser solves two 16-parameter ridge regressions. Move the slider to
+            inspect earlier model weights through the choices they produce. The fixed practice cases never
+            enter the update. Their validation errors are examples and cannot measure generalization. The
+            independent T2 study above evaluates that question.
+          </p>
+        </details>
+      </section>
+      <section id="study">
+        <div class="intro">
+          <div>
+            <h2>Which strategy made fewer errors?</h2>
+          </div>
+          <p>
+            32 simulated cases · Tested on unseen tiles
+          </p>
+        </div>
+        <div class="tools">
+          <label
+            >Test environment<select id="condition">
+              <option>Ordinary</option>
+              <option>Shift</option>
+              <option>Noise</option>
+            </select></label
+          >
+        </div>
+        <div id="difference"></div>
+        <details>
+          <summary>Compare all 7 models and their errors</summary>
+          <p id="errorInterval"></p>
+          <div class="scroll" id="results"></div>
+          <p class="caption">
+            Top ten measures overlap with the ten highest observed tiles out of 384. Each tile ranks by its
+            weakest channel. Coverage is the fraction of channel values inside nominal 90% prediction bands.
+          </p>
+        </details>
+        <details>
+          <summary>Compare prediction errors and top 10 picks</summary>
+          <div class="tools">
+            <label
+              >Compare Guided against
+              <select id="reference">
+                <option value="Full">Full</option>
+                <option>Shuffle</option>
+                <option>Linear</option>
+                <option value="G3">Guided · G3</option>
+              </select></label
+            >
+            <label>Inspect case<select id="inspectWorld"></select></label>
+          </div>
+          <div class="trade">
+            <div
+              id="scatter"
+              aria-label="Difference in test MAE versus change in recovered tiles by world"
+            ></div>
+            <div>
+              <div class="tag">Exploratory / 32 worlds</div>
+              <p id="crossings"></p>
+              <div class="scroll" id="selectedComparison"></div>
+              <button id="openWorld">Open this case at round 4 ↗</button>
+            </div>
+          </div>
+          <p class="caption">
+            Each dot is one paired world. Left means lower error for Guided. Higher means more of the top ten
+            recovered. Orange marks lower error and fewer hits. Overlapping dots are individually accessible in
+            the world menu. Differences within 10⁻¹² MAE count as numerical ties in this plot. The main study
+            retains strict comparisons.
+          </p>
+        </details>
+        <details>
+          <summary>Training time for all 32 cases</summary>
+          <div id="queue"></div>
+          <p class="caption" id="workers"></p>
+        </details>
+      </section>
+      <section id="transfer" class="folded">
+        <details>
+          <summary>Does practice help on new cases?</summary>
+          <div class="intro">
+            <p>
+              We ran 128 training runs. In each run, the model practiced on 256 cases, then got two tries on each new case.
+            </p>
+          </div>
+          <div id="progress" aria-live="polite"></div>
+          <div id="transferData" hidden>
+            <div class="tools">
+              <label
+                >Test environment<select id="transferCondition">
+                  <option>Ordinary</option>
+                  <option>Shift</option>
+                  <option>Noise</option>
+                </select></label
+              >
+            </div>
+            <div class="trade" id="learningFigure" hidden>
+              <div id="trajectory"></div>
+              <div>
+                <div class="tag">Held-out MAE / Lower is better</div>
+                <p id="curveNote"></p>
+                <p id="editNote" class="caption"></p>
+              </div>
+            </div>
+            <div class="scroll" id="transferTable"></div>
+            <p class="caption" id="transferVerdict"></p>
+            <a href="/lab/training/transfer.json" download>Download results on new cases ↓</a>
+          </div>
+          <details>
+            <summary>How we compared the strategies</summary>
+            <p>
+              Each selector uses previous validation gains to rank possible revisions on fresh data. The
+              starting rule ranks by residual association. The exchanged control trains on the same proposals
+              with their two rewards swapped inside each world. Random draws a fresh order.
+            </p>
+            <p>
+              Differences subtract each reference from the final learned policy. Negative values favor the
+              learned policy. We require the upper endpoints of both 95% intervals against the starting rule and
+              exchanged rewards to fall below zero on ordinary worlds. The 128 training histories are the
+              independent units. No permanent changes are made during transfer. The learning algorithm itself is
+              fixed.
+            </p>
+          </details>
+        </details>
+      </section>
+      <section id="stress" hidden class="folded">
+        <details>
+          <summary>Test the model on unfamiliar patterns</summary>
+          <div class="intro">
+            <p>
+              How much do predictions and uncertainty estimates change when the hidden rules go beyond the
+              available model features?
+            </p>
+          </div>
+          <div class="tools">
+            <label
+              >Setting<select id="stressMode">
+                <option>Pooled</option>
+                <option>Interference</option>
+                <option>Mixing</option>
+                <option>Shortcut</option>
+              </select></label
+            >
+          </div>
+          <p id="stressDescription" class="caption"></p>
+          <div class="scroll" id="stressTable"></div>
+          <p id="stressNote" class="caption"></p>
+          <article class="shortlists">
+            <div>
+              <div class="tag">Exploratory · top-ten recovery</div>
+              <h3>Would a random shortlist do better?</h3>
+              <p id="listVerdict"></p>
+            </div>
+            <div id="listBars"></div>
+          </article>
+          <p class="caption">
+            A uniform list draws ten tiles without replacement. Its expected overlap with a fixed top ten is 10
+            × 10 / 384. The Random policy in the table chooses feature families at random, then fits a
+            predictor. The uniform list is a mathematical reference and has no model.
+          </p>
+          <p class="caption">
+            Each setting has 128 new cases per learning history. Intervals pair the 128 histories. The five
+            policies share the same inputs, validation observations and test tiles. Full fits every feature
+            family. The other policies have two attempts each.
+          </p>
+          <a href="/lab/training/stress.json" download>Download stress test results ↓</a>
+        </details>
+      </section>
+      <section id="timingStudy" hidden class="folded">
+        <details>
+          <summary>Did the first or second change help more?</summary>
+          <div class="intro">
+            <p>
+              We switch the first and second decisions independently in 8,192 new cases. Each second choice
+              responds to the result of its actual first choice.
+            </p>
+          </div>
+          <div class="trade">
+            <div id="crossoverPlot"></div>
+            <div>
+              <p id="timingResult"></p>
+              <p class="caption">
+                Positive gain means less error. Horizontal lines show paired 95% intervals. The main comparison
+                subtracts the first-choice gain from the second-choice gain.
+              </p>
+            </div>
+          </div>
+          <div id="crossTable" class="scroll"></div>
+          <p class="caption">
+            Each policy gets two attempts. Energy ranks feature groups by summed squared associations with the
+            residual, giving wider groups more weight. This follow-up uses the same learned selectors as T2.
+          </p>
+          <a href="/lab/training/timing.json" download>Download first and second choice results ↓</a>
+        </details>
+      </section>
+      <section id="protocol" class="folded">
+        <details>
+          <summary>How we trained and tested the models</summary>
+          <div class="intro">
+            <p>
+              Real CPU model fitting on fictional data. The 3D inspection interprets a completed fit. Its
+              playback speed has no effect on the benchmark.
+            </p>
+          </div>
+          <div class="columns">
+            <article>
+              <h3>Train the model</h3>
+              <p>
+                Each world combines three nonlinear effects and a linear response across eight relief
+                coordinates. Ridge regression learns alignment, glow and echo from 192 training tiles. The model
+                and generator share the same eight feature families.
+              </p>
+            </article>
+            <article>
+              <h3>Check its predictions</h3>
+              <p>
+                Guided tests the untried family most closely associated with training residuals. Shuffle picks
+                one at random. Both get four attempts. A 1% drop in mean absolute error on 96 validation tiles
+                promotes the proposal. An additional 96 tiles calibrate the error bands.
+              </p>
+            </article>
+            <article>
+              <h3>Test on new tiles</h3>
+              <p>
+                The primary comparison uses the final Guided and Shuffle models in ordinary worlds. Shift
+                changes four input distributions. Noise removes the signal and uses separately trained models.
+                Intervals use paired differences across worlds. Full fits every feature family in a single pass.
+              </p>
+            </article>
+          </div>
+          <details>
+            <summary>What the study tested and how to repeat it</summary>
+            <p>
+              Run <code>.venv/bin/python -B -m lab.training.study audit</code> in the research checkout.
+              Synthetic data only. No external sample intake, docking engine, ADMET predictions, physical
+              equipment or biological experiments. The fixed search rule does not rewrite itself.
+            </p>
+            <p id="seal"></p>
+            <a href="/lab/training/index.json" download>Download study summary ↓</a>
+          </details>
+        </details>
+      </section>
+      <div role="navigation" class="other-experiments" aria-label="Other lab experiments">
+          <a href="/lab/index.html">
+            <img src="/lab/art/01-optical-tiles.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Watch an agent choose a scan</strong><small>Find the hidden rule in 12 credits.</small></span>
+          </a>
+          <a href="/lab/field.html">
+            <img src="/lab/art/03-scanner.svg" alt="" width="74" height="58" loading="lazy" />
+            <span><strong>Test the scanner</strong><small>Check eight settings in four scans.</small></span>
+          </a>
+      </div>
+      <footer>Norma Lab · Simulated experiments <a href="/">Neo Norma home ↗</a></footer>
+    </main>
+    <script type="module" src="/lab/training.js"></script>
+    <script type="module" src="/lab/workshop.js"></script>
+  </body>
+</html>

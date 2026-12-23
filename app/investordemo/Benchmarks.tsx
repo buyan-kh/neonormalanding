@@ -7,8 +7,8 @@ const tasks = ["Blood DNA", "Recurrence", "Cell response", "Clinical trials"];
 const pct = (n: number) => Math.round(n*100+1e-8)/100 + "%";
 const position = (n: number) => Number(n.toFixed(3)) + "%";
 
-// Fixed illustrations, never sampled on render. Each task retains its catalog
-// point, plus three [token multiplier, score change in percentage points] pairs.
+// Illustration only. Scores and token counts do not come from Norma Lab runs.
+// Each curve has three [token multiplier, change in percentage points] pairs.
 type Sample = readonly [number, number];
 type Curve = readonly [Sample, Sample, Sample];
 type Example = readonly [string, string, Curve, Curve, Curve, Curve];
@@ -19,10 +19,10 @@ const examples = {
     [[.22,-8],[.56,3],[1.68,5]],
     [[.4,-11],[1.54,2],[2.28,8]],
     [[.13,-16],[.61,-5],[1.27,0]]],
-  astra: ["GPT Astra 6.3", "#087b48",
+  astra: ["GPT-6.3 Astra", "#125fbd",
     [[.08,-13],[.49,-9],[1.86,9]],
-    [[.24,6],[.65,-4],[1.4,-3]],
-    [[.22,-22],[.57,-6],[1.96,4]],
+    [[.24,-12],[.65,2],[1.4,6]],
+    [[.22,-12],[.57,-3],[1.96,5]],
     [[.48,-6],[1.66,-5],[2.48,3]]],
   kimi: ["Kimi K3.1", "#7b48bd",
     [[.24,-6],[.56,-9],[1.38,-3]],
@@ -61,14 +61,19 @@ const examples = {
     [[.1,-16],[.3,-5],[.64,-9]]],
 } as const satisfies Record<string, Example>;
 
+// Page-specific sample scores, kept separate from the shared catalog.
+const simulatedBase: Partial<Record<string, readonly [number, number, number, number]>> = {
+  astra: [87, 82, 91, 85],
+};
+
 const models = benchmarkModels.map(({id, rewardIndex}) => {
   const [name, color, ...curves] = examples[id as keyof typeof examples];
-  return {name, color, rewardIndex, curves};
+  return {id, name, color, rewardIndex, curves};
 });
 
-const lines = models.flatMap(({name, color, rewardIndex, curves}, model) =>
+const lines = models.flatMap(({id, name, color, rewardIndex, curves}, model) =>
   benchmarkTasks.map((task, taskIndex) => {
-    const base = Number(task.frontier[rewardIndex]) * 100;
+    const base = simulatedBase[id]?.[taskIndex] ?? Number(task.frontier[rewardIndex]) * 100;
     const samples: Sample[] = [[1, 0], ...curves[taskIndex]];
     const points = samples.map(([multiplier, delta]) => ({
       score: (base + delta) * 0.9,
