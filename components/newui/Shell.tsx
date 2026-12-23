@@ -13,8 +13,6 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <nav className="nu-label flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Main">
             <a className="nu-tap" href="/lab">Norma Lab</a>
-            <a className="nu-tap" href="/marketplace">marketplace</a>
-            <a className="nu-tap" href="/thesis">thesis</a>
             <a className="nu-tap" href="/contact">contact</a>
             <a className="nu-pill" href="/access">access</a>
           </nav>
@@ -28,9 +26,7 @@ export function Shell({ children }: { children: ReactNode }) {
             Neo Norma
           </Link>
           <span aria-hidden="true">·</span>
-          <a className="nu-tap" href="/marketplace">marketplace</a>
-          <span aria-hidden="true">·</span>
-          <a className="nu-tap" href="/thesis">thesis</a>
+          <a className="nu-tap" href="/lab">Norma Lab</a>
           <span aria-hidden="true">·</span>
           <a className="nu-tap" href="/contact">contact</a>
           <span aria-hidden="true">·</span>

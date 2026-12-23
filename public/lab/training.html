@@ -8,26 +8,32 @@
     <link rel="stylesheet" href="/lab/style.css" />
     <link rel="stylesheet" href="/lab/training.css" />
     <link rel="stylesheet" href="/lab/lab-theme.css" />
+    <link rel="stylesheet" href="/lab/site-nav.css" />
     <script src="/lab/navigation.js" defer></script>
     <script type="importmap">
       { "imports": { "three": "/lab/vendor/three.module.js" } }
     </script>
   </head>
   <body class="training">
-    <header>
+    <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/lab/mark.svg" />Neo Norma</a>
-      <button class="menu-toggle" type="button" aria-controls="lab-links" aria-expanded="false" aria-label="Open menu">
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu">
         <span></span><span></span>
       </button>
-      <nav id="lab-links" aria-label="Lab">
-        <a href="/lab/index.html">Optical lab</a>
-        <a href="/lab/studies">Molecular studies</a>
-        <a href="/lab/training.html" aria-current="page">Model training</a>
-        <a href="/lab/field.html">Scanner test</a>
-        <a href="#study">Test scores</a>
-        <a href="#protocol">Methods</a>
+      <nav id="main-links" aria-label="Main">
+        <a href="/#benchmarks">Evaluations</a>
+        <a href="/lab" aria-current="location">Norma Lab</a>
+        <a href="/#process">How it works</a>
+        <a href="/#examples">Tests</a>
+        <a href="/#contact">Contact</a>
       </nav>
     </header>
+    <nav class="lab-tabs" aria-label="Norma Lab">
+      <a href="/lab">Optical lab</a>
+      <a href="/lab/studies">Molecules</a>
+      <a href="/lab/training.html" aria-current="page">Training</a>
+      <a href="/lab/field.html">Scanner<span class="extra"> test</span></a>
+    </nav>
     <main>
       <section id="train">
         <div class="lab-intro">
@@ -36,6 +42,7 @@
           <div class="shortcuts">
             <a href="#course">Train on 256 practice cases</a>
             <a href="#study">Compare test errors</a>
+            <a href="#protocol">Methods</a>
           </div>
           <img src="/lab/art/02-model-training.svg" alt="" width="138" height="106" />
         </div>

@@ -101,9 +101,10 @@ export default function InvestorDemo() {
         <div id="brief">
           <details className="brief">
             <summary>Investor brief</summary>
-        <section className="section"><div className="section-heading"><span className="label">01 / Business model</span><h2>AI teams pay for<br />our tests.</h2></div><div className="pricing-grid"><div><span className="label">TRIAL / PROPOSED</span><strong>$5k–$15k</strong><p>5–15 tests. The trial fee can count toward a larger order.</p></div><div><span className="label">ANNUAL LICENSE / PROPOSED</span><strong>$400k</strong><p>A one-year license for 200 tests.</p></div><div><span className="label">EXCLUSIVE / PROPOSED</span><strong>$800k</strong><p>200 tests made for or reserved for one buyer.</p></div></div><p className="footnote">We sell directly to AI teams. We can share sales with the partners who provide data.</p></section>
+        <section className="section"><div className="section-heading"><span className="label">01 / Business model</span><h2>How we could fund the research</h2></div>
+          <p className="footnote">We’re exploring whether AI teams would pay to test how their models choose experiments. We’re still building the tests.</p></section>
 
-        <section className="section"><div className="section-heading"><span className="label">02 / Market</span><h2>A big market.<br />A focused start.</h2></div><div className="market-grid"><div><span className="label">BROADER MARKET / 2025</span><strong>$37B</strong><p>Estimated spending by businesses on generative AI in 2025. <a href="https://menlovc.com/perspective/2025-the-state-of-generative-AI-in-the-enterprise/">Menlo Ventures ↗</a></p></div><div><span className="label">EXAMPLE</span><strong>$16M</strong><p>If 10 AI teams each bought four $400k packs per year. This is an example, not a forecast.</p></div></div><p className="footnote">We start with AI teams building models for science, then expand to more fields and data partners. We don’t yet know how many teams would buy these tests.</p></section>
+        <section className="section"><div className="section-heading"><span className="label">02 / Market</span><h2>A big market.<br />A focused start.</h2></div><div className="market-grid"><div><span className="label">BROADER MARKET / 2025</span><strong>$37B</strong><p>Estimated spending by businesses on generative AI in 2025. <a href="https://menlovc.com/perspective/2025-the-state-of-generative-AI-in-the-enterprise/">Menlo Ventures ↗</a></p></div><div><span className="label">RESEARCH QUESTION</span><p>How much of that demand extends to evaluating scientific decisions? We don’t know yet.</p></div></div></section>
 
         <section className="section roadmap"><div className="section-heading"><span className="label">03 / What comes next</span><h2>More science.<br />Harder problems.</h2></div><div className="roadmap-grid"><div><span className="label">NOW</span><p>Tests that software can score automatically.</p></div><div><span className="label">NEXT</span><p>Longer problems and more partners with real data.</p></div><div><span className="label">LONG TERM</span><p>A library of tests covering many areas of science.</p></div></div></section>
           </details>
@@ -112,7 +113,7 @@ export default function InvestorDemo() {
           <h2>Get in touch</h2>
           <div><h3>Research collaborations</h3><p>Have a scientific problem with an answer we can check?</p>
             <div className="actions"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div></div>
-          <div><h3>AI teams</h3><p>Talk through a test for your model or plan a trial.</p>
+          <div><h3>AI teams</h3><p>Discuss how to test your model on scientific decisions.</p>
             <div className="actions"><a href={CALENDLY_URL}>Schedule a call</a></div></div>
         </section>
       </main>

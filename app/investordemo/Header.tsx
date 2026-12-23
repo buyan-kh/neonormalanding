@@ -1,29 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import "../../public/lab/site-nav.css";
 
-export function Header() {
+export function Header({ inLab = false }: { inLab?: boolean }) {
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const home = inLab ? "/" : "";
   return (
-    <header className="mast wrap" onKeyDown={event => {
-      if (event.key === "Escape") setOpen(false);
+    <header className="site-header" onKeyDown={event => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     }}>
-      <a href="#content" className="brand" onClick={() => setOpen(false)}>
+      <Link href={inLab ? "/" : "#content"} className="brand" onClick={() => setOpen(false)}>
         <Logo size={30} />Neo Norma
-      </a>
-      <button className="menu-toggle" aria-controls="main-links" aria-expanded={open}
+      </Link>
+      <button ref={toggle} className="menu-toggle" aria-controls="main-links" aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
         <span /><span />
       </button>
       <nav id="main-links" aria-label="Main" data-open={open} onClick={() => setOpen(false)}>
-        <a href="#benchmarks">Evaluations</a>
-        <a href="/lab">Norma Lab</a>
-        <a href="#process">How it works</a>
-        <a href="#examples">Tests</a>
-        <a href="/marketplace">Marketplace</a>
-        <a href="/thesis">Thesis</a>
-        <a href="#contact">Contact</a>
+        <a href={home + "#benchmarks"}>Evaluations</a>
+        <a href="/lab" aria-current={inLab ? "location" : undefined}>Norma Lab</a>
+        <a href={home + "#process"}>How it works</a>
+        <a href={home + "#examples"}>Tests</a>
+        <a href={home + "#contact"}>Contact</a>
       </nav>
     </header>
   );

@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Keep these pages available for editing while their public URLs are paused.
+      { source: "/marketplace", destination: "/", permanent: false },
+      { source: "/thesis", destination: "/", permanent: false },
       { source: "/newui/:path*", destination: "/:path*", permanent: true },
     ];
   },

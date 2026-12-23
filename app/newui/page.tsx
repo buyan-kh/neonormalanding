@@ -16,7 +16,7 @@ const services = [
 const doors = [
   { kicker: "For those building intelligence.", action: "Request access", href: "/access?as=lab" },
   { kicker: "For those who hold the record.", action: "Begin a conversation", href: "/access?as=holder" },
-  { kicker: "For those who fund what comes next.", action: "Read the thesis", href: "/thesis" },
+  { kicker: "For those who fund what comes next.", action: "Explore Norma Lab", href: "/lab" },
 ];
 
 export default function NewuiHome() {
@@ -35,7 +35,7 @@ export default function NewuiHome() {
             <a className="nu-btn" href="/access?as=lab">
               Request access <span className="nu-arr" aria-hidden="true">→</span>
             </a>
-            <a className="nu-link" href="/thesis">Read the thesis</a>
+            <a className="nu-link" href="/lab">Explore Norma Lab</a>
           </div>
         </div>
         <div className="mx-auto h-[60vw] w-[60vw] max-w-[520px] lg:mx-0 lg:h-[75vh] lg:w-full lg:max-w-none">

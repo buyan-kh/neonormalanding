@@ -1,5 +1,5 @@
 const menu = document.querySelector('.menu-toggle')
-const links = document.getElementById('lab-links')
+const links = document.getElementById('main-links')
 
 // Interactive replays and the browser workshop are self-contained. New sessions
 // require the optional loopback services and must not target a visitor's machine.
@@ -40,7 +40,7 @@ function revealSection(hash) {
   }
 }
 
-links.addEventListener('click', (event) => {
+document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]')
   if (link) revealSection(link.hash)
 })

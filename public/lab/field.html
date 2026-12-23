@@ -8,26 +8,32 @@
     <link rel="stylesheet" href="/lab/style.css" />
     <link rel="stylesheet" href="/lab/field.css" />
     <link rel="stylesheet" href="/lab/lab-theme.css" />
+    <link rel="stylesheet" href="/lab/site-nav.css" />
     <script src="/lab/navigation.js" defer></script>
     <script type="importmap">
       { "imports": { "three": "/lab/vendor/three.module.js" } }
     </script>
   </head>
   <body class="field">
-    <header>
+    <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/lab/mark.svg" />Neo Norma</a>
-      <button class="menu-toggle" type="button" aria-controls="lab-links" aria-expanded="false" aria-label="Open menu">
+      <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu">
         <span></span><span></span>
       </button>
-      <nav id="lab-links" aria-label="Lab">
-        <a href="/lab/index.html">Optical lab</a>
-        <a href="/lab/studies">Molecular studies</a>
-        <a href="/lab/training.html">Model training</a>
-        <a href="/lab/field.html" aria-current="page">Scanner test</a>
-        <a href="#study">Test results</a>
-        <a href="#method">Methods</a>
+      <nav id="main-links" aria-label="Main">
+        <a href="/#benchmarks">Evaluations</a>
+        <a href="/lab" aria-current="location">Norma Lab</a>
+        <a href="/#process">How it works</a>
+        <a href="/#examples">Tests</a>
+        <a href="/#contact">Contact</a>
       </nav>
     </header>
+    <nav class="lab-tabs" aria-label="Norma Lab">
+      <a href="/lab">Optical lab</a>
+      <a href="/lab/studies">Molecules</a>
+      <a href="/lab/training.html">Training</a>
+      <a href="/lab/field.html" aria-current="page">Scanner<span class="extra"> test</span></a>
+    </nav>
     <main>
       <section>
         <div class="lab-intro">
@@ -36,6 +42,7 @@
           <div class="shortcuts">
             <a id="tileLink" href="#trayArea">Choose from 24 tiles</a>
             <a id="studyLink" hidden href="#study">Compare 4 strategies</a>
+            <a href="#method">Methods</a>
           </div>
           <img src="/lab/art/03-scanner.svg" alt="" width="138" height="106" />
         </div>
