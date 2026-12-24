@@ -2,204 +2,166 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="We’re building an AI scientist that learns from experiments and gets better at choosing the next one. Our work begins with molecular chemistry and drug discovery.">
+  <meta name="description" content="Neo Norma tests AI for drug discovery. Explore molecular studies, simulated lab decisions and a pilot using private lab records.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neo Norma">
   <meta property="og:url" content="https://www.neonorma.si/">
-  <meta property="og:title" content="Neo Norma · Can AI learn how to discover?">
-  <meta property="og:description" content="We’re building an AI scientist that learns from experiments and gets better at choosing the next one. Our work begins with molecular chemistry and drug discovery.">
-  <meta property="og:image" content="https://www.neonorma.si/mission.png">
+  <meta property="og:title" content="Private AI evaluations for drug discovery · Neo Norma">
+  <meta property="og:description" content="Neo Norma tests AI for drug discovery. Explore molecular studies, simulated lab decisions and a pilot using private lab records.">
+  <meta property="og:image" content="https://www.neonorma.si/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Neo Norma — Can AI learn how to discover?">
+  <meta property="og:image:alt" content="Neo Norma — Test your AI on real lab results.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Neo Norma · Can AI learn how to discover?">
-  <meta name="twitter:description" content="We’re building an AI scientist that learns from experiments and gets better at choosing the next one. Our work begins with molecular chemistry and drug discovery.">
-  <meta name="twitter:image" content="https://www.neonorma.si/mission.png">
-  <meta name="twitter:image:alt" content="Neo Norma — Can AI learn how to discover?">
+  <meta name="twitter:title" content="Private AI evaluations for drug discovery · Neo Norma">
+  <meta name="twitter:description" content="Neo Norma tests AI for drug discovery. Explore molecular studies, simulated lab decisions and a pilot using private lab records.">
+  <meta name="twitter:image" content="https://www.neonorma.si/og.png">
+  <meta name="twitter:image:alt" content="Neo Norma — Test your AI on real lab results.">
   <link rel="canonical" href="https://www.neonorma.si/">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Neo Norma overview">
   <link rel="alternate" type="text/markdown" href="/for-agents.md" title="Agent instructions">
   <link rel="icon" href="/molecules/lab/icon.svg">
-  <title>Neo Norma · Can AI learn how to discover?</title>
+  <title>Private AI evaluations for drug discovery · Neo Norma</title>
   <link rel="stylesheet" href="/molecules/art/font.css"><link rel="stylesheet" href="/molecules/main.css">
   <link rel="stylesheet" href="/molecules/lab/site-nav.css">
   <script defer src="/molecules/lab/navigation.js"></script>
   <script defer src="/molecules/main.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <link rel="stylesheet" href="/molecules/mission.css">
-  <script defer src="/molecules/mission.js"></script>
 </head>
-<body id="mission">
-<a class="skip-home" href="#content">Skip to content</a>
+<body id="top">
 <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
       <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="main-links" aria-label="Main"><a href="#mission">Mission</a><a href="#research">Research</a><a href="#collaborate">Collaborate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min">Request a pilot ↗</a></nav>
     </header>
-<main id="content"><section class="campus">
+<main><section class="campus">
 <div class="panorama" aria-hidden="true"><video muted playsinline loop poster="/campus.png" preload="none" src="/campus.mp4"></video></div>
-<div class="statement">
-  <h1>Can AI learn how<br>to discover?</h1>
-  <p>We’re building an AI scientist that learns from each experiment and gets better at choosing the next one. We’re starting with drug discovery.</p>
-  <div class="actions">
-    <a class="email-action" href="#collaborate">Work with us</a>
-    <a class="go" href="#research">Our research</a>
-  </div>
-</div>
+<div class="statement"><h1>Test your AI on real<br>lab results.</h1>
+<p>Neo Norma tests AI for drug discovery. Our proposed pilot uses records that rarely leave a lab, including failed experiments and repeat tests.</p>
+<div class="actions"><a class="email-action" href="https://calendly.com/buyan-khurel/30min">Request a pilot <span aria-hidden="true">↗</span></a></div></div>
 <button class="playback" type="button" aria-label="Play background video"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg></button>
-</section>
-<section id="research" class="split research-loop" aria-labelledby="research-question">
-  <div class="loop-copy">
-    <div class="chapter">01 &nbsp; / &nbsp; Our research</div>
-    <h2 id="research-question">We can generate more ideas than we can test.</h2>
-    <p>A lab has time for one more experiment. Should it test the most promising molecule or the one that could reveal where the AI is wrong?</p>
-    <p>Here’s how an AI scientist could learn from a single measurement.</p>
-    <div class="step-notes" aria-live="off">
-      <div><h3>Predict</h3><p>Estimate how much of a compound will dissolve in water. Make the prediction before seeing the measurement.</p></div>
-      <div hidden><h3>Question</h3><p>Two models agree. Could they both be making the same mistake because they learned from similar examples?</p></div>
-      <div hidden><h3>Investigate</h3><p>Choose a compound whose measurement would help tell two competing explanations apart.</p></div>
-      <div hidden><h3>Learn</h3><p>Much less dissolved than expected. Use the difference to revisit predictions for similar compounds.</p></div>
-      <div hidden><h3>Improve</h3><p>Try a new way to choose experiments. Keep it only if it works better on unfamiliar molecules with the same budget.</p></div>
-    </div>
-    <div class="loop-controls" hidden>
-      <button type="button" data-back aria-label="Previous research step">←</button>
-      <button type="button" data-play>Pause</button>
-      <button type="button" data-forward aria-label="Next research step">→</button>
-    </div>
-  </div>
-  <div class="science-wheel" role="group" aria-label="Explore five steps of discovery">
-    <svg viewBox="0 0 460 354" aria-hidden="true" fill="none">
-      <g transform="translate(230 177)">
-        <g class="threads"></g>
-        <circle r="135" stroke="#5794cd" stroke-dasharray="1 5"/>
-        <g class="sweep" stroke="#125fbd">
-          <path d="M-128.39 -41.72A135 135 0 0 1 0 -135" stroke-width="2.25" stroke-linecap="round"/>
-          <circle cy="-135" r="4.5" fill="#125fbd" stroke="white" stroke-width="1.5"/>
-        </g>
-      </g>
-    </svg>
-    <div class="wheel-illustration" aria-hidden="true"><img src="/line/predict.svg" alt=""></div>
-    <button type="button" aria-pressed="true" data-art="predict">Predict</button>
-    <button type="button" aria-pressed="false" data-art="question">Question</button>
-    <button type="button" aria-pressed="false" data-art="01-lab">Investigate</button>
-    <button type="button" aria-pressed="false" data-art="06-records">Learn</button>
-    <button type="button" aria-pressed="false" data-art="08-score">Improve</button>
-  </div>
-</section>
-
-<section class="split" id="agreement" aria-labelledby="evidence-title">
-  <div>
-    <div class="chapter">02 &nbsp; / &nbsp; What we’ve learned</div>
-    <h2 id="evidence-title">Two models can agree and both be wrong.</h2>
-    <p>We compared two models’ predictions of how much of a compound would dissolve. In each set of published measurements, we looked at the half where the models agreed most closely.</p>
-    <p>Even then, both models sometimes overestimated or underestimated the result by a factor of ten or more. A single measurement could catch a mistake that a second opinion missed.</p>
-    <details>
-      <summary>Did feedback lead to better choices?</summary>
-      <p>We asked an AI for three plans to choose which compounds to test for solubility. It revised each plan as we revealed past results. One improved and two got worse. With only three plans, we couldn’t tell whether the AI did better than choosing at random.</p>
-    </details>
-  </div>
-  <figure class="matrix">
-    <div class="chart-top">
-      <div class="switch" role="group" aria-label="Published measurements">
-        <button type="button" aria-pressed="true" data-set="aq">First dataset</button>
-        <button type="button" aria-pressed="false" data-set="es">Second dataset</button>
-      </div>
-      <span class="chart-label">Measured results</span>
-    </div>
-    <div class="stat" aria-live="polite"><strong>32.0%</strong> <span>230 of 718 cases</span></div>
-    <div class="dots-chart" aria-hidden="true"></div>
-    <figcaption><span><i></i>Both off by 10× or more in the same direction</span><span><i></i>Other cases</span></figcaption>
-  </figure>
-</section>
-<section id="tests" class="suite" aria-labelledby="benchmarks">
-  <h2 id="benchmarks">How we’ll measure progress</h2>
-  <p class="suite-intro">Our benchmark will test four ways an AI scientist could improve. Each line shows one model at four levels of reasoning effort. The scores and token counts are illustrative.</p>
-  <figure aria-label="Illustrative model comparisons" hidden>
-    <div class="score-head"><span>Example score (%)</span><output>9 models · 4 tasks · 144 points</output></div>
+</section><section id="tests" class="suite" aria-labelledby="benchmarks">
+  <h2 id="benchmarks">Drug discovery benchmarks</h2>
+  <figure aria-label="Simulated model comparisons" hidden>
+    <div class="score-head"><span>Score (%)</span><output>9 models · 4 tasks · 144 points</output></div>
     <div class="score-plot" role="group" aria-label="Simulated scores. Use left and right arrows for points and up and down for models."></div>
     <div class="task-axis" role="group" aria-label="Benchmark tasks">
-      <button type="button">Experimental <span>judgment</span></button>
-      <button type="button">Learning from <span>feedback</span></button>
-      <button type="button">Scientific <span>generalization</span></button>
-      <button type="button">Self-improvement</button>
+      <button type="button">Binding &amp; <span>potency</span></button>
+      <button type="button">Drug properties <span>&amp; safety</span></button>
+      <button type="button">Spotting <span>faulty tests</span></button>
+      <button type="button">Choosing tests <span>on a budget</span></button>
     </div>
     <figcaption><span>Select a task or model to focus on it. Tap a point for the score and token count.</span><button type="button" disabled>Reset</button></figcaption>
   </figure>
   <details class="task-guide">
-    <summary>What would count as progress?</summary>
+    <summary>How we plan to score the four tasks</summary>
+    <p>We’ll set the scoring rules before each run and check answers against recorded outcomes. The same answers on the same test will always earn the same score.</p>
     <dl>
-      <div><dt>Experimental judgment</dt>
-        <dd>Which experiment should come next? Give the model a fixed budget and compare what it learns with a preset plan and with choosing at random.</dd></div>
-      <div><dt>Learning from feedback</dt>
-        <dd>Show the model where its predictions went wrong. Does it make smaller errors on the next batch of molecules than it does without that feedback?</dd></div>
-      <div><dt>Scientific generalization</dt>
-        <dd>Try the same approach on a different family of molecules. Does the improvement hold up when the model can no longer rely on familiar examples?</dd></div>
-      <div><dt>Self-improvement</dt>
-        <dd>Let the model revise its own method. Compare the original and revised methods on fresh problems under the same budget. Count both gains and setbacks.</dd></div>
+      <div><dt>Binding &amp; potency</dt>
+        <dd>Rank similar compounds by how strongly they act on a target. Can the model spot a small change that makes a compound much more potent? Can it pick the binding position seen in a crystal structure?</dd>
+        <dd>Planned sources · ChEMBL, BindingDB and published crystal structures</dd></div>
+      <div><dt>Drug properties &amp; safety</dt>
+        <dd>Predict how well a compound dissolves, how quickly the liver clears it, how cells pump it out and how much binds to blood proteins. Can the model flag tenfold errors and spot possible safety risks?</dd>
+        <dd>Planned sources · Biogen ADME, AqSolDB, BigSolDB 2.0, hERG tests (heart rhythm risk) and Ames tests (risk of genetic mutations)</dd></div>
+      <div><dt>Spotting faulty tests</dt>
+        <dd>Decide which readings to trust and which tests to repeat. Check those decisions against follow-up results and known faults. Can the model spot conflicting readings or a failed control?</dd>
+        <dd>Planned sources · PubChem BioAssay and simulated equipment faults</dd></div>
+      <div><dt>Choosing tests on a budget</dt>
+        <dd>Choose a compound and a test, see the recorded result, then choose again. After four or five rounds, compare prediction errors with two other strategies on the same budget. One picks at random. The other tests the most uncertain predictions first.</dd>
+        <dd>Planned sources · BigSolDB 2.0, ChEMBL and the Open Reaction Database</dd></div>
     </dl>
   </details>
+  <div class="suite-pilot"><p>Test your model or audit your workflow on unpublished lab results.</p>
+    <a class="go" href="https://calendly.com/buyan-khurel/30min">Book a pilot</a>
+  </div>
   <script defer src="/molecules/benchmarks.js"></script>
 </section>
-<section id="collaborate" class="split work-together" aria-labelledby="team-title">
-  <div>
-    <div class="chapter">03 &nbsp; / &nbsp; Collaborate</div>
-    <h2 id="team-title">Does your model learn from a failed experiment?</h2>
-    <p>We’d like to test this with an AI team and an experimental lab. We’d show the same model a series of experiments, once with feedback and once without it. Then we’d compare its choices on molecules it hasn’t seen.</p>
-    <p>The lab keeps its raw records and decides what to share.</p>
-    <a class="email-action" href="https://calendly.com/buyan-khurel/30min">Propose a collaboration <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="partners">
-    <h3>How we could work together</h3>
-    <details>
-      <summary>Frontier AI labs</summary>
-      <p>Compare two model versions on the same problems. Find out which lessons from earlier experiments carry over to an unfamiliar family of molecules.</p>
-    </details>
-    <details>
-      <summary>Biotech and pharmaceutical teams</summary>
-      <p>Replay an earlier round of research with the results hidden. Compare the compounds a model would have chosen with the ones your team tested.</p>
-    </details>
-    <details>
-      <summary>Experimental laboratories</summary>
-      <p>Check predictions against measurements the model hasn’t seen. Include unsuccessful runs so we can distinguish a failed test from a negative result.</p>
-    </details>
-    <details>
-      <summary>Academic researchers</summary>
-      <p>Design a test together, challenge our assumptions or independently repeat a finding with a different dataset.</p>
-    </details>
-    <details>
-      <summary>Scientists and engineers</summary>
-      <p>Help build systems that record what a model predicted, which evidence changed its mind and whether its next decision was better.</p>
-    </details>
-  </div>
-</section>
+<section id="coverage" class="split">
+<div><div class="chapter">01 &nbsp; / &nbsp; The missing evidence</div>
+<h2>How do you score a test the model skipped?</h2>
+<p>Suppose an AI orders a solubility test and skips a second test that would have ruled the compound out. To catch that mistake, you need both results.</p>
+<p>We looked for six measurements on the same molecules across three public datasets. Among 107 matching structures, we found no complete profiles.</p>
+</div>
+<figure class="ledger"><figcaption>What the public records covered</figcaption>
+<dl><div><dt>Screening records checked</dt><dd>646,417</dd></div>
+<div><dt>Structures matching either test set</dt><dd>107</dd></div>
+<div><dt>With all six measurements</dt><dd>0</dd></div></dl>
+<p>Across the full archive, 53 of 6,352 repeated structure and test combinations had conflicting labels.</p></figure>
+</section><section class="split feature" id="agreement">
+<div><div class="chapter">02 &nbsp; / &nbsp; Shared mistakes</div>
+<h2>Two models can agree and both be wrong.</h2>
+<p>We looked at the half of cases where two solubility predictions were closest. In AqSolDB, both models missed by at least 10× in the same direction in 230 of 718 cases. In ESOL, it was 24 of 132.</p>
+<p>Agreement alone would have let those mistakes through. A second opinion needs a check against a real measurement.</p>
+</div><figure class="matrix">
+<div class="chart-top"><div class="switch" role="group" aria-label="Solubility dataset"><button type="button" aria-pressed="true" data-set="aq">AqSolDB</button><button type="button" aria-pressed="false" data-set="es">ESOL</button></div><span class="chart-label">Published measurements</span></div>
+<div class="stat" aria-live="polite"><strong>32.0%</strong> <span>230 of 718 cases</span></div>
+<div class="dots-chart" aria-hidden="true"></div>
+<figcaption><span><i></i>Both missed by 10× or more</span><span><i></i>Other cases</span></figcaption>
+</figure></section><section class="split feature" id="finding">
+<div><div class="chapter">03 &nbsp; / &nbsp; Choosing the next test</div>
+<h2>Can AI beat random selection?</h2>
+<p>We let Codex, an AI agent, choose how to reveal 500 historical solubility results from BigSolDB 2.0. It could revise its plan as results came in.</p>
+<p>One plan improved. Two got worse. Random selection had the lowest average error of the three strategies shown, but the differences were uncertain.</p>
+<p>That’s the comparison we want every model to face before a lab spends money on its recommendations.</p>
+</div><figure class="budget-figure">
+<header><strong>Solubility prediction error</strong><span>Lower is better</span></header>
+<svg id="trend" role="img" viewBox="0 0 432 220" aria-label="Average prediction error as more BigSolDB results are revealed. At 500, random selection had the lowest average error of the three."></svg>
+<label><span><b id="spent">500</b> results revealed</span><input type="range" min="0" max="500" step="50" value="500" id="spend" aria-label="Additional results revealed"></label>
+<figcaption class="legend"><span>Revised plan<b id="adaptive">0.80742</b></span><span>Original plan<b id="planned">0.80556</b></span><span>Random<b id="random">0.79905</b></span></figcaption>
+</figure>
+<script defer src="/molecules/budget.js"></script>
+</section><section class="split" id="verification">
+<div><div class="chapter">04 &nbsp; / &nbsp; Simulated decisions</div>
+<h2>Is the new version worth using?</h2>
+<p>An AI flags six predictions out of 30 for review. An update changes which six it picks. To see which version catches more mistakes, we check the predictions only one version flagged.</p>
+<p>We tried a rule that lets us stop checking sooner. Across 4,096 simulations with more unfamiliar cases, we used 46% fewer checks to decide whether to switch. We approved 45 fewer harmful updates but turned down 57 more useful ones.</p>
+<p>We haven’t tested this rule on real lab measurements yet.</p>
+<details><summary>How we judged each change</summary>
+<p>We simulated 8,192 proposed changes. The figures here cover the harder half, where unfamiliar cases became more common. Each check revealed whether one prediction was wrong.</p>
+<p>A change was useful if it would catch more serious errors on future predictions. The new rule kept 1,490 of 2,074 useful changes (71.84%). Of the 1,629 changes it approved, 139 were harmful (8.53%).</p>
+<p>With the original rule, we caught slightly more errors overall. Our new rule also had no clear advantage over a simple majority vote on these harder cases.</p>
+</details></div>
+<figure class="decision-result">
+<figcaption>Average checks per decision</figcaption>
+<div class="check-count"><span>Original rule</span><i aria-hidden="true"></i><b>273</b></div>
+<div class="check-count"><span>New rule</span><i aria-hidden="true"></i><b>148</b></div>
+<table aria-label="Changes approved in 4,096 simulations">
+<thead><tr><th scope="col">Changes approved</th><th scope="col">Original rule</th><th scope="col">New rule</th></tr></thead>
+<tbody><tr><th scope="row">Harmful</th><td>184</td><td>139</td></tr>
+<tr><th scope="row">Useful</th><td>1,547</td><td>1,490</td></tr></tbody>
+</table>
+</figure></section><section class="split tour-demo" id="simulations">
+<div><div class="chapter">Norma Lab &nbsp; / &nbsp; Simulation</div>
+<h2>Inside an automated lab</h2>
+<p>While one arm sets aside a mislabeled vial, a second moves a plate between readers and a third loads the next rack.</p>
+<p>Each station handles a different fictional batch. The records keep track of failed checks as well as promising results.</p>
+<a class="go" href="/molecules/lab">See the full lab</a></div>
+<iframe title="Continuous simulation of an automated lab" src="/molecules/lab/preview.html?v=3" loading="lazy"></iframe></section><section id="approach" class="partnership">
+<div class="chapter">05 &nbsp; / &nbsp; Product &amp; partnerships</div>
+<h2>The record stays in the lab. The model takes the test.</h2>
+<p>We’re looking for one lab with a completed solubility study and one AI team to test against it. The AI team pays for the evaluation. The lab keeps its records and approves the report.</p>
+<div class="offers">
+<article><img src="/molecules/art/pose.svg" alt="" width="80" height="65">
+<h3>For AI teams</h3>
+<p>Test your model on private measurements of properties like solubility and liver clearance. See where predictions fail, how often the model catches its mistakes, and whether it chooses better tests than a simple rule.</p>
+<a class="email-action" href="https://calendly.com/buyan-khurel/30min">Request a pilot <span aria-hidden="true">↗</span></a>
+</article>
+<article><img src="/molecules/art/private.svg" alt="" width="80" height="65">
+<h3>For wet labs and biotechs</h3>
+<p>Turn complete experiment records, including failed runs, into scored tests. You choose the permitted uses and negotiate a share of licensing revenue before any work begins.</p>
+<a class="email-action" href="mailto:buyan.khurel@gmail.com?subject=Neo%20Norma%20lab%20partnership&amp;body=Hi%20Buyantogtokh%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20lab%20partnership.%0A%0ALab%20and%20role%20%E2%80%94%20%0ATypes%20of%20records%2C%20in%20general%20terms%20%E2%80%94%20%0AQuestions%20about%20licensing%20or%20privacy%20%E2%80%94%20%0A%0A">Partner with your lab <span aria-hidden="true">↗</span></a>
+</article>
+</div>
 
-<section id="about" class="split origin" aria-labelledby="origin-title">
-  <div>
-    <div class="chapter">04 &nbsp; / &nbsp; About Neo Norma</div>
-    <h2 id="origin-title">How much can intelligence discover from a single piece of evidence?</h2>
-    <p>Buyantogtokh Khurelbaatar founded Neo Norma to explore how AI can learn what’s true, especially when an experiment contradicts its predictions.</p>
-    <p>Molecular chemistry is where we begin. Our long-term hope is to help researchers design medicines around the individual.</p>
-  </div>
-  <canvas class="forest" width="1120" height="620" aria-hidden="true"></canvas>
+<details><summary>How would a pilot work?</summary>
+<p>We agree on one question, a budget and a scoring rule with both teams. The lab runs the test on its own systems and reviews the summary before sharing it. Any use for model training would require separate permission.</p>
+</details>
 </section>
-
 <section id="contact" class="get-in-touch">
-  <div>
-    <h2>Get in touch</h2>
-    <p>Tell us what you’d like to find out. Please leave out confidential data.</p>
-  </div>
-  <div class="contact-links">
-    <a href="mailto:hi@neonorma.si">hi@neonorma.si</a>
-    <a href="mailto:buyan.khurel@gmail.com">Contact the founder <span aria-hidden="true">↗</span></a>
-  </div>
+<div><h2>What would you like to test?</h2>
+<p>Send a short description of your model or lab. Leave out compounds, files and confidential results.</p></div>
+<a href="mailto:buyan.khurel@gmail.com">buyan.khurel@gmail.com <span aria-hidden="true">↗</span></a>
 </section>
 </main>
-<footer>
-  <a href="#mission" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a>
-  <a href="#research">Research</a>
-  <a href="/molecules/lab">Norma Lab</a>
-  <a href="#collaborate">Collaborate</a>
-  <a href="#mission" class="backtop">Back to top ↑</a>
-</footer>
+<footer><a href="/" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
 </body></html>
