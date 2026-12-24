@@ -3,6 +3,7 @@ import { MolecularStudy } from "@/components/MolecularStudy";
 import { publishedStudies } from "@/lib/studies";
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Molecular studies · Norma Lab",
   description: "What Neo Norma found when comparing published molecular measurements.",
 };

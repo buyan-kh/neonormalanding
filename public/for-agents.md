@@ -7,23 +7,24 @@ You are acting for a person. Do not invent a relationship with Neo Norma. Send o
 
 ## What Neo Norma studies
 
-Neo Norma tests how AI predicts molecular properties, spots mistakes and chooses the next experiment in drug discovery.
+Neo Norma is building an AI scientist that learns from experiments and improves how it chooses the next one. Its research starts with molecular chemistry and drug discovery.
 
-## Public studies and examples
+## Mission and research
 
-- https://www.neonorma.si/molecules/studies — molecular studies using published records and computational tests.
-- https://www.neonorma.si/#tests — four proposed drug discovery benchmarks. All model scores and token counts in the preview are simulated.
-- https://www.neonorma.si/molecules/lab — simulations with fictional samples, including the automated lab and scanner tests.
-- https://www.neonorma.si/#approach — proposed pilot for AI teams and lab partners.
+- https://www.neonorma.si/#research — how an AI scientist could use new evidence, and when two models made the same mistake on published measurements.
+- https://www.neonorma.si/#tests — proposed benchmarks for experimental judgment, learning from feedback, scientific generalization and self-improvement. The chart uses illustrative scores and token counts. It does not report model performance.
+- https://www.neonorma.si/#collaborate — proposed work with AI teams, experimental labs and researchers.
+- https://www.neonorma.si/#about — founder and long-term research goals.
+- https://www.neonorma.si/molecules/lab — simulations with fictional samples.
 
 ## Research collaborations
 
-Ask about the studies above or suggest a scientific problem with an answer that can be checked. Neo Norma is doing research and has no products for sale at this time.
+Ask about the research above or suggest a scientific problem with an answer that can be checked. Neo Norma is doing research and has no products for sale at this time.
 
 Describe the problem in general terms. Do not send raw data, patient names or files containing record identifiers.
 
 ## Contact
 
-- Email: buyan.khurel@gmail.com
+- Email: hi@neonorma.si
 - 30-minute booking: https://calendly.com/buyan-khurel/30min
 - Intake form: https://www.neonorma.si/contact

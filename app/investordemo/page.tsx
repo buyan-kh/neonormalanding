@@ -1,6 +1,4 @@
 import { Benchmarks } from "./Benchmarks";
-import { MolecularStudy } from "@/components/MolecularStudy";
-import { publishedStudies } from "@/lib/studies";
 import { Workcell } from "./Workcell";
 import { Campus } from "./Campus";
 import { Stack, Trace } from "./Diagrams";
@@ -69,7 +67,6 @@ export default function InvestorDemo() {
         </section>
 
         <Workcell />
-        <MolecularStudy study={publishedStudies[0]} latest />
         <Benchmarks />
         <HowItWorks />
         <section id="examples" className="examples">

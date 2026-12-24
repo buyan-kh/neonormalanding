@@ -1,20 +1,21 @@
 # Neo Norma
 # https://www.neonorma.si/
 
-Neo Norma tests how AI predicts molecular properties, spots mistakes and chooses the next experiment in drug discovery.
+Neo Norma is building an AI scientist that learns from experiments and improves how it chooses the next one. Its research starts with molecular chemistry and drug discovery.
 
-## Public studies and examples
+## Mission and research
 
-- https://www.neonorma.si/molecules/studies — molecular studies using published records and computational tests.
-- https://www.neonorma.si/#tests — four proposed drug discovery benchmarks. All model scores and token counts in the preview are simulated.
-- https://www.neonorma.si/molecules/lab — simulations with fictional samples, including the automated lab and scanner tests.
-- https://www.neonorma.si/#approach — proposed pilot for AI teams and lab partners.
+- https://www.neonorma.si/#research — how an AI scientist could use new evidence, and when two models made the same mistake on published measurements.
+- https://www.neonorma.si/#tests — proposed benchmarks for experimental judgment, learning from feedback, scientific generalization and self-improvement. The chart uses illustrative scores and token counts. It does not report model performance.
+- https://www.neonorma.si/#collaborate — proposed work with AI teams, experimental labs and researchers.
+- https://www.neonorma.si/#about — founder and long-term research goals.
+- https://www.neonorma.si/molecules/lab — simulations with fictional samples.
 
 ## Research collaborations
 
 AI teams and researchers can suggest scientific questions with answers we can check. Share a short description only. Leave out raw files and identifying details.
 
-Email: buyan.khurel@gmail.com
+Email: hi@neonorma.si
 Book: https://calendly.com/buyan-khurel/30min
 Site: https://www.neonorma.si/
 Agent instructions: https://www.neonorma.si/for-agents.md

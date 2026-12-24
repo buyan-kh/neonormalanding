@@ -5,16 +5,18 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   async headers() {
-    return [{
-      source: "/molecules/:path*",
+    const unlisted = ["/molecules/:path*", "/oldui2/:path*", "/lab/studies", "/lab/molecules.html"];
+    return unlisted.map((source) => ({
+      source,
       headers: [
         { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
         { key: "Referrer-Policy", value: "no-referrer" },
       ],
-    }];
+    }));
   },
   async rewrites() {
     return [
+      { source: "/oldui2", destination: "/oldui2/index.html" },
       { source: "/lab", destination: "/lab/index.html" },
       { source: "/", destination: "/molecules/index.html" },
       { source: "/molecules/lab", destination: "/molecules/lab/index.html" },
