@@ -246,9 +246,7 @@ h1{letter-spacing:-.041em}
 @media(max-width:480px){.decision-result{padding:18px 15px}.decision-result table{font-size:12px}.check-count{gap:7px}}
 
 /* Molecular benchmark preview */
-.suite-title,.score-head,.suite figcaption,.suite-pilot{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.suite-title{flex-wrap:wrap;row-gap:7px}
-.suite-title span{font:12px/1.5 var(--mono);color:var(--blue)}
+.score-head,.suite figcaption,.suite-pilot{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .suite-intro{margin-top:12px;max-width:80ch;font-size:14px}
 .suite figure{--axis:32px;--key:87px;--leader:20px;margin-top:20px}
 .score-head{font:11.5px/1.5 var(--mono);color:var(--muted);margin-bottom:15px}
@@ -304,7 +302,6 @@ h1{letter-spacing:-.041em}
  .task-axis button{font-size:12px;padding:8px 2px;border-bottom:1px solid #c7d7e5;border-right:1px solid #c7d7e5}
  .task-axis button[aria-pressed=true]{background:#edf5ff;text-decoration:none;font-weight:500}
  .task-guide dl{grid-template-columns:1fr}
- .suite-title span{font-size:11px}
 }
 @media(prefers-reduced-motion:no-preference){
  .score-line svg:first-child{animation:plot-in .65s ease both}

@@ -32,7 +32,7 @@
 <tr><th>Earlier check, tuned</th><td>0.8737</td><td>0.5497</td></tr>
 <tr><th>New check</th><td>0.8623</td><td>0.5686</td></tr>
 <tr><th>Change in error</th><td>−1.31%</td><td>+3.44%</td></tr></tbody></table></div>
-<p class="note">Lower is better. Errors use the log of the measured solubility. Flagged cases were set aside. No one retested or corrected them.</p></div></section>
+<p class="note">Lower is better. Predicting twice the measured solubility counts the same as predicting half of it. Flagged cases were set aside. No one retested or corrected them.</p></div></section>
 <section class="folds">
 <details><summary>What counted as agreement?</summary><p>We compared two models. One averages predictions from many decision trees. The other builds trees in sequence to correct earlier errors. Before checking outcomes, we kept the closest 718 of 1,436 predictions in AqSolDB and 132 of 265 in ESOL. Agreement is relative to each dataset. The two sets may share original data sources even though we grouped molecules by their shared structure when splitting the data.</p></details>
 <details><summary>What did the review test require?</summary><p>The original plan scored the average of both predictions after setting aside 71 cases in AqSolDB and 13 in ESOL. We required at least 5% lower remaining error than each of six alternatives on both datasets, with a 95% confidence range that supported improvement. Two comparisons met both conditions on AqSolDB and none did on ESOL.</p><p>In the separate follow-up count, the new check flagged 40 of 230 shared misses on AqSolDB and 2 of 24 on ESOL. The earlier tuned check flagged 40 and 4. With only 13 cases set aside in the second test, the result is uncertain.</p></details>

@@ -20,7 +20,7 @@
 <section class="split"><div><h2>One plan improved. Two got worse.</h2>
 <p>Both versions started with the same information. After 500 more results, the revised plans had 0.23% higher average error. The difference was too small to establish which approach worked better.</p>
 <p>Random selection had the lowest average error of the three. Its lead was also uncertain.</p>
-<p class="note">Move the slider to compare errors after each batch. The scale is enlarged to show small differences. Error is the average absolute difference on a log scale.</p></div><figure class="budget-figure">
+<p class="note">Move the slider to compare errors after each batch. The scale is enlarged to show small differences. We average the size of each prediction error. Predicting twice the measured value counts the same as predicting half of it.</p></div><figure class="budget-figure">
 <header><strong>Solubility prediction error</strong><span>Lower is better</span></header>
 <svg id="trend" role="img" viewBox="0 0 432 220" aria-label="Average prediction error as more BigSolDB results are revealed. At 500, random selection had the lowest average error of the three."></svg>
 <label><span><b id="spent">500</b> results revealed</span><input type="range" min="0" max="500" step="50" value="500" id="spend" aria-label="Additional results revealed"></label>
@@ -47,7 +47,7 @@
 <p>In our earlier budget study, a selection rule had 0.69% more error than random selection after 500 solubility results, averaged over 1,865 test cases. The difference was uncertain.</p>
 <p>In a later check, a rule written by Codex had 3.84% more error than a randomly generated rule on 152 separate solubility cases. This was a secondary comparison. These studies used different test sets drawn from the same archive, so we show them separately.</p></details>
 <details><summary>What does this result establish?</summary>
-<p>This pilot tested three plans for each of three properties. We show the solubility results here. Across solubility, melting point and superconducting transition temperature, revisions helped two plans, hurt five and left two unchanged.</p>
+<p>We tested three plans for each of three properties. The chart shows solubility. To see if the strategy worked outside this task, we also tested melting point and the temperature at which a material becomes a superconductor. Across all nine plans, revisions helped two, hurt five and left two unchanged.</p>
 <p>Codex saw numerical summaries. It never saw the test answers. The revised version also got extra opportunities to reconsider, so we can’t isolate the effect of feedback alone. The exact model version was unrecorded. The replay does not establish savings in a physical lab.</p></details>
 </section><div class="next"><a href="/molecules/studies">← All studies</a><a class="go" href="/molecules/lab">Watch the lab simulation</a></div></main>
 <footer><a href="/" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/molecules/studies">All studies</a><a href="/#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
