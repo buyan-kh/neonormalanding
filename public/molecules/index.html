@@ -22,7 +22,47 @@
 <p>Neo Norma tests AI for drug discovery. Our proposed pilot uses records that rarely leave a lab, including failed experiments and repeat tests.</p>
 <div class="actions"><a class="email-action" href="https://calendly.com/buyan-khurel/30min">Request a pilot <span aria-hidden="true">↗</span></a><a class="go" href="/molecules/studies">Explore studies</a></div></div>
 <button class="playback" type="button" aria-label="Play background video"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg></button>
-</section><section id="tests" class="split">
+</section><section id="tests" class="suite" aria-labelledby="benchmarks">
+  <div class="suite-title">
+    <h2 id="benchmarks">Drug discovery benchmarks</h2>
+    <span>Preview · Simulated scores and tokens</span>
+  </div>
+  <p class="suite-intro">These four tasks are proposed. Each line shows how one model’s score could change as it uses more reasoning tokens.</p>
+  <figure aria-label="Simulated model comparisons" hidden>
+    <div class="score-head"><span>Score (%)</span><output>9 models · 4 tasks · 144 points</output></div>
+    <div class="score-plot" role="group" aria-label="Simulated scores. Use left and right arrows for points and up and down for models."></div>
+    <div class="task-axis" role="group" aria-label="Benchmark tasks">
+      <button type="button">Binding &amp; <span>Activity Cliffs</span></button>
+      <button type="button">ADMET &amp; <span>Safety Triage</span></button>
+      <button type="button">Assay QC &amp; <span>Failure Diagnosis</span></button>
+      <button type="button">Sequential Lab <span>Budgeting (DMTA)</span></button>
+    </div>
+    <figcaption><span>Select a task or model to focus on it. Tap a point for the score and token count.</span><button type="button" disabled>Reset</button></figcaption>
+  </figure>
+  <details class="task-guide">
+    <summary>How we plan to score the four tasks</summary>
+    <p>We’ll set the scoring rules before each run and check answers against recorded outcomes. The same answers on the same test will always earn the same score.</p>
+    <dl>
+      <div><dt>Binding &amp; Activity Cliffs</dt>
+        <dd>Rank related compounds by how strongly they act on a target. Check whether a model spots small changes that cause large jumps in potency and picks the binding position seen in a crystal structure.</dd>
+        <dd>Planned sources · ChEMBL, BindingDB and published crystal structures</dd></div>
+      <div><dt>ADMET &amp; Safety Triage</dt>
+        <dd>Check predictions for solubility, liver clearance, transport out of cells and binding to blood proteins. Can the model flag tenfold errors and identify compounds that raise heart rhythm or genetic safety concerns?</dd>
+        <dd>Planned sources · Biogen ADME, AqSolDB, BigSolDB 2.0, hERG and Ames tests</dd></div>
+      <div><dt>Assay QC &amp; Failure Diagnosis</dt>
+        <dd>Decide which readings to trust and which tests to repeat. Compare the decisions with follow-up tests and known faults, including conflicting repeats, misleading signals and failed controls.</dd>
+        <dd>Planned sources · PubChem BioAssay and simulated equipment faults</dd></div>
+      <div><dt>Sequential Lab Budgeting (DMTA)</dt>
+        <dd>Choose a compound and a test each round. Reveal the recorded result, then choose again. After four or five rounds, compare prediction errors against random choices and a strategy that tests the most uncertain predictions, all on the same budget.</dd>
+        <dd>Planned sources · BigSolDB 2.0, ChEMBL and the Open Reaction Database</dd></div>
+    </dl>
+  </details>
+  <div class="suite-pilot"><p>Test your model or audit your workflow on unpublished lab results.</p>
+    <a class="go" href="https://calendly.com/buyan-khurel/30min">Book a pilot</a>
+  </div>
+  <script defer src="/molecules/benchmarks.js"></script>
+</section>
+<section id="coverage" class="split">
 <div><div class="chapter">01 &nbsp; / &nbsp; The missing evidence</div>
 <h2>How do you score a test the model skipped?</h2>
 <p>Suppose an AI orders a solubility test and skips a second test that would have ruled the compound out. To catch that mistake, you need both results.</p>
