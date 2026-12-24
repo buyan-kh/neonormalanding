@@ -247,7 +247,6 @@ h1{letter-spacing:-.041em}
 
 /* Molecular benchmark preview */
 .score-head,.suite figcaption,.suite-pilot{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.suite-intro{margin-top:12px;max-width:80ch;font-size:14px}
 .suite figure{--axis:32px;--key:87px;--leader:20px;margin-top:20px}
 .score-head{font:11.5px/1.5 var(--mono);color:var(--muted);margin-bottom:15px}
 .score-head span{white-space:nowrap}
