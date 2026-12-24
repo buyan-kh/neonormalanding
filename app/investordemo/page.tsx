@@ -93,9 +93,16 @@ export default function InvestorDemo() {
         <section className="spread" id="vision">
           <Stack />
           <div>
-            <h2>Can AI learn to choose better experiments?</h2>
-            <p>We want each version to learn from earlier mistakes and improve the way it picks the next test.</p>
-            <p>We’ll give each version the same number of experiments on problems it hasn’t seen before. Does it find more correct answers?</p>
+            <h2>Is the new version worth using?</h2>
+            <p>An AI flags six predictions out of 30 for review. An update changes which six it picks. To see which version catches more mistakes, we check the predictions only one version flagged.</p>
+            <p>We tried a rule that lets us stop checking sooner. Across 4,096 simulations with more unfamiliar cases, we used <strong>46% fewer checks</strong> to decide whether to switch.</p>
+            <p>We approved 45 fewer harmful updates, but we also turned down 57 more useful ones.</p>
+            <details>
+              <summary>How we tested the decision</summary>
+              <p>We tested 8,192 proposed changes in all. The figures above come from the harder half, where unfamiliar cases became more common. We counted a change as helpful if it would catch more serious errors on future predictions.</p>
+              <p>Each check revealed whether one prediction was wrong. The average fell from 273 checks per decision to 148. Of 1,629 changes the new rule approved, 139 made things worse (8.53%). It kept 1,490 of the 2,074 useful changes (71.84%).</p>
+              <p>With the original rule, we caught slightly more errors overall. We haven’t tested the new rule on real lab results.</p>
+            </details>
           </div>
         </section>
         <div id="brief">

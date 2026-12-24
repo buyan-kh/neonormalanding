@@ -228,3 +228,19 @@ h1{letter-spacing:-.041em}
 .pilot-brief{margin-bottom:18px}
 .tour-demo iframe{aspect-ratio:1.3;min-height:340px}
 @media(max-width:760px){.tour-demo iframe{min-height:325px;max-height:450px}}
+
+.decision-result{padding:24px 26px;background:var(--light);color:#17395d;font-size:14px;font-variant-numeric:tabular-nums}
+.decision-result figcaption{font-weight:500;margin-bottom:14px}
+.check-count{display:grid;grid-template-columns:6.2em 1fr 2.2em;align-items:center;gap:12px;font-size:13px}
+.check-count i{height:10px;background:#97b4d0}
+.check-count b{text-align:right;font-size:16px}
+.check-count+.check-count{margin-top:7px;color:var(--blue)}
+.check-count+.check-count i{background:currentColor;width:54.1%}
+.decision-result table{margin-top:19px;font-size:13px}
+.decision-result :is(th,td){padding:10px 0 10px 8px;white-space:normal;border-color:#d3e1ee}
+.decision-result th:first-child{padding-left:0}
+.decision-result thead th{background:none}
+.decision-result tr>:last-child{color:var(--blue);font-weight:500}
+.decision-result tbody tr:last-child>*{border-bottom:0;padding-bottom:0}
+#verification summary{color:var(--blue);font-size:14px;margin-top:6px}
+@media(max-width:480px){.decision-result{padding:18px 15px}.decision-result table{font-size:12px}.check-count{gap:7px}}
