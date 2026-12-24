@@ -15,7 +15,7 @@ export function InsideFooter() {
             neonorma.si
           </a>
           <a href={CALENDLY_URL} className={linkClass} target="_blank" rel="noreferrer">
-            calendly.com/buyan-neonorma/30min
+            {CALENDLY_URL.replace("https://", "")}
           </a>
           <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
             {CONTACT_EMAIL}

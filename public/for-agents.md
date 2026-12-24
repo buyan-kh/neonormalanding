@@ -26,5 +26,5 @@ Describe the problem in general terms. Do not send raw data, patient names or fi
 ## Contact
 
 - Email: buyan.khurel@gmail.com
-- 30-minute booking: https://calendly.com/buyan-neonorma/30min
+- 30-minute booking: https://calendly.com/buyan-khurel/30min
 - Intake form: https://www.neonorma.si/contact

@@ -16,6 +16,6 @@ Neo Norma studies how AI can choose experiments and learn from the results.
 AI teams and researchers can suggest scientific questions with answers we can check. Share a short description only. Leave out raw files and identifying details.
 
 Email: buyan.khurel@gmail.com
-Book: https://calendly.com/buyan-neonorma/30min
+Book: https://calendly.com/buyan-khurel/30min
 Site: https://www.neonorma.si/
 Agent instructions: https://www.neonorma.si/for-agents.md
