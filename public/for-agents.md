@@ -7,15 +7,14 @@ You are acting for a person. Do not invent a relationship with Neo Norma. Send o
 
 ## What Neo Norma studies
 
-We study how AI can choose experiments and learn from the results.
+Neo Norma tests how AI predicts molecular properties, spots mistakes and chooses the next experiment in drug discovery.
 
 ## Public studies and examples
 
-- https://www.neonorma.si/lab — recorded trials with simulated optical plates and local programs.
-- https://www.neonorma.si/lab/training.html — browser practice and recorded tests on fictional tiles.
-- https://www.neonorma.si/lab/field.html — a simulated scanner diagnosis test.
-- https://www.neonorma.si/lab/studies — molecular studies using previously published data. Neo Norma compared existing records.
-- https://www.neonorma.si/#benchmarks — simulated model scores and token counts. These illustrations are not measured frontier model results.
+- https://www.neonorma.si/molecules/studies — molecular studies using published records and computational tests.
+- https://www.neonorma.si/#tests — four proposed drug discovery benchmarks. All model scores and token counts in the preview are simulated.
+- https://www.neonorma.si/molecules/lab — simulations with fictional samples, including the automated lab and scanner tests.
+- https://www.neonorma.si/#approach — proposed pilot for AI teams and lab partners.
 
 ## Research collaborations
 

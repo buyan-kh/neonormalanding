@@ -1,3 +1,8 @@
+// Keep old homepage bookmarks for sections that only exist on the archived page.
+if (location.pathname === '/' && ['#process', '#examples', '#vision', '#brief'].includes(location.hash)) {
+  location.replace('/oldui1' + location.search + location.hash)
+}
+
 const video = document.querySelector('video')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 if (video) {

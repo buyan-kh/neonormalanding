@@ -8,7 +8,7 @@ import "../../public/lab/site-nav.css";
 export function Header({ inLab = false }: { inLab?: boolean }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const home = inLab ? "/" : "";
+  const home = inLab ? "/oldui1" : "";
   return (
     <header className="site-header" onKeyDown={event => {
       if (event.key === "Escape" && open) {
@@ -18,7 +18,7 @@ export function Header({ inLab = false }: { inLab?: boolean }) {
     }} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     }}>
-      <Link href={inLab ? "/" : "#content"} className="brand" onClick={() => setOpen(false)}>
+      <Link href={inLab ? home : "#content"} className="brand" onClick={() => setOpen(false)}>
         <Logo size={30} />Neo Norma
       </Link>
       <button ref={toggle} className="menu-toggle" aria-controls="main-links" aria-expanded={open}

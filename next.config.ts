@@ -16,13 +16,15 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/lab", destination: "/lab/index.html" },
-      { source: "/molecules", destination: "/molecules/index.html" },
+      { source: "/", destination: "/molecules/index.html" },
       { source: "/molecules/lab", destination: "/molecules/lab/index.html" },
       { source: "/molecules/studies", destination: "/molecules/studies/index.html" },
     ];
   },
   async redirects() {
     return [
+      { source: "/molecules", destination: "/", permanent: false },
+      { source: "/molecules/index.html", destination: "/", permanent: false },
       // Keep these pages available for editing while their public URLs are paused.
       { source: "/marketplace", destination: "/", permanent: false },
       { source: "/thesis", destination: "/", permanent: false },
