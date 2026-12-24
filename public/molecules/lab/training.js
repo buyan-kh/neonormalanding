@@ -110,8 +110,8 @@ function controls() {
   $('next').disabled = busy || !has || generation >= 4
   $('next').textContent =
     live && has && generation === history().length - 1 && generation < 4
-      ? 'Train next →'
-      : 'Next round →'
+      ? 'Train next'
+      : 'Next round'
   $('generations').innerHTML = Array.from(
     { length: 5 },
     (_, i) =>

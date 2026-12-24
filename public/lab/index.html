@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/lab/style.css" />
     <link rel="stylesheet" href="/lab/lab-theme.css" />
     <link rel="stylesheet" href="/lab/site-nav.css" />
+    <link rel="stylesheet" href="/arrows.css" />
     <script src="/lab/navigation.js" defer></script>
     <script type="importmap">
       { "imports": { "three": "/lab/vendor/three.module.js" } }
@@ -105,7 +106,7 @@
             </aside>
           </div>
           <div class="player">
-            <button id="play" disabled>Play</button><button id="back" aria-label="Previous decision">|◀</button
+            <button id="play" disabled>Play</button><button id="back" aria-label="Previous decision" data-arrow="prev"></button
             ><input
               aria-label="Trial time"
               id="seek"
@@ -114,7 +115,7 @@
               min="0"
               step=".01"
               max="1"
-            /><button id="next" aria-label="Next decision">▶|</button>
+            /><button id="next" aria-label="Next decision" data-arrow="next"></button>
             <select id="rate" aria-label="Playback speed">
               <option value=".5">½×</option>
               <option value="1">1×</option>
@@ -234,7 +235,7 @@
             accuracy include zero, so we couldn’t tell whether changing the scan helped overall.
             “Helped” and “Hurt” count cases where at least one alternative improved or worsened the answer.
           </p>
-          <button id="example">Compare both endings · Council, noise trial 28 ↗</button>
+          <button id="example" data-arrow="out">Compare both endings · Council, noise trial 28</button>
         </details>
       </section>
       <section id="methods" class="folded">
@@ -304,11 +305,11 @@
               These trials are separate from our private evaluation set.
             </p>
             <p id="hash"></p>
-            <a href="/lab/data/index.json" download>All strategy scores ↓</a> ·
-            <a href="/lab/data/panel.json" download>Team comparison ↓</a> ·
-            <a href="/lab/data/branch.json" download>Second-scan results ↓</a> ·
-            <a href="/lab/data/ablation.json" download>Council checks ↓</a> ·
-            <a id="download" download="episode.json">Selected trial ↓</a>
+            <a href="/lab/data/index.json" download data-arrow="down">All strategy scores</a> ·
+            <a href="/lab/data/panel.json" download data-arrow="down">Team comparison</a> ·
+            <a href="/lab/data/branch.json" download data-arrow="down">Second-scan results</a> ·
+            <a href="/lab/data/ablation.json" download data-arrow="down">Council checks</a> ·
+            <a id="download" download="episode.json" data-arrow="down">Selected trial</a>
           </details>
         </details>
       </section>
@@ -322,7 +323,7 @@
             <span><strong>Test the scanner</strong><small>Check eight settings in four scans.</small></span>
           </a>
       </div>
-      <footer>Norma Lab · Simulated experiments <a href="/oldui1">Neo Norma home ↗</a></footer>
+      <footer>Norma Lab · Simulated experiments <a href="/oldui1" data-arrow="out">Neo Norma home</a></footer>
     </main>
     <script type="module" src="/lab/app.js"></script>
   </body>

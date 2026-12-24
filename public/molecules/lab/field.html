@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/molecules/lab/field.css" />
     <link rel="stylesheet" href="/molecules/lab/lab-theme.css" />
     <link rel="stylesheet" href="/molecules/lab/site-nav.css" />
+    <link rel="stylesheet" href="/arrows.css" />
     <script src="/molecules/lab/navigation.js" defer></script>
     <script type="importmap">
       { "imports": { "three": "/lab/vendor/three.module.js" } }
@@ -19,7 +20,7 @@
     <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
       <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min">Request a pilot ↗</a></nav>
+      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min" data-arrow="out">Request a pilot</a></nav>
     </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab">Lab floor</a><a href="/molecules/lab/scans.html">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html">Training</a><a href="/molecules/lab/field.html" aria-current="page">Scanner</a></nav>
     <main>
       <section>
@@ -72,7 +73,7 @@
               <select id="choice" aria-label="Final diagnosis"></select>
               <button id="commit">Submit diagnosis</button>
             </div>
-            <a id="jump" hidden href="#outcome">Compare your diagnosis ↓</a>
+            <a id="jump" hidden href="#outcome" data-arrow="down">Compare your diagnosis</a>
           </aside>
         </div>
         <div id="outcome" hidden>
@@ -231,7 +232,7 @@
             they handle <a href="/molecules/lab/training.html#stress">unfamiliar patterns</a>.
             If lines overlap, the table shows each score.
           </p>
-          <a href="/lab/training/orientation.json" download>Download scanner test results ↓</a>
+          <a href="/lab/training/orientation.json" download data-arrow="down">Download scanner test results</a>
         </details>
       </section>
       <section id="method" class="folded">
@@ -285,7 +286,7 @@
             <span><strong>Train a model in your browser</strong><small>Two tries per case, 256 cases.</small></span>
           </a>
       </div>
-      <footer>Norma Lab · Simulated experiments <a href="/">Neo Norma home ↗</a></footer>
+      <footer>Norma Lab · Simulated experiments <a href="/" data-arrow="out">Neo Norma home</a></footer>
     </main>
     <script type="module" src="/molecules/lab/field.js"></script>
     <script type="module" src="/molecules/lab/fieldStudy.js"></script>

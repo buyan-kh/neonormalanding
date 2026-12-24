@@ -29,7 +29,7 @@ section{border-top:1px solid var(--line);padding:44px 0}
 .actions,.heading,.next,.chart-top,footer,.home{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .actions{justify-content:flex-start;flex-wrap:wrap;gap:12px 25px}
 .go{display:inline-block;font-size:13px;line-height:1.6;border-bottom:1px solid #88add4;padding-bottom:2px;white-space:nowrap}
-.go::after{display:inline-block;content:"→";margin-left:9px;transition:transform .18s}
+.go::after{margin-left:9px;transition:transform .18s}
 .go:hover{text-decoration:none;border-color:var(--blue)}
 .go:hover::after,.row:hover .arrow{transform:translateX(3px)}
 p+.go{margin-top:18px}
@@ -187,7 +187,7 @@ h1{letter-spacing:-.041em}
 .budget-figure .legend span{display:block;min-width:0}
 .email-action,.actions a.email-action{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:10px 15px;background:#105cbb;color:white;line-height:1.4;font-size:13px;border-radius:3px;transition:background .2s}
 .email-action:hover,.actions a.email-action:hover{background:#0b478e;text-decoration:none}
-.email-action span,.get-in-touch a span{font-size:16px;line-height:1}
+.email-action[data-arrow]::after{width:16px;height:16px}
 .actions{gap:15px 23px}
 .partnership>p{max-width:69ch}
 .offers{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:28px 0 34px}

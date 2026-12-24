@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/lab/field.css" />
     <link rel="stylesheet" href="/lab/lab-theme.css" />
     <link rel="stylesheet" href="/lab/site-nav.css" />
+    <link rel="stylesheet" href="/arrows.css" />
     <script src="/lab/navigation.js" defer></script>
     <script type="importmap">
       { "imports": { "three": "/lab/vendor/three.module.js" } }
@@ -84,7 +85,7 @@
               <select id="choice" aria-label="Final diagnosis"></select>
               <button id="commit">Submit diagnosis</button>
             </div>
-            <a id="jump" hidden href="#outcome">Compare your diagnosis ↓</a>
+            <a id="jump" hidden href="#outcome" data-arrow="down">Compare your diagnosis</a>
           </aside>
         </div>
         <div id="outcome" hidden>
@@ -243,7 +244,7 @@
             they handle <a href="/lab/training.html#stress">unfamiliar patterns</a>.
             If lines overlap, the table shows each score.
           </p>
-          <a href="/lab/training/orientation.json" download>Download scanner test results ↓</a>
+          <a href="/lab/training/orientation.json" download data-arrow="down">Download scanner test results</a>
         </details>
       </section>
       <section id="method" class="folded">
@@ -297,7 +298,7 @@
             <span><strong>Train a model in your browser</strong><small>Two tries per case, 256 cases.</small></span>
           </a>
       </div>
-      <footer>Norma Lab · Simulated experiments <a href="/oldui1">Neo Norma home ↗</a></footer>
+      <footer>Norma Lab · Simulated experiments <a href="/oldui1" data-arrow="out">Neo Norma home</a></footer>
     </main>
     <script type="module" src="/lab/field.js"></script>
     <script type="module" src="/lab/fieldStudy.js"></script>

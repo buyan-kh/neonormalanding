@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/molecules/lab/style.css" />
     <link rel="stylesheet" href="/molecules/lab/lab-theme.css" />
     <link rel="stylesheet" href="/molecules/lab/site-nav.css" />
+    <link rel="stylesheet" href="/arrows.css" />
     <script src="/molecules/lab/navigation.js" defer></script>
     <link rel="stylesheet" href="/molecules/lab/molecules.css" />
     <meta name="description" content="How much evidence do 107 molecular structures share across published screens and property tests? A retrospective study by Neo Norma." />
@@ -18,16 +19,16 @@
     <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
       <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min">Request a pilot ↗</a></nav>
+      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min" data-arrow="out">Request a pilot</a></nav>
     </header><nav class="lab-tabs" aria-label="Studies"><a href="/molecules/studies">All studies</a><a href="/molecules/studies/coverage.html" aria-current="page">Coverage</a><a href="/molecules/studies/solubility.html">Solubility</a><a href="/molecules/studies/budget.html">Test selection</a><a href="/molecules/studies/docking.html">Docking</a><a href="/molecules/studies/records.html">Lab records</a></nav>
     <main>
       <section id="matches">
         <div class="study-copy">
-          <p class="byline"><a href="/molecules/studies">← All molecular studies</a> &nbsp; / &nbsp; Published data</p>
+          <p class="byline"><a href="/molecules/studies" data-arrow="left">All molecular studies</a> &nbsp; / &nbsp; Published data</p>
           <h1>107 matches.<br />No complete profiles.</h1>
           <p>Can we check a model’s predictions against six measured properties of the same molecule?</p>
           <p>We found 107 structures in both published screening results and our test data. None had all six measurements, so we couldn’t score the model across all six together.</p>
-          <div class="shortcuts"><a href="#coverage">Measurements ↓</a><a href="#sources">Sources ↓</a></div>
+          <div class="shortcuts"><a href="#coverage" data-arrow="down">Measurements</a><a href="#sources" data-arrow="down">Sources</a></div>
         </div>
         <figure>
           <figcaption>Which tests had records for those structures?</figcaption>
@@ -79,14 +80,14 @@
           <summary>View the four published sources</summary>
           <p>Neo Norma compared existing records. The original researchers ran the experiments. This study uses historical data and is separate from our <a href="/molecules/lab/optical.html">optical simulation</a>.</p>
           <div class="references">
-            <a href="https://lab.drugdesign.unistra.fr/datasets/lit-pcba/">LIT-PCBA screening labels ↗</a>
-            <a href="https://zenodo.org/records/21860606">Predicted binding scores (docking) ↗</a>
-            <a href="https://doc.ml.tu-berlin.de/toxbenchmark/">Hansen Ames test data ↗</a>
-            <a href="https://github.com/molecularinformatics/Computational-ADME">Biogen property measurements ↗</a>
+            <a href="https://lab.drugdesign.unistra.fr/datasets/lit-pcba/" data-arrow="out">LIT-PCBA screening labels</a>
+            <a href="https://zenodo.org/records/21860606" data-arrow="out">Predicted binding scores (docking)</a>
+            <a href="https://doc.ml.tu-berlin.de/toxbenchmark/" data-arrow="out">Hansen Ames test data</a>
+            <a href="https://github.com/molecularinformatics/Computational-ADME" data-arrow="out">Biogen property measurements</a>
           </div>
         </details>
       </section>
-      <footer>Published records · Coverage <a href="/molecules/studies/solubility.html">Next study · Solubility →</a></footer>
+      <footer>Published records · Coverage <a href="/molecules/studies/solubility.html" data-arrow="right">Next study · Solubility</a></footer>
     </main>
   </body>
 </html>

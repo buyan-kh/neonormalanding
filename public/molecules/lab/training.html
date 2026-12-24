@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/molecules/lab/training.css" />
     <link rel="stylesheet" href="/molecules/lab/lab-theme.css" />
     <link rel="stylesheet" href="/molecules/lab/site-nav.css" />
+    <link rel="stylesheet" href="/arrows.css" />
     <script src="/molecules/lab/navigation.js" defer></script>
     <script type="importmap">
       { "imports": { "three": "/lab/vendor/three.module.js" } }
@@ -19,7 +20,7 @@
     <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
       <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min">Request a pilot ↗</a></nav>
+      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min" data-arrow="out">Request a pilot</a></nav>
     </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab">Lab floor</a><a href="/molecules/lab/scans.html">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html" aria-current="page">Training</a><a href="/molecules/lab/field.html">Scanner</a></nav>
     <main>
       <section id="train">
@@ -80,7 +81,7 @@
           <div class="transport">
             <button id="play" disabled>Play</button>
             <div id="generations" aria-label="Training rounds"></div>
-            <button id="next" disabled>Next round →</button>
+            <button id="next" disabled data-arrow="right">Next round</button>
           </div>
         </div>
         <div class="split">
@@ -100,7 +101,7 @@
           <p class="caption" id="explain"></p>
           <div class="num" id="timing"></div>
           <div id="card"></div>
-          <a id="download" download="optical-checkpoint.json" hidden>Download live model ↓</a>
+          <a id="download" download="optical-checkpoint.json" hidden data-arrow="down">Download live model</a>
         </details>
       </section>
       <section id="course">
@@ -248,7 +249,7 @@
               <div class="tag">32 cases · Comparing two scores</div>
               <p id="crossings"></p>
               <div class="scroll" id="selectedComparison"></div>
-              <button id="openWorld">Open this case at round 4 ↗</button>
+              <button id="openWorld" data-arrow="out">Open this case at round 4</button>
             </div>
           </div>
           <p class="caption">
@@ -293,7 +294,7 @@
             </div>
             <div class="scroll" id="transferTable"></div>
             <p class="caption" id="transferVerdict"></p>
-            <a href="/lab/training/transfer.json" download>Download results on new cases ↓</a>
+            <a href="/lab/training/transfer.json" download data-arrow="down">Download results on new cases</a>
           </div>
           <details>
             <summary>How we compared the strategies</summary>
@@ -351,7 +352,7 @@
             Each training run faces 128 new cases in each setting. The 95% confidence ranges compare strategies on the same 128 training runs. The five
             strategies share the same inputs, readings from check tiles and test tiles. Full uses every pattern type. The other strategies have two attempts each.
           </p>
-          <a href="/lab/training/stress.json" download>Download stress test results ↓</a>
+          <a href="/lab/training/stress.json" download data-arrow="down">Download stress test results</a>
         </details>
       </section>
       <section id="timingStudy" hidden class="folded">
@@ -378,7 +379,7 @@
             Each strategy gets two attempts. The size-weighted strategy scores a group by adding up the squared strengths of the links between its patterns and past errors. Larger groups can get more weight.
             We used the same trained strategies as in the <a href="#transfer">test on new cases</a>.
           </p>
-          <a href="/lab/training/timing.json" download>Download first and second choice results ↓</a>
+          <a href="/lab/training/timing.json" download data-arrow="down">Download first and second choice results</a>
         </details>
       </section>
       <section id="protocol" class="folded">
@@ -423,7 +424,7 @@
               or run biological experiments. The rule for choosing changes stayed fixed.
             </p>
             <p id="seal"></p>
-            <a href="/lab/training/index.json" download>Download study summary ↓</a>
+            <a href="/lab/training/index.json" download data-arrow="down">Download study summary</a>
           </details>
         </details>
       </section>
@@ -437,7 +438,7 @@
             <span><strong>Test the scanner</strong><small>Check eight settings in four scans.</small></span>
           </a>
       </div>
-      <footer>Norma Lab · Simulated experiments <a href="/">Neo Norma home ↗</a></footer>
+      <footer>Norma Lab · Simulated experiments <a href="/" data-arrow="out">Neo Norma home</a></footer>
     </main>
     <script type="module" src="/molecules/lab/training.js"></script>
     <script type="module" src="/molecules/lab/workshop.js"></script>

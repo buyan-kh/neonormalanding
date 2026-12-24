@@ -7,6 +7,7 @@
   <title>Assay decisions · Neo Norma</title>
   <link rel="stylesheet" href="/molecules/art/font.css"><link rel="stylesheet" href="/molecules/main.css">
   <link rel="stylesheet" href="/molecules/lab/site-nav.css">
+  <link rel="stylesheet" href="/arrows.css">
   <script defer src="/molecules/lab/navigation.js"></script>
   <script defer src="/molecules/main.js"></script>
 <link rel="stylesheet" href="/molecules/lab/assay.css"><script type="importmap">{"imports":{"three":"/lab/vendor/three.module.js"}}</script></head>
@@ -14,7 +15,7 @@
 <header class="site-header">
       <a class="brand" href="/"><img alt="" width="30" height="30" src="/molecules/lab/mark.svg">Neo Norma</a>
       <button class="menu-toggle" type="button" aria-controls="main-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min">Request a pilot ↗</a></nav>
+      <nav id="main-links" aria-label="Main"><a href="/#tests">What we test</a><a href="/molecules/lab" aria-current="location">Simulations</a><a href="/#approach">Partnerships</a><a href="https://calendly.com/buyan-khurel/30min" data-arrow="out">Request a pilot</a></nav>
     </header><nav class="lab-tabs" aria-label="Simulations"><a href="/molecules/lab">Lab floor</a><a href="/molecules/lab/scans.html" aria-current="page">Four scans</a><a href="/molecules/lab/optical.html">Optical lab</a><a href="/molecules/lab/training.html">Training</a><a href="/molecules/lab/field.html">Scanner</a></nav>
 <main><section class="lab-intro">
 <div class="crumb">Norma Lab &nbsp; / &nbsp; Synthetic simulation</div>
@@ -28,7 +29,7 @@
 <button data-test="1" aria-pressed="false">Plasma binding</button>
 <button data-test="2" aria-pressed="false">Liver clearance</button>
 </div>
-<div class="simtools"><button id="guide">Watch a solution</button><button id="startover">Reset</button><button id="another">New case ↻</button></div>
+<div class="simtools"><button id="guide">Watch a solution</button><button id="startover">Reset</button><button id="another" data-arrow="reset">New case</button></div>
 </div>
 <div class="bench">
 <div class="viewer">
@@ -71,8 +72,8 @@
 <details><summary>What else can I try in Norma Lab?</summary>
 <p>The original optical simulations use fictional plates and tiles. <a href="/molecules/lab/optical.html">Compare scan strategies</a>, <a href="/molecules/lab/field.html">diagnose a scanner</a> or <a href="/molecules/lab/training.html">train a small model</a>. Their results apply only to those simulations.</p></details>
 </section>
-<div class="next"><a href="/molecules/lab">← Lab floor</a><a class="go" href="/molecules/lab/optical.html">Next · Optical lab</a></div>
+<div class="next"><a href="/molecules/lab" data-arrow="left">Lab floor</a><a class="go" href="/molecules/lab/optical.html">Next · Optical lab</a></div>
 <script type="module" src="/molecules/lab/assay.js"></script>
 </main>
-<footer><a href="/" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/#approach">Partnerships</a><a href="#top" class="backtop">Back to top ↑</a></footer>
+<footer><a href="/" class="home"><img src="/molecules/lab/mark.svg" width="21" height="21" alt="">Neo Norma</a><a href="/#approach">Partnerships</a><a href="#top" class="backtop" data-arrow="up">Back to top</a></footer>
 </body></html>

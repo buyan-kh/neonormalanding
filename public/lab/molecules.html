@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/lab/style.css" />
     <link rel="stylesheet" href="/lab/lab-theme.css" />
     <link rel="stylesheet" href="/lab/site-nav.css" />
+    <link rel="stylesheet" href="/arrows.css" />
     <script src="/lab/navigation.js" defer></script>
     <link rel="stylesheet" href="/lab/molecules.css" />
     <meta name="description" content="How much evidence do 107 molecular structures share across published screens and property tests? A retrospective study by Neo Norma." />
@@ -37,11 +38,11 @@
     <main>
       <section id="matches">
         <div class="study-copy">
-          <p class="byline"><a href="/lab/studies">← All molecular studies</a> &nbsp; / &nbsp; Published data</p>
+          <p class="byline"><a href="/lab/studies" data-arrow="left">All molecular studies</a> &nbsp; / &nbsp; Published data</p>
           <h1>107 matches.<br />No complete profiles.</h1>
           <p>Can we check a model’s predictions against six measured properties of the same molecule?</p>
           <p>We found 107 structures in both published screening results and our test data. None had all six measurements, so we couldn’t score the model across all six together.</p>
-          <div class="shortcuts"><a href="#coverage">Measurements ↓</a><a href="#sources">Sources ↓</a></div>
+          <div class="shortcuts"><a href="#coverage" data-arrow="down">Measurements</a><a href="#sources" data-arrow="down">Sources</a></div>
         </div>
         <figure>
           <figcaption>Which tests had records for those structures?</figcaption>
@@ -93,14 +94,14 @@
           <summary>View the four published sources</summary>
           <p>Neo Norma compared existing records. The original researchers ran the experiments. This study uses historical data and is separate from our <a href="/lab">optical simulation</a>.</p>
           <div class="references">
-            <a href="https://lab.drugdesign.unistra.fr/datasets/lit-pcba/">LIT-PCBA screening labels ↗</a>
-            <a href="https://zenodo.org/records/21860606">Predicted binding scores (docking) ↗</a>
-            <a href="https://doc.ml.tu-berlin.de/toxbenchmark/">Hansen Ames test data ↗</a>
-            <a href="https://github.com/molecularinformatics/Computational-ADME">Biogen property measurements ↗</a>
+            <a href="https://lab.drugdesign.unistra.fr/datasets/lit-pcba/" data-arrow="out">LIT-PCBA screening labels</a>
+            <a href="https://zenodo.org/records/21860606" data-arrow="out">Predicted binding scores (docking)</a>
+            <a href="https://doc.ml.tu-berlin.de/toxbenchmark/" data-arrow="out">Hansen Ames test data</a>
+            <a href="https://github.com/molecularinformatics/Computational-ADME" data-arrow="out">Biogen property measurements</a>
           </div>
         </details>
       </section>
-      <footer>Norma Lab · Published data analysis <a href="/lab">Back to Norma Lab →</a></footer>
+      <footer>Norma Lab · Published data analysis <a href="/lab" data-arrow="right">Back to Norma Lab</a></footer>
     </main>
   </body>
 </html>

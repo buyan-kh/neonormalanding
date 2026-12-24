@@ -166,7 +166,7 @@ $('team').innerHTML =
         r.calls +
         '</td><td><button data-mode="' +
         m +
-        '">Replay ↗</button></td></tr>',
+        '" data-arrow="out">Replay</button></td></tr>',
     )
     .join('') +
   '</table>'
@@ -677,9 +677,9 @@ function board() {
         s.wrong +
         ' wrong claims · ' +
         (s.n - s.wins - s.wrong) +
-        ' missed by withholding an answer</span><span>' +
-        (fail ? 'Replay first miss ↗' : 'No misses') +
-        '</span></button>'
+        ' missed by withholding an answer</span>' +
+        (fail ? '<span data-arrow="out">Replay first miss</span>' : '<span>No misses</span>') +
+        '</button>'
       )
     })
     .join('')
